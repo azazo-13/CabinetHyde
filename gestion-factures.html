@@ -1,1 +1,124 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=source-pages/gestion-factures.html"><title>Cabinet Hyde</title><p><a href="source-pages/gestion-factures.html">Continuer vers le module</a></p></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d3047">
+  <title>Gestion des factures · Cabinet Hyde</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script><script src="bridge.js"></script><script src="nav.js" defer></script>
+</head>
+<body data-admin="false">
+  <aside class="app-sidebar" data-sidebar aria-label="Navigation principale">
+  </aside>
+  <main class="app-main">
+    <div class="mobile-topbar">
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button>
+  <span class="mobile-brand">CABINET HYDE</span>
+  </div>
+    <div class="page-wrap">
+      <p class="breadcrumb">Cabinet Hyde <span aria-hidden="true">/</span> Gestion des factures</p>
+      <header class="page-heading">
+  <div>
+  <p class="eyebrow">CABINET HYDE · ESPACE DE GESTION</p>
+  <h1>Gestion des factures</h1>
+  <p>Registre, gestion des règlements et documents de facturation.</p>
+  </div>
+  </header>
+      <div class="kpi-grid">
+  <div class="kpi">
+  <div class="kpi-label">Factures</div>
+  <div class="kpi-value">02</div>
+  </div>
+  <div class="kpi">
+  <div class="kpi-label">Total TTC</div>
+  <div class="kpi-value">3 960 $</div>
+  </div>
+  <div class="kpi">
+  <div class="kpi-label">Encaissé</div>
+  <div class="kpi-value">2 356 $</div>
+  </div>
+  <div class="kpi">
+  <div class="kpi-label">Restant</div>
+  <div class="kpi-value">1 604 $</div>
+  </div>
+  </div>
+  <section class="panel">
+  <div class="panel-head">
+  <div>
+  <h2>Registre des factures</h2>
+  <p class="panel-intro">Factures, encaissements, soldes et documents.</p>
+  </div>
+  <a href="source-pages/facturer-dossier.html" class="button button-gold">＋ Créer une facture</a>
+  </div>
+  <div class="grid grid-2" style="margin-bottom:14px">
+  <input aria-label="Recherche" placeholder="Facture, client, dossier…">
+  <select>
+  <option>Tous les statuts</option>
+  <option>En attente</option>
+  <option>Partiellement</option>
+  <option>Payée</option>
+  <option>Annulée</option>
+  </select>
+  </div>
+  <div class="table-scroll">
+  <table class="data-table">
+  <thead>
+  <tr>
+  <th>Facture</th>
+  <th>Dossier · client</th>
+  <th>HT</th>
+  <th>TTC</th>
+  <th>Encaissé</th>
+  <th>Restant</th>
+  <th>Statut</th>
+  <th>
+  </th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td>
+  <strong>FAC-2026-008</strong>
+  <br>
+  <span class="help">04/12/2026</span>
+  </td>
+  <td>HY-2026-014<br>Société Bellombre</td>
+  <td>2 400,00 $</td>
+  <td>2 604,00 $</td>
+  <td>1 000,00 $</td>
+  <td>1 604,00 $</td>
+  <td>
+  <span class="status status-orange">Partiellement réglée</span>
+  </td>
+  <td>
+  <button class="button button-light" data-demo-action>Gérer →</button>
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <strong>FAC-2026-007</strong>
+  <br>
+  <span class="help">29/11/2026</span>
+  </td>
+  <td>HY-2026-013<br>Juliette Moreau</td>
+  <td>1 250,00 $</td>
+  <td>1 356,25 $</td>
+  <td>1 356,25 $</td>
+  <td>0,00 $</td>
+  <td>
+  <span class="status status-green">Payée</span>
+  </td>
+  <td>
+  <button class="button button-light" data-demo-action>Gérer →</button>
+  </td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  </section>
+      <footer class="page-footer">CABINET HYDE · GESTION ADMINISTRATIVE</footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -171,3 +171,14 @@ input:focus,select:focus,textarea:focus { border-color: var(--gold); box-shadow:
 }
 
 /* Original module page shell */ .source-main{padding:20px 25px!important} .source-main>.mobile-topbar{display:none}@media(max-width:760px){.source-main{padding:0 14px 24px!important}.source-main>.mobile-topbar{display:flex}.source-main .container{max-width:100%}}
+
+/* Internal module workspace: preserve the dashboard shell around source pages. */
+.module-toolbar { display:flex; align-items:center; gap:16px; margin:4px 0 14px; }
+.module-toolbar h2 { margin:0; color:var(--navy); font-size:16px; }
+#moduleFrame { display:block; width:100%; height:min(78vh,1050px); min-height:640px; border:1px solid var(--border); border-radius:10px; background:#fff; box-shadow:var(--shadow); }
+@media(max-width:760px){ #moduleFrame{height:78vh;min-height:520px}.module-toolbar{align-items:flex-start;flex-direction:column} }
+
+/* Pages hosted inside the dashboard iframe use the parent shell, not a duplicate sidebar. */
+body.module-frame .app-sidebar, body.module-frame .mobile-topbar { display:none!important; }
+body.module-frame .app-main, body.module-frame .source-main { margin-left:0!important; padding:14px 18px 24px!important; }
+body.module-frame .security-overlay { position:fixed; }

@@ -1,1 +1,133 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=source-pages/depenses-charges.html"><title>Cabinet Hyde</title><p><a href="source-pages/depenses-charges.html">Continuer vers le module</a></p></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d3047">
+  <title>Dépenses & Charges · Cabinet Hyde</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script><script src="bridge.js"></script><script src="nav.js" defer></script>
+</head>
+<body data-admin="true">
+  <aside class="app-sidebar" data-sidebar aria-label="Navigation principale">
+  </aside>
+  <main class="app-main">
+    <div class="mobile-topbar">
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button>
+  <span class="mobile-brand">CABINET HYDE</span>
+  </div>
+    <div class="page-wrap">
+      <p class="breadcrumb">Cabinet Hyde <span aria-hidden="true">/</span> Dépenses & Charges</p>
+      <header class="page-heading">
+  <div>
+  <p class="eyebrow">CABINET HYDE · ESPACE DE GESTION</p>
+  <h1>Dépenses & Charges</h1>
+  <p>Suivi des dépenses, des bénéficiaires et de leur statut.</p>
+  </div>
+  </header>
+      <form data-demo-form>
+  <section class="section">
+  <div class="section-heading">
+  <span class="section-number">01</span>
+  <div>
+  <h3>Enregistrer une dépense</h3>
+  <p>Saisissez les informations de la dépense du cabinet.</p>
+  </div>
+  </div>
+  <div class="grid grid-2">
+  <div class="field">
+  <label for="date">Date <span class="required">*</span>
+  </label>
+  <input id="date" name="date" type="date" placeholder="" required>
+  </div>
+  <div class="field">
+  <label for="libelle">Libellé <span class="required">*</span>
+  </label>
+  <input id="libelle" name="libelle" type="text" placeholder="" required>
+  </div>
+  <div class="field">
+  <label for="categorie">Catégorie <span class="required">*</span>
+  </label>
+  <select id="categorie" name="categorie" required>
+  <option value="">— Sélectionner —</option>
+  <option>Loyer & Locaux</option>
+  <option>Salaires & Primes</option>
+  <option>Véhicules & Essence</option>
+  <option>Équipement & Fournitures</option>
+  <option>Impôts & Taxes</option>
+  <option>Autre</option>
+  </select>
+  </div>
+  <div class="field">
+  <label for="beneficiaire">Bénéficiaire <span class="required">*</span>
+  </label>
+  <input id="beneficiaire" name="beneficiaire" type="text" placeholder="" required>
+  </div>
+  <div class="field">
+  <label for="montant">Montant (USD) <span class="required">*</span>
+  </label>
+  <input id="montant" name="montant" type="number" placeholder="" required>
+  </div>
+  <div class="field">
+  <label for="statut">Statut <span class="required">*</span>
+  </label>
+  <select id="statut" name="statut" required>
+  <option value="">— Sélectionner —</option>
+  <option>À payer</option>
+  <option>Payé</option>
+  </select>
+  </div>
+  </div>
+  <div class="button-row">
+  <button class="button button-primary" data-demo-action>Enregistrer la dépense</button>
+  <button class="button button-light" type="reset">Annuler</button>
+  </div>
+  </section>
+  </form>
+  <section class="panel">
+  <div class="panel-head">
+  <h2>Dépenses récentes</h2>
+  <button class="button button-light" data-demo-action>↻ Actualiser</button>
+  </div>
+  <div class="table-scroll">
+  <table class="data-table">
+  <thead>
+  <tr>
+  <th>Date</th>
+  <th>Libellé</th>
+  <th>Catégorie</th>
+  <th>Bénéficiaire</th>
+  <th>Montant</th>
+  <th>Statut</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td>01/12/2026</td>
+  <td>Loyer — bureaux Hyde</td>
+  <td>Loyer & locaux</td>
+  <td>Immobilier Saint-Clair</td>
+  <td>2 850 $</td>
+  <td>
+  <span class="status status-green">Payé</span>
+  </td>
+  </tr>
+  <tr>
+  <td>05/12/2026</td>
+  <td>Rémunérations — décembre</td>
+  <td>Salaires & primes</td>
+  <td>Équipe juridique</td>
+  <td>9 500 $</td>
+  <td>
+  <span class="status status-orange">À payer</span>
+  </td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  </section>
+      <footer class="page-footer">CABINET HYDE · GESTION ADMINISTRATIVE</footer>
+    </div>
+  </main>
+</body>
+</html>

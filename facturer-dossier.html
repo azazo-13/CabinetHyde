@@ -1,1 +1,138 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=source-pages/facturer-dossier.html"><title>Cabinet Hyde</title><p><a href="source-pages/facturer-dossier.html">Continuer vers le module</a></p></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d3047">
+  <title>Création d’une nouvelle facture · Cabinet Hyde</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script><script src="bridge.js"></script><script src="nav.js" defer></script>
+</head>
+<body data-admin="false">
+  <aside class="app-sidebar" data-sidebar aria-label="Navigation principale">
+  </aside>
+  <main class="app-main">
+    <div class="mobile-topbar">
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button>
+  <span class="mobile-brand">CABINET HYDE</span>
+  </div>
+    <div class="page-wrap">
+      <p class="breadcrumb">Cabinet Hyde <span aria-hidden="true">/</span> Création d’une nouvelle facture</p>
+      <header class="page-heading">
+  <div>
+  <p class="eyebrow">CABINET HYDE · ESPACE DE GESTION</p>
+  <h1>Création d’une nouvelle facture</h1>
+  <p>Gestion et suivi de la facturation juridique.</p>
+  </div>
+  </header>
+      <div class="panel-head" style="justify-content:center;text-align:center;margin:0 0 20px">
+  <div>
+  <h2>CABINET HYDE</h2>
+  <p class="eyebrow" style="margin-top:7px!important">CRÉATION D’UNE NOUVELLE FACTURE</p>
+  </div>
+  </div>
+  <form data-demo-form>
+  <section class="section">
+  <div class="section-heading">
+  <span class="section-number">01</span>
+  <div>
+  <h3>Dossier à facturer</h3>
+  <p>Sélectionnez le dossier concerné par cette facture.</p>
+  </div>
+  </div>
+  <div class="selection-box">
+  <label for="numeroDossier">Dossier concerné <span class="required">*</span>
+  </label>
+  <select id="numeroDossier" name="numeroDossier" required>
+  <option value="">— Sélectionner un dossier —</option>
+  <option>HY-2026-014 · Société Bellombre</option>
+  <option>HY-2026-013 · Juliette Moreau</option>
+  </select>
+  <p class="help">Les dossiers disponibles dans la gestion du cabinet apparaîtront dans cette liste.</p>
+  </div>
+  <div class="recap-title">Récapitulatif du dossier sélectionné</div>
+  <div class="recap-grid">
+  <div class="recap-item">
+  <strong>Client</strong>
+  <span>Société Bellombre</span>
+  </div>
+  <div class="recap-item">
+  <strong>Téléphone</strong>
+  <span>Non renseigné</span>
+  </div>
+  <div class="recap-item">
+  <strong>E-mail</strong>
+  <span>Non renseigné</span>
+  </div>
+  <div class="recap-item">
+  <strong>Adresse</strong>
+  <span>Non renseignée</span>
+  </div>
+  <div class="recap-item">
+  <strong>Numéro de dossier</strong>
+  <span>HY-2026-014</span>
+  </div>
+  <div class="recap-item">
+  <strong>Prestation</strong>
+  <span>Conseil stratégique</span>
+  </div>
+  <div class="recap-item">
+  <strong>Statut du dossier</strong>
+  <span>En cours</span>
+  </div>
+  </div>
+  <div class="recap-title">Synthèse financière du dossier</div>
+  <div class="recap-grid">
+  <div class="recap-item">
+  <strong>Honoraires du dossier</strong>
+  <span>2 400,00 $</span>
+  </div>
+  <div class="recap-item">
+  <strong>Part de l'avocat</strong>
+  <span>Selon les paramètres</span>
+  </div>
+  <div class="recap-item">
+  <strong>Marge du cabinet</strong>
+  <span>Selon les paramètres</span>
+  </div>
+  </div>
+  </section>
+  <section class="section">
+  <div class="section-heading">
+  <span class="section-number">02</span>
+  <div>
+  <h3>Informations de facturation</h3>
+  <p>Définissez la date et le statut initial de la facture.</p>
+  </div>
+  </div>
+  <div class="grid grid-2">
+  <div class="field">
+  <label for="date">Date de facturation <span class="required">*</span>
+  </label>
+  <input id="date" name="date" type="date" placeholder="" required>
+  </div>
+  <div class="field">
+  <label for="statut">Statut initial de la facture</label>
+  <select id="statut" name="statut" >
+  <option value="">— Sélectionner —</option>
+  <option>En attente</option>
+  <option>Payée</option>
+  <option>Annulée</option>
+  </select>
+  </div>
+  </div>
+  <div class="amount-note">
+  <b>ℹ</b>
+  <span>Le montant HT, les taxes et le total TTC seront calculés automatiquement à partir des informations du dossier et des formules présentes dans l’onglet Facturation.</span>
+  </div>
+  </section>
+  <div class="form-actions">
+  <button class="button button-primary" data-demo-action>💶 CRÉER LA FACTURE</button>
+  </div>
+  <div class="notice">Aperçu local : la liste et la synthèse illustrent la structure du formulaire. Aucune facture n’est créée ni envoyée.</div>
+  </form>
+      <footer class="page-footer">CABINET HYDE · GESTION ADMINISTRATIVE</footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,1 +1,127 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=source-pages/suppressions.html"><title>Cabinet Hyde</title><p><a href="source-pages/suppressions.html">Continuer vers le module</a></p></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d3047">
+  <title>Gestion des suppressions · Cabinet Hyde</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script><script src="bridge.js"></script><script src="nav.js" defer></script>
+</head>
+<body data-admin="true">
+  <aside class="app-sidebar" data-sidebar aria-label="Navigation principale">
+  </aside>
+  <main class="app-main">
+    <div class="mobile-topbar">
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button>
+  <span class="mobile-brand">CABINET HYDE</span>
+  </div>
+    <div class="page-wrap">
+      <p class="breadcrumb">Cabinet Hyde <span aria-hidden="true">/</span> Gestion des suppressions</p>
+      <header class="page-heading">
+  <div>
+  <p class="eyebrow">CABINET HYDE · ESPACE DE GESTION</p>
+  <h1>Gestion des suppressions</h1>
+  <p>Consulter et supprimer les factures ou les dossiers enregistrés.</p>
+  </div>
+  </header>
+      <section class="panel">
+  <div class="panel-head">
+  <div>
+  <h2>Factures</h2>
+  <p class="panel-intro">Sélectionner les éléments du registre de facturation.</p>
+  </div>
+  </div>
+  <div class="table-scroll">
+  <table class="data-table">
+  <thead>
+  <tr>
+  <th>
+  </th>
+  <th>Facture</th>
+  <th>Client</th>
+  <th>Statut</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td>
+  <input type="checkbox" aria-label="Sélectionner FAC-2026-008">
+  </td>
+  <td>
+  <strong>FAC-2026-008</strong>
+  </td>
+  <td>Société Bellombre</td>
+  <td>
+  <span class="status status-orange">Partiellement réglée</span>
+  </td>
+  </tr>
+  <tr>
+  <td>
+  <input type="checkbox" aria-label="Sélectionner FAC-2026-007">
+  </td>
+  <td>
+  <strong>FAC-2026-007</strong>
+  </td>
+  <td>Juliette Moreau</td>
+  <td>
+  <span class="status status-green">Payée</span>
+  </td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  </section>
+  <section class="panel">
+  <div class="panel-head">
+  <div>
+  <h2>Dossiers</h2>
+  <p class="panel-intro">Sélectionner les dossiers enregistrés dans le tableur.</p>
+  </div>
+  </div>
+  <div class="table-scroll">
+  <table class="data-table">
+  <thead>
+  <tr>
+  <th>
+  </th>
+  <th>Dossier</th>
+  <th>Client</th>
+  <th>Statut</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td>
+  <input type="checkbox">
+  </td>
+  <td>
+  <strong>HY-2026-014</strong>
+  </td>
+  <td>Société Bellombre</td>
+  <td>En cours</td>
+  </tr>
+  <tr>
+  <td>
+  <input type="checkbox">
+  </td>
+  <td>
+  <strong>HY-2026-013</strong>
+  </td>
+  <td>Juliette Moreau</td>
+  <td>Clôturé</td>
+  </tr>
+  </tbody>
+  </table>
+  </div>
+  </section>
+  <div class="button-row">
+  <button class="button button-light" data-demo-action>Tout sélectionner</button>
+  <button class="button button-danger" data-demo-action>🗑 SUPPRIMER LA SÉLECTION</button>
+  </div>
+  <p class="help">Toute suppression serait irréversible en mode connecté. L’aperçu n’effectue aucune suppression.</p>
+      <footer class="page-footer">CABINET HYDE · GESTION ADMINISTRATIVE</footer>
+    </div>
+  </main>
+</body>
+</html>

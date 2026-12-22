@@ -1,1 +1,185 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=source-pages/consultation-dossiers.html"><title>Cabinet Hyde</title><p><a href="source-pages/consultation-dossiers.html">Continuer vers le module</a></p></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d3047">
+  <title>Consultation d’un dossier · Cabinet Hyde</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script><script src="bridge.js"></script><script src="nav.js" defer></script>
+</head>
+<body data-admin="false">
+  <aside class="app-sidebar" data-sidebar aria-label="Navigation principale">
+  </aside>
+  <main class="app-main">
+    <div class="mobile-topbar">
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button>
+  <span class="mobile-brand">CABINET HYDE</span>
+  </div>
+    <div class="page-wrap">
+      <p class="breadcrumb">Cabinet Hyde <span aria-hidden="true">/</span> Consultation d’un dossier</p>
+      <header class="page-heading">
+  <div>
+  <p class="eyebrow">CABINET HYDE · ESPACE DE GESTION</p>
+  <h1>Consultation d’un dossier</h1>
+  <p>Fiche détaillée, coordonnées, informations juridiques et notes.</p>
+  </div>
+  </header>
+      <section class="section">
+  <div class="section-heading">
+  <span class="section-number">01</span>
+  <div>
+  <h3>Recherche et sélection</h3>
+  <p>Rechercher un dossier du cabinet.</p>
+  </div>
+  </div>
+  <div class="grid grid-2">
+  <div>
+  <label>RECHERCHER UN DOSSIER</label>
+  <input placeholder="Numéro, client, avocat…">
+  </div>
+  <div>
+  <label>SÉLECTIONNER LE DOSSIER</label>
+  <select>
+  <option>HY-2026-014 · Société Bellombre</option>
+  <option>HY-2026-013 · Juliette Moreau</option>
+  </select>
+  </div>
+  </div>
+  <div class="button-row">
+  <button class="button button-primary" data-demo-action>OUVRIR LE DOSSIER SÉLECTIONNÉ</button>
+  <a class="button button-light" href="source-pages/dossiers.html">← RETOUR À LA RECHERCHE</a>
+  </div>
+  </section>
+  <section class="section">
+  <div class="section-heading">
+  <span class="section-number">02</span>
+  <div>
+  <h3>Coordonnées du client</h3>
+  <p>Informations de contact et identification du dossier.</p>
+  </div>
+  </div>
+  <div class="grid grid-2">
+  <div class="field">
+  <label for="numero">NUMÉRO DE DOSSIER</label>
+  <input id="numero" name="numero" type="text" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="date">DATE D'OUVERTURE</label>
+  <input id="date" name="date" type="date" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="client">NOM DU CLIENT</label>
+  <input id="client" name="client" type="text" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="telephone">TÉLÉPHONE</label>
+  <input id="telephone" name="telephone" type="tel" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="email">ADRESSE E-MAIL</label>
+  <input id="email" name="email" type="email" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="adresse">ADRESSE POSTALE</label>
+  <input id="adresse" name="adresse" type="text" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="statut">STATUT DU DOSSIER</label>
+  <select id="statut" name="statut" >
+  <option value="">— Sélectionner —</option>
+  <option>Nouveaux</option>
+  <option>En Cours</option>
+  <option>En attente</option>
+  <option>Clôturé</option>
+  </select>
+  </div>
+  </div>
+  <div class="button-row">
+  <button class="button button-light" data-demo-action>ENREGISTRER LE STATUT</button>
+  <button class="button button-primary" data-demo-action>ENREGISTRER LES COORDONNÉES</button>
+  </div>
+  </section>
+  <section class="section">
+  <div class="section-heading">
+  <span class="section-number">03</span>
+  <div>
+  <h3>Informations juridiques</h3>
+  <p>Éléments de suivi et description de l’affaire.</p>
+  </div>
+  </div>
+  <div class="grid grid-2">
+  <div class="field">
+  <label for="prestation">PRESTATION</label>
+  <select id="prestation" name="prestation" >
+  <option value="">— Sélectionner —</option>
+  <option>Consultation juridique</option>
+  <option>Rédaction de contrat</option>
+  <option>Représentation</option>
+  <option>Conseil stratégique</option>
+  </select>
+  </div>
+  <div class="field">
+  <label for="avocat">AVOCAT RESPONSABLE</label>
+  <select id="avocat" name="avocat" >
+  <option value="">— Sélectionner —</option>
+  <option>Éléonore Marchand</option>
+  <option>Gabriel Laurent</option>
+  <option>Camille Delacroix</option>
+  </select>
+  </div>
+  <div class="field">
+  <label for="adverse">PARTIE ADVERSE</label>
+  <input id="adverse" name="adverse" type="text" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="avocat-adverse">AVOCAT ADVERSE</label>
+  <input id="avocat-adverse" name="avocat-adverse" type="text" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="juridiction">JURIDICTION COMPÉTENTE</label>
+  <input id="juridiction" name="juridiction" type="text" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="objet">OBJET DE L'AFFAIRE</label>
+  <input id="objet" name="objet" type="text" placeholder="" >
+  </div>
+  </div>
+  <div class="button-row">
+  <button class="button button-primary" data-demo-action>ENREGISTRER LES INFORMATIONS JURIDIQUES</button>
+  </div>
+  </section>
+  <section class="section">
+  <div class="section-heading">
+  <span class="section-number">04</span>
+  <div>
+  <h3>Résumé et notes</h3>
+  <p>Synthèse du dossier et notes réservées à l’équipe.</p>
+  </div>
+  </div>
+  <div class="grid grid-2">
+  <div class="field">
+  <label for="resume">RÉSUMÉ</label>
+  <textarea id="resume" name="resume">
+  </textarea>
+  </div>
+  <div class="field">
+  <label for="notes">NOTES INTERNES</label>
+  <textarea id="notes" name="notes">
+  </textarea>
+  </div>
+  </div>
+  <div class="button-row">
+  <button class="button button-light" data-demo-action>ENREGISTRER LE RÉSUMÉ</button>
+  <button class="button button-primary" data-demo-action>ENREGISTRER LES NOTES</button>
+  </div>
+  <div class="button-row">
+  <button class="button button-light" data-demo-action>OUVRIR LE DOSSIER</button>
+  <button class="button button-light" data-demo-action>OUVRIR LA FICHE</button>
+  </div>
+  </section>
+      <footer class="page-footer">CABINET HYDE · GESTION ADMINISTRATIVE</footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,49 +1,34 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1d3047">
-  <title>Accueil · Centre de contrôle · Cabinet Hyde</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="config.js">
-  </script>
-  <script src="nav.js" defer>
-  </script>
-</head>
-<body data-admin="false">
-  <aside class="app-sidebar" data-sidebar aria-label="Navigation principale">
-  </aside>
-  <main class="app-main">
-    <div class="mobile-topbar">
-  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button>
-  <span class="mobile-brand">CABINET HYDE</span>
-  </div>
-    <div class="page-wrap">
-      <p class="breadcrumb">Cabinet Hyde <span aria-hidden="true">/</span> Accueil · Centre de contrôle</p>
-      <header class="page-heading">
-  <div>
-  <p class="eyebrow">CABINET HYDE · ESPACE DE GESTION</p>
-  <h1>Accueil · Centre de contrôle</h1>
-  <p>Le cabinet, en un regard. Les tâches essentielles à portée de main.</p>
-  </div>
-  </header>
-      <section class="dashboard-actions" aria-label="Actions courantes">
-  <a class="dashboard-action primary" href="dossiers.html"><span class="module-icon" aria-hidden="true">§</span><span><h2>Dossiers</h2><p>Retrouver et suivre les dossiers du cabinet.</p></span><span class="module-arrow" aria-hidden="true">›</span></a>
-  <a class="dashboard-action primary" href="nouveau-dossier.html"><span class="module-icon" aria-hidden="true">＋</span><span><h2>Nouveau dossier</h2><p>Ouvrir le formulaire de création d’un dossier.</p></span><span class="module-arrow" aria-hidden="true">›</span></a>
-  <a class="dashboard-action" href="consultation-dossiers.html"><span class="module-icon" aria-hidden="true">⌕</span><span><h2>Consulter les dossiers</h2><p>Accéder à la recherche et aux fiches dossier.</p></span><span class="module-arrow" aria-hidden="true">›</span></a>
-  </section>
-  <section class="panel">
-  <div class="panel-head"><div><h2>Autres tâches courantes</h2><p class="panel-intro">Raccourcis vers la facturation, les charges et les informations du cabinet.</p></div></div>
-  <div class="card-grid">
-  <a class="module-card" href="facturer-dossier.html"><span class="module-icon">€</span><span><h3>Créer une facture</h3><p>Accéder au parcours de facturation d’un dossier.</p></span><span class="module-arrow">›</span></a>
-  <a class="module-card" href="gestion-factures.html"><span class="module-icon">▤</span><span><h3>Consulter les factures</h3><p>Ouvrir l’espace de gestion des factures.</p></span><span class="module-arrow">›</span></a>
-  <a class="module-card" href="depenses-charges.html"><span class="module-icon">↘</span><span><h3>Dépenses & charges</h3><p>Accéder au suivi des dépenses du cabinet.</p></span><span class="module-arrow">›</span></a>
-  </div>
-  </section>
-  <p class="notice">Aperçu de l’interface : Les modules raccordés utilisent la Web App via un relais HTTPS. Sans relais configuré, les appels sont bloqués sans données de démonstration.</p>
-      <footer class="page-footer">CABINET HYDE · GESTION ADMINISTRATIVE</footer>
-    </div>
-  </main>
-</body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1d3047"><title>Cabinet Hyde · Accès PIN</title><link rel="stylesheet" href="styles.css"><script src="config.js"></script><script src="bridge.js"></script><script src="nav.js" defer></script></head>
+<body><aside class="app-sidebar" data-sidebar aria-label="Navigation principale"></aside><main class="app-main"><div class="mobile-topbar"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button><span class="mobile-brand">CABINET HYDE</span></div><div class="page-wrap">
+<section id="loginPanel" class="login-card" aria-labelledby="loginTitle"><div class="login-brand">CABINET HYDE</div><p class="eyebrow">ESPACE DE GESTION JURIDIQUE</p><h1 id="loginTitle">Connexion sécurisée</h1><p>Entrez votre code PIN personnel pour vérifier votre session.</p><form id="pinForm"><label for="pin">Code PIN à 4 chiffres</label><input id="pin" name="pin" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4}" maxlength="4" required><button class="button button-primary" type="submit">Vérifier et se connecter</button></form><p id="loginError" class="notice" role="alert" hidden></p><p class="help">L’identité et le rôle sont fournis après validation par le serveur. Aucune connexion de démonstration n’est disponible.</p></section>
+<section id="dashboard" hidden><p class="breadcrumb">Cabinet Hyde <span aria-hidden="true">/</span> Tableau de bord</p><header class="page-heading"><div><p class="eyebrow">CABINET HYDE · ESPACE DE GESTION</p><h1>Tableau de bord</h1><p>Résumé transmis par les services du cabinet.</p></div></header><p id="dashError" class="notice" role="alert" hidden></p><div class="dashboard-actions"><a class="dashboard-action primary" data-module href="source-pages/consultation-dossiers.html"><span class="module-icon">§</span><span><h2>Dossiers</h2><p>Consulter et mettre à jour le registre.</p></span><span class="module-arrow">›</span></a><a class="dashboard-action primary" data-module href="source-pages/nouveau-dossier.html"><span class="module-icon">＋</span><span><h2>Nouveau dossier</h2><p>Créer une affaire.</p></span><span class="module-arrow">›</span></a><a class="dashboard-action" data-module href="source-pages/facturer-dossier.html"><span class="module-icon">€</span><span><h2>Créer une facture</h2><p>Facturer un dossier.</p></span><span class="module-arrow">›</span></a></div><section class="panel"><div class="panel-head"><div><h2>Indicateurs</h2><p class="panel-intro">Données accessibles à votre session.</p></div><button id="refresh" class="button button-light" type="button">↻ Actualiser</button></div><div id="kpis" class="kpi-grid"><p>Chargement…</p></div></section><section class="panel"><div class="panel-head"><h2>Accès directs</h2></div><div class="card-grid"><a class="module-card" data-module href="source-pages/consultation-dossiers.html"><span class="module-icon">⌕</span><span><h3>Consulter les dossiers</h3><p>Recherche, consultation et édition.</p></span><span class="module-arrow">›</span></a><a class="module-card" data-module href="source-pages/gestion-factures.html"><span class="module-icon">▤</span><span><h3>Gestion des factures</h3><p>Registre, règlements et documents.</p></span><span class="module-arrow">›</span></a><a class="module-card" data-admin-only data-module href="source-pages/depenses-charges.html"><span class="module-icon">↘</span><span><h3>Dépenses & charges</h3><p>Accès au suivi des dépenses.</p></span><span class="module-arrow">›</span></a></div></section></section><section id="moduleView" hidden><div class="panel-head module-toolbar"><button id="moduleBack" class="button button-light" type="button">← Retour au tableau de bord</button><h2 id="moduleTitle">Module</h2></div><iframe id="moduleFrame" title="Module Cabinet Hyde" loading="lazy"></iframe></section><footer class="page-footer">CABINET HYDE · GESTION ADMINISTRATIVE</footer></div></main>
+<script>
+(() => {
+  const login=document.getElementById('loginPanel'), dashboard=document.getElementById('dashboard'), moduleView=document.getElementById('moduleView');
+  const showLogin=()=>{login.hidden=false;dashboard.hidden=true;moduleView.hidden=true;};
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const routes=[['source-pages/nouveau-dossier.html','＋','Nouveau dossier',false],['source-pages/consultation-dossiers.html','§','Consulter les dossiers',false],['source-pages/facturer-dossier.html','€','Créer une facture',false],['source-pages/gestion-factures.html','▤','Gestion des factures',false],['source-pages/depenses-charges.html','↘','Dépenses & charges',true],['source-pages/gestion-acces.html','♙','Accès & utilisateurs',true],['source-pages/suppressions.html','⌫','Gestion des suppressions',true]];
+  function renderShell(user){
+    const parts=String(user.nom||user.nomComplet||'').trim().split(/\s+/), first=String(user.prenom||user.firstName||parts[0]||'Non disponible'), last=String(user.nomFamille||user.lastName||(parts.length>1?parts.slice(1).join(' '):'Non disponible')), role=String(user.role||'Utilisateur'), admin=role.toUpperCase()==='ADMIN';
+    const side=document.querySelector('[data-sidebar]');
+    side.innerHTML=`<div class="brand"><span class="brand-mark">H</span><span><strong>CABINET HYDE</strong><small>ESPACE DE GESTION</small></span></div><section class="identity-card" aria-label="Identité vérifiée"><div class="identity-avatar" aria-hidden="true">♙</div><div class="identity-fields"><div><span>Prénom</span><strong>${esc(first)}</strong></div><div><span>Nom</span><strong>${esc(last)}</strong></div><div><span>Rôle</span><strong>${esc(role)}</strong></div></div></section><nav class="nav-groups" aria-label="Rubriques"><div class="nav-group-links">${routes.filter(r=>!r[3]||admin).map(([href,icon,label])=>`<a class="side-link" href="${href}" data-module="${href}"><span class="nav-icon" aria-hidden="true">${icon}</span><span>${label}</span></a>`).join('')}</div></nav><div class="sidebar-bottom"><div class="role-note">Session validée par le serveur.</div><button class="logout-link" type="button" id="shellLogout">↗ Déconnexion</button></div>`;
+    document.querySelectorAll('[data-admin-only]').forEach(el=>{el.hidden=!admin;});
+    document.getElementById('shellLogout').addEventListener('click',()=>HydeBridge.logout());
+    document.querySelector('.menu-toggle')?.addEventListener('click',()=>document.body.classList.toggle('nav-open'));
+    side.querySelectorAll('[data-module]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.body.classList.remove('nav-open');openModule(a.dataset.module,a.textContent.trim());}));
+  }
+  function openModule(path,title){document.getElementById('moduleTitle').textContent=title;const frame=document.getElementById('moduleFrame');frame.src=path;dashboard.hidden=true;moduleView.hidden=false;}
+  const closeModule=()=>{document.getElementById('moduleFrame').src='about:blank';moduleView.hidden=true;dashboard.hidden=false;};
+  document.getElementById('moduleBack').addEventListener('click',closeModule);
+  window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==document.getElementById('moduleFrame').contentWindow)return;if(e.data?.type==='CABINET_HYDE_CLOSE_MODULE')closeModule();if(e.data?.type==='CABINET_HYDE_LOGOUT')HydeBridge.logout();if(e.data?.type==='CABINET_HYDE_SESSION_EXPIRED'){HydeBridge.clearSession();closeModule();showLogin();}});
+  document.querySelectorAll('a[data-module][href^="source-pages/"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openModule(a.getAttribute('href'),a.querySelector('h2,h3')?.textContent||a.textContent.trim());}));
+  const loadDash=async()=>{const box=document.getElementById('kpis'),err=document.getElementById('dashError');box.innerHTML='<p>Chargement des dossiers…</p>';err.hidden=true;try{const cases=await HydeBridge.call('hydeObtenirDossiersConsultation');const open=(cases||[]).filter(x=>!/^cl[oô]tur[eé]$/i.test(x.statut||'')).length;box.innerHTML=`<article class="kpi-card"><div class="kpi-top">Dossiers ouverts</div><div class="kpi-value">${open}</div></article>`}catch(e){box.innerHTML='';err.textContent='Chargement impossible : '+e.message;err.hidden=false}};
+  async function start(){
+    try{const user=await HydeBridge.session(false);login.hidden=true;dashboard.hidden=false;renderShell(user);await loadDash();}
+    catch(_){HydeBridge.clearSession();showLogin();}
+  }
+  document.getElementById('pinForm').addEventListener('submit',async e=>{e.preventDefault();const pin=document.getElementById('pin'),err=document.getElementById('loginError'),btn=e.currentTarget.querySelector('button');if(!/^\d{4}$/.test(pin.value)){err.textContent='Le code PIN doit contenir exactement 4 chiffres.';err.hidden=false;return}btn.disabled=true;err.hidden=true;try{const res=await HydeBridge.call('hydeConnexion',[pin.value,'']);if(!res?.success||!res.jeton)throw Error(res?.message||'Connexion refusée.');HydeBridge.setToken(res.jeton);const active=await HydeBridge.call('hydeEnregistrerSessionUtilisateur',[res.jeton]);if(!active?.success)throw Error(active?.message||'Impossible d’activer la session.');const verified=await HydeBridge.call('hydeVerifierMaSession',[res.jeton]);if(!verified?.success||!verified.utilisateur)throw Error(verified?.message||'Session non vérifiée.');sessionStorage.setItem('HYDE_UTILISATEUR',JSON.stringify(verified.utilisateur));login.hidden=true;dashboard.hidden=false;renderShell(verified.utilisateur);await loadDash();}catch(error){HydeBridge.clearSession();err.textContent=error.message;err.hidden=false}finally{btn.disabled=false}});
+  document.getElementById('refresh').addEventListener('click',loadDash);start();
+})();
+</script></body></html>

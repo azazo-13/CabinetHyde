@@ -5,7 +5,6 @@
   <link rel="stylesheet" href="../styles.css">
   <script src="../config.js"></script><script src="../bridge.js"></script><script src="../source-nav.js" defer></script>
 
-  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -630,12 +629,13 @@
         </div>
 
         <div class="field">
-          <label for="email">Adresse e-mail <span class="required">*</span></label>
+          <label for="email">Adresse e-mail</label>
           <input
             id="email"
-            name="email" type="text"
+            name="email"
+            type="email"
             autocomplete="email"
-            placeholder="adresse@exemple.fr" required>
+            placeholder="adresse@exemple.fr">
         </div>
 
         <div class="field full">

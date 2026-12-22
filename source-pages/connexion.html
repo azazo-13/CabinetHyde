@@ -5,7 +5,6 @@
   <link rel="stylesheet" href="../styles.css">
   <script src="../config.js"></script><script src="../bridge.js"></script><script src="../source-nav.js" defer></script>
 
-  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -1095,7 +1094,8 @@ function afficherBienvenue(utilisateur) {
 
   // Fermer après 10 secondes
   setTimeout(function() {
-    google.script.host.close();
+    if (window.parent !== window) { window.parent.postMessage({ type: 'CABINET_HYDE_CLOSE_MODULE' }, location.origin); return; }
+    location.assign('../index.html');
   }, 8000);
 }
 

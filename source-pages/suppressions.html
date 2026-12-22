@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js"></script><script src="../bridge.js"></script><script src="../source-nav.js" defer></script>
+
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --navy:#17263d;
+      --navy-light:#243650;
+      --gold:#b38a4a;
+      --gold-light:#f5eddf;
+      --gold-border:#e8d8ba;
+      --background:#f3f5f8;
+      --surface:#fff;
+      --text:#263449;
+      --muted:#788496;
+      --border:#e4e9f0;
+      --danger:#bd4545;
+      --danger-light:#fff1f0;
+      --success:#287c58;
+      --shadow:0 5px 22px rgba(27,43,65,.055);
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      padding:22px;
+      background:var(--background);
+      color:var(--text);
+      font-family:Arial,Helvetica,sans-serif;
+      font-size:13px;
+    }
+
+    button,input,textarea { font-family:inherit; }
+    button {
+      transition:background .2s,border-color .2s,transform .15s,box-shadow .2s;
+    }
+    button:focus-visible,input:focus-visible,textarea:focus-visible {
+      outline:3px solid rgba(179,138,74,.3);
+      outline-offset:2px;
+    }
+    button:disabled,input:disabled,textarea:disabled {
+      opacity:.45;
+      cursor:not-allowed!important;
+      pointer-events:none;
+    }
+
+    .header {
+      display:flex;
+      align-items:center;
+      gap:15px;
+      padding:19px 22px;
+      margin-bottom:20px;
+      background:var(--navy);
+      border-radius:15px;
+      box-shadow:var(--shadow);
+    }
+    .brand-icon {
+      width:49px;height:49px;flex:0 0 49px;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(220,190,135,.4);
+      border-radius:13px;font-size:25px;
+    }
+    .brand-text { min-width:0; }
+    .header h2 {
+      margin:0 0 5px;color:white;font-size:18px;
+      font-weight:800;letter-spacing:1.5px;
+    }
+    .header p {
+      margin:0;color:#d3b77f;font-size:10px;
+      font-weight:bold;letter-spacing:2px;
+    }
+    .header-tag {
+      margin-left:auto;padding:7px 11px;
+      border:1px solid rgba(220,190,135,.35);
+      border-radius:20px;color:#ead9b7;
+      font-size:10px;white-space:nowrap;
+    }
+
+    .navigation {
+      display:flex;align-items:center;justify-content:space-between;
+      gap:12px;margin-bottom:17px;min-height:36px;
+    }
+    .breadcrumb {
+      color:var(--muted);font-size:11px;font-weight:bold;letter-spacing:.5px;
+    }
+    .breadcrumb strong { color:var(--navy); }
+    .back-btn {
+      display:inline-flex;align-items:center;gap:8px;
+      padding:9px 13px;border:1px solid var(--border);
+      border-radius:8px;background:white;color:var(--navy);
+      font-size:11px;font-weight:bold;cursor:pointer;
+    }
+    .back-btn:hover { background:#eef1f5;border-color:#d2dae4; }
+
+    .view { display:none;animation:apparition .22s ease-out; }
+    .view.active { display:block; }
+    @keyframes apparition {
+      from { opacity:0;transform:translateY(7px); }
+      to { opacity:1;transform:translateY(0); }
+    }
+
+    .page-heading { margin:4px 0 19px; }
+    .page-heading h1 {
+      margin:0 0 7px;color:var(--navy);font-size:21px;letter-spacing:-.4px;
+    }
+    .page-heading p {
+      margin:0;color:var(--muted);font-size:12px;line-height:1.7;
+    }
+    .eyebrow {
+      display:block;margin-bottom:8px;color:var(--gold);
+      font-size:9px;font-weight:800;letter-spacing:2px;
+    }
+
+    .welcome {
+      padding:24px;margin-bottom:19px;
+      border:1px solid rgba(179,138,74,.22);
+      border-radius:14px;
+      background:linear-gradient(115deg,#fff 0%,#fbf8f2 100%);
+      box-shadow:var(--shadow);
+    }
+    .welcome h1 { margin:0 0 8px;color:var(--navy);font-size:22px; }
+    .welcome p {
+      max-width:540px;margin:0;color:var(--muted);
+      font-size:12px;line-height:1.8;
+    }
+
+    .menu-grid {
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+    }
+    .menu-card {
+      position:relative;display:flex;align-items:flex-start;gap:15px;
+      min-height:145px;padding:20px;
+      border:1px solid var(--border);border-radius:13px;
+      background:white;box-shadow:var(--shadow);
+      text-align:left;cursor:pointer;overflow:hidden;
+    }
+    .menu-card:hover {
+      transform:translateY(-2px);border-color:var(--gold-border);
+      box-shadow:0 9px 25px rgba(27,43,65,.09);
+    }
+    .menu-icon {
+      display:flex;align-items:center;justify-content:center;
+      width:49px;height:49px;flex:0 0 49px;
+      border-radius:13px;background:var(--gold-light);font-size:23px;
+    }
+    .menu-content { flex:1;min-width:0; }
+    .menu-content strong {
+      display:block;margin:3px 0 8px;color:var(--navy);
+      font-size:13px;line-height:1.4;letter-spacing:.2px;
+    }
+    .menu-content span {
+      display:block;color:var(--muted);font-size:11px;
+      line-height:1.7;font-weight:normal;
+    }
+    .menu-arrow {
+      position:absolute;right:17px;bottom:15px;
+      color:#a4adba;font-size:19px;
+    }
+    .menu-card-wide { grid-column:auto; }
+
+    .section {
+      padding:19px;margin-bottom:15px;
+      border:1px solid var(--border);border-radius:13px;
+      background:white;box-shadow:var(--shadow);
+    }
+    .section-title {
+      display:flex;align-items:center;gap:10px;
+      padding-bottom:13px;margin-bottom:13px;
+      border-bottom:1px solid var(--border);
+      color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.8px;
+    }
+    .section-icon {
+      display:flex;align-items:center;justify-content:center;
+      width:34px;height:34px;flex:0 0 34px;
+      border-radius:9px;background:var(--gold-light);font-size:17px;
+    }
+    .section-description {
+      margin:-2px 0 15px;color:var(--muted);
+      font-size:12px;line-height:1.7;
+    }
+
+    .admin-grid { display:grid;grid-template-columns:1fr;gap:11px; }
+    .admin-card {
+      display:flex;align-items:center;gap:13px;width:100%;padding:15px;
+      border:1px solid var(--border);border-radius:10px;
+      background:#fbfcfe;text-align:left;cursor:pointer;
+    }
+    .admin-card:hover { background:#f6f7f9;border-color:var(--gold-border); }
+    .admin-card .menu-icon {
+      width:42px;height:42px;flex-basis:42px;font-size:19px;
+    }
+    .admin-card .menu-content strong { margin:0 0 5px;font-size:12px; }
+    .admin-card .menu-content span { font-size:11px; }
+    .admin-arrow { margin-left:auto;color:#9aa5b4;font-size:19px; }
+
+    .tabs {
+      display:grid;grid-template-columns:1fr 1fr;gap:8px;
+      padding:5px;margin-bottom:16px;border-radius:10px;background:#f0f3f7;
+    }
+    .tab {
+      padding:12px 9px;border:1px solid transparent;border-radius:8px;
+      background:transparent;color:#667487;font-size:11px;
+      font-weight:800;cursor:pointer;
+    }
+    .tab:hover { background:#e7ebf1; }
+    .tab.active {
+      background:var(--navy);border-color:var(--navy);color:white;
+      box-shadow:0 3px 8px rgba(23,38,61,.15);
+    }
+
+    .toolbar {
+      display:flex;align-items:center;justify-content:space-between;
+      gap:10px;margin-bottom:11px;
+    }
+    .counter-group { display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
+    .counter {
+      padding:7px 10px;border-radius:20px;background:var(--gold-light);
+      color:#87652e;font-size:11px;font-weight:bold;
+    }
+    .selection-count { color:var(--muted);font-size:11px; }
+    .small-btn {
+      padding:8px 11px;border:1px solid var(--gold-border);
+      border-radius:7px;background:white;color:#8c692f;
+      font-size:11px;font-weight:bold;cursor:pointer;white-space:nowrap;
+    }
+    .small-btn:hover { background:var(--gold-light); }
+
+    #liste {
+      height:285px;overflow-y:auto;border:1px solid var(--border);
+      border-radius:10px;background:#fbfcfe;scrollbar-width:thin;
+    }
+    .item {
+      display:flex;align-items:flex-start;gap:12px;padding:14px;
+      border-bottom:1px solid #edf0f4;cursor:pointer;
+    }
+    .item:last-child { border-bottom:none; }
+    .item:hover { background:#f5f7fa; }
+    .item:has(input:checked) { background:#fbf7ef; }
+    .item input {
+      width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;
+      accent-color:var(--gold);cursor:pointer;
+    }
+    .details { flex:1;min-width:0; }
+    .item-top {
+      display:flex;justify-content:space-between;align-items:center;
+      gap:8px;margin-bottom:6px;
+    }
+    .numero {
+      color:var(--navy);font-size:12px;font-weight:800;overflow-wrap:anywhere;
+    }
+    .item-type {
+      padding:4px 7px;border-radius:5px;background:#eef1f6;
+      color:#65748a;font-size:9px;font-weight:bold;white-space:nowrap;
+    }
+    .info { color:#718094;font-size:11px;line-height:1.75;overflow-wrap:anywhere; }
+    .info strong { color:#44546a; }
+    .empty {
+      display:flex;min-height:180px;align-items:center;justify-content:center;
+      flex-direction:column;gap:9px;padding:25px 15px;
+      color:var(--muted);text-align:center;font-size:12px;
+    }
+    .empty-icon { font-size:28px;opacity:.65; }
+
+    .delete {
+      display:flex;align-items:center;justify-content:center;gap:9px;
+      width:100%;padding:14px;margin-top:13px;
+      border:1px solid var(--danger);border-radius:9px;
+      background:var(--danger);color:white;font-size:12px;
+      font-weight:800;cursor:pointer;
+    }
+    .delete:hover { background:#a93636;box-shadow:0 4px 12px rgba(189,69,69,.2); }
+
+    .action-detail {
+      display:flex;gap:14px;align-items:flex-start;padding:17px;
+      margin-bottom:15px;border:1px solid var(--border);
+      border-radius:11px;background:#fbfcfe;
+    }
+    .action-detail .menu-icon { width:48px;height:48px;flex-basis:48px; }
+    .action-detail strong {
+      display:block;margin:2px 0 7px;color:var(--navy);font-size:13px;
+    }
+    .action-detail p {
+      margin:0;color:var(--muted);font-size:11px;line-height:1.7;
+    }
+    .primary-action {
+      width:100%;padding:14px;border:1px solid var(--navy);
+      border-radius:9px;background:var(--navy);color:white;
+      font-size:11px;font-weight:800;letter-spacing:.4px;cursor:pointer;
+    }
+    .primary-action:hover { background:var(--navy-light); }
+    .danger-action { border-color:var(--danger);background:var(--danger); }
+    .danger-action:hover { background:#a93636; }
+    .warning {
+      display:flex;gap:9px;align-items:flex-start;padding:11px;margin-top:12px;
+      border:1px solid #f0dfc0;border-radius:8px;background:#fffaf1;
+      color:#8a713f;font-size:10px;line-height:1.6;
+    }
+
+    .tarif-form {
+      padding:17px;margin-bottom:17px;border:1px solid var(--gold-border);
+      border-radius:11px;background:#fdfbf7;
+    }
+    .tarif-form h3 { margin:0 0 15px;color:var(--navy);font-size:13px; }
+    .form-grid { display:grid;grid-template-columns:1fr 160px;gap:12px; }
+    .form-field {
+      display:flex;flex-direction:column;gap:6px;margin-bottom:12px;
+    }
+    .form-field label { color:#536176;font-size:11px;font-weight:bold; }
+    .form-field input,.form-field textarea {
+      width:100%;padding:11px;border:1px solid #dce2e9;
+      border-radius:7px;background:white;color:var(--text);font-size:12px;
+    }
+    .form-field textarea { min-height:75px;resize:vertical;line-height:1.6; }
+    .tarif-actions { display:flex;gap:9px;margin-top:5px; }
+    .tarif-actions button {
+      flex:1;min-height:40px;padding:10px;border-radius:8px;
+      font-size:11px;font-weight:800;cursor:pointer;
+    }
+    .tarif-save { border:1px solid var(--navy);background:var(--navy);color:white; }
+    .tarif-save:hover { background:var(--navy-light); }
+    .tarif-cancel { border:1px solid var(--border);background:white;color:#536176; }
+    .tarif-cancel:hover { background:#eef1f5; }
+    .tarif-list { display:flex;flex-direction:column;gap:10px; }
+    .tarif-item {
+      display:flex;align-items:flex-start;gap:12px;padding:14px;
+      border:1px solid var(--border);border-radius:10px;background:#fff;
+    }
+    .tarif-item.inactive { opacity:.65;background:#f7f8fa; }
+    .tarif-item-content { flex:1;min-width:0; }
+    .tarif-item-title {
+      display:flex;justify-content:space-between;align-items:flex-start;
+      gap:10px;margin-bottom:6px;
+    }
+    .tarif-item-title strong { color:var(--navy);font-size:12px;overflow-wrap:anywhere; }
+    .tarif-price { color:#8c692f;font-size:13px;font-weight:800;white-space:nowrap; }
+    .tarif-description { color:var(--muted);font-size:11px;line-height:1.65;overflow-wrap:anywhere; }
+    .tarif-status {
+      display:inline-block;margin-top:8px;padding:4px 7px;border-radius:5px;
+      background:#eaf5ee;color:#287c58;font-size:9px;font-weight:800;
+    }
+    .tarif-status.off { background:#f0f1f3;color:#778191; }
+    .tarif-item-buttons { display:flex;flex-direction:column;gap:6px; }
+    .tarif-item-buttons button {
+      padding:7px 9px;border:1px solid var(--border);border-radius:6px;
+      background:white;color:#536176;font-size:10px;font-weight:bold;cursor:pointer;
+      white-space:nowrap;
+    }
+    .tarif-item-buttons button:hover { background:#f3f5f8;border-color:var(--gold-border); }
+    .tarif-item-buttons .tarif-delete { color:var(--danger);border-color:#efd1d1; }
+    .tarif-item-buttons .tarif-delete:hover { background:var(--danger-light); }
+    .tarif-empty {
+      padding:25px;border:1px dashed #dce2e9;border-radius:9px;
+      color:var(--muted);text-align:center;font-size:12px;
+    }
+    .tarif-checkbox {
+      display:flex;align-items:center;gap:8px;margin:3px 0 14px;
+      color:#536176;font-size:11px;font-weight:bold;
+    }
+    .tarif-checkbox input { width:16px;height:16px;accent-color:var(--gold); }
+
+    /* MODULE SALAIRES ET EFFECTIFS */
+
+    #listeEffectifs {
+      min-height:190px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius:10px;
+      background:#fbfcfe;
+    }
+
+    .effectif-item {
+      display:flex;
+      align-items:center;
+      gap:13px;
+      padding:13px 15px;
+      border-bottom:1px solid #edf0f4;
+      background:white;
+    }
+
+    .effectif-item:last-child { border-bottom:none; }
+
+    .effectif-avatar {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:42px;
+      height:42px;
+      flex:0 0 42px;
+      border-radius:50%;
+      background:var(--gold-light);
+      color:#87652e;
+      font-size:18px;
+    }
+
+    .effectif-informations {
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+      min-width:0;
+    }
+
+    .effectif-informations strong {
+      color:var(--navy);
+      font-size:12px;
+    }
+
+    .effectif-informations span {
+      color:var(--muted);
+      font-size:11px;
+      line-height:1.5;
+    }
+
+    .grille-salariale-placeholder {
+      min-height:190px;
+      padding:20px;
+      border:1px dashed #dce2e9;
+      border-radius:10px;
+      background:#fbfcfe;
+    }
+
+    .effectifs-actions { display:flex;gap:9px;flex-wrap:wrap;margin:0 0 13px; }
+    .effectifs-form {
+      display:none;padding:16px;margin:0 0 15px;
+      border:1px solid var(--gold-border);border-radius:10px;background:#fdfbf7;
+    }
+    .effectifs-form.visible { display:block; }
+    .effectifs-form h3 { margin:0 0 13px;color:var(--navy);font-size:13px; }
+    .effectifs-form-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+    .effectifs-form .form-field { margin-bottom:10px; }
+    .effectifs-form-actions { display:flex;gap:8px;margin-top:8px; }
+    .effectifs-form-actions button {
+      flex:1;padding:10px;border:1px solid var(--border);border-radius:7px;
+      font-size:11px;font-weight:bold;cursor:pointer;
+    }
+    .effectifs-save { background:var(--navy);border-color:var(--navy)!important;color:white; }
+    .effectifs-cancel { background:white;color:#536176; }
+    .effectif-item { align-items:flex-start; }
+    .effectif-informations { flex:1; }
+    .effectif-meta { display:flex;gap:7px;flex-wrap:wrap;margin-top:2px; }
+    .effectif-pill {
+      display:inline-block;padding:4px 7px;border-radius:5px;
+      background:#eef1f6;color:#5c6b80;font-size:10px;font-weight:bold;
+    }
+    .effectif-pill.paid { background:#eaf5ee;color:#287c58; }
+    .effectif-pill.unpaid { background:#fff4e5;color:#956b28; }
+    .effectif-buttons { display:flex;gap:6px;flex-wrap:wrap;margin-left:auto; }
+    .effectif-buttons button {
+      padding:7px 9px;border:1px solid var(--border);border-radius:6px;
+      background:white;color:#536176;font-size:10px;font-weight:bold;cursor:pointer;
+    }
+    .effectif-buttons .danger { color:var(--danger);border-color:#efd1d1; }
+    .effectifs-table-wrap { overflow-x:auto;border:1px solid var(--border);border-radius:9px; }
+    .effectifs-table { width:100%;border-collapse:collapse;min-width:620px;background:white; }
+    .effectifs-table th,.effectifs-table td {
+      padding:11px 10px;border-bottom:1px solid #edf0f4;text-align:left;
+      font-size:11px;vertical-align:middle;
+    }
+    .effectifs-table th { background:#f5f7fa;color:var(--navy);font-size:10px;letter-spacing:.3px; }
+    .effectifs-table tr:last-child td { border-bottom:none; }
+    .effectifs-table input {
+      width:100%;min-width:85px;padding:8px;border:1px solid #dce2e9;
+      border-radius:6px;font-size:11px;
+    }
+    .effectifs-table input.grade-name { min-width:105px; }
+    .effectifs-table input.grade-description { min-width:180px; }
+    .effectifs-table .grade-actions { white-space:nowrap; }
+    .effectifs-table .grade-actions button {
+      padding:7px 9px;border:1px solid var(--border);border-radius:6px;
+      background:white;color:#536176;font-size:10px;font-weight:bold;cursor:pointer;
+    }
+    .effectifs-table .grade-actions .danger { color:var(--danger); }
+    .effectifs-empty { padding:24px;text-align:center;color:var(--muted);font-size:12px; }
+    .effectif-select {
+      padding:7px;border:1px solid #dce2e9;border-radius:6px;
+      background:white;color:var(--text);font-size:10px;
+    }
+    @media (max-width:600px) {
+      .effectifs-form-grid { grid-template-columns:1fr;gap:0; }
+      .effectif-item { flex-wrap:wrap; }
+      .effectif-buttons { width:100%;margin-left:55px; }
+    }
+
+    #message {
+      min-height:0;padding:0;margin:12px 0;color:var(--success);
+      font-size:12px;font-weight:bold;line-height:1.6;
+      text-align:center;white-space:pre-line;
+    }
+    #message:not(:empty) {
+      padding:11px;border:1px solid #d5e9dd;border-radius:8px;background:#f0f8f3;
+    }
+    #message.message-error { color:#a63838;border-color:#f0d2d2;background:var(--danger-light); }
+
+    .close {
+      width:100%;padding:12px;margin-top:12px;
+      border:1px solid #d6dde6;border-radius:9px;background:white;
+      color:#536176;font-size:11px;font-weight:bold;cursor:pointer;
+    }
+    .close:hover { background:#eef1f5; }
+
+    .confirm-overlay {
+      display:none;position:fixed;inset:0;z-index:9999;
+      align-items:center;justify-content:center;padding:18px;
+      background:rgba(16,28,45,.68);backdrop-filter:blur(4px);
+    }
+    .confirm-overlay.visible { display:flex; }
+    .confirm-box {
+      width:100%;max-width:410px;padding:26px;
+      border:1px solid var(--border);border-radius:15px;
+      background:white;text-align:center;
+      box-shadow:0 20px 65px rgba(0,0,0,.2);
+      animation:apparition .2s ease-out;
+    }
+    .confirm-icon {
+      display:flex;width:58px;height:58px;align-items:center;justify-content:center;
+      margin:0 auto 15px;border-radius:17px;background:var(--gold-light);font-size:27px;
+    }
+    .confirm-title { margin-bottom:12px;color:var(--navy);font-size:15px;font-weight:800; }
+    .confirm-text {
+      margin-bottom:22px;color:#68768a;font-size:12px;line-height:1.8;white-space:pre-line;
+    }
+    .confirm-actions { display:flex;gap:10px; }
+    .confirm-actions button {
+      flex:1;padding:12px 8px;border:0;border-radius:8px;
+      font-size:11px;font-weight:800;cursor:pointer;
+    }
+    .confirm-cancel { background:#edf0f4;color:#566477; }
+    .confirm-cancel:hover { background:#dfe4eb; }
+    .confirm-validate { background:var(--navy);color:white; }
+    .confirm-validate:hover { background:var(--navy-light); }
+
+    #verrouillage {
+      display:none;position:fixed;inset:0;z-index:10000;
+      align-items:center;justify-content:center;flex-direction:column;
+      gap:15px;padding:20px;background:rgba(19,32,50,.78);
+      color:white;font-size:13px;font-weight:bold;text-align:center;
+      backdrop-filter:blur(3px);
+    }
+    #verrouillage.visible { display:flex; }
+    .spinner {
+      width:43px;height:43px;border:4px solid rgba(255,255,255,.2);
+      border-top-color:#d8b77d;border-radius:50%;
+      animation:tourner .8s linear infinite;
+    }
+    @keyframes tourner { to { transform:rotate(360deg); } }
+    .verrouillage-detail { color:#d1d9e4;font-size:11px;font-weight:normal; }
+    .footer {
+      padding:17px 0 5px;color:#9aa5b4;font-size:9px;
+      letter-spacing:1.2px;text-align:center;
+    }
+@media (max-width:600px) {
+      body { padding:12px; }
+      .header { padding:15px;gap:11px; }
+      .brand-icon { width:42px;height:42px;flex-basis:42px; }
+      .header h2 { font-size:15px; }
+      .header p { font-size:9px;letter-spacing:1.2px; }
+      .header-tag { display:none; }
+      .welcome { padding:19px; }
+      .welcome h1 { font-size:19px; }
+      .menu-grid { grid-template-columns:1fr;gap:10px; }
+      .menu-card { min-height:120px;padding:16px; }
+      .menu-card-wide { grid-column:auto; }
+      .section { padding:14px; }
+      .toolbar { align-items:flex-start; }
+      .counter-group { gap:5px; }
+      .small-btn { padding:8px;font-size:10px; }
+      #liste { height:270px; }
+      .item { padding:12px 9px;gap:9px; }
+      .confirm-box { padding:21px 17px; }
+      .form-grid { grid-template-columns:1fr;gap:0; }
+      .tarif-item { flex-direction:column; }
+      .tarif-item-buttons { flex-direction:row;flex-wrap:wrap;width:100%; }
+      .tarif-item-buttons button { flex:1; }
+      .tarif-item-title { flex-direction:column; }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+      }
+    }
+  </style>
+</head>
+
+<body data-admin="true"><aside class="app-sidebar" data-sidebar aria-label="Navigation principale"></aside><div class="app-main source-main"><div class="mobile-topbar"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button><span class="mobile-brand">CABINET HYDE</span></div>
+
+  <div class="header">
+    <div class="brand-icon">⚖️</div>
+    <div class="brand-text">
+      <h2>CABINET HYDE</h2>
+      <p>GESTION ET ADMINISTRATION</p>
+    </div>
+    <div class="header-tag">ESPACE ADMINISTRATION</div>
+  </div>
+
+  <div class="navigation">
+    <div class="breadcrumb" id="breadcrumb">
+      CABINET HYDE &nbsp;›&nbsp; <strong>MENU PRINCIPAL</strong>
+    </div>
+    <button class="back-btn" id="boutonRetour"
+      onclick="retourMenu()" style="display:none">
+      ← &nbsp; RETOUR AU MENU
+    </button>
+  </div>
+
+  <!-- MENU PRINCIPAL -->
+
+  <div class="view active" id="vueAccueil">
+    <div class="welcome">
+      <span class="eyebrow">CENTRE DE CONTRÔLE</span>
+      <h1>Bienvenue dans votre espace de gestion</h1>
+      <p>
+        Retrouvez ici les outils d'administration du Cabinet Hyde.
+        Sélectionnez une rubrique pour accéder à son espace de travail.
+      </p>
+    </div>
+
+    <div class="menu-grid">
+
+      <button class="menu-card"
+        onclick="ouvrirVue('suppressions','GESTION DES SUPPRESSIONS')">
+        <div class="menu-icon">🗑️</div>
+        <div class="menu-content">
+          <strong>Gestion des suppressions</strong>
+          <span>Consulter et supprimer les factures ou les dossiers enregistrés dans le tableur.</span>
+        </div>
+        <span class="menu-arrow">›</span>
+      </button>
+
+      <button class="menu-card"
+        onclick="ouvrirVue('administration','GESTION ADMINISTRATIVE')">
+        <div class="menu-icon">⚙️</div>
+        <div class="menu-content">
+          <strong>Gestion administrative</strong>
+          <span>Installation des automatismes et opérations administratives du cabinet.</span>
+        </div>
+        <span class="menu-arrow">›</span>
+      </button>
+
+      <button class="menu-card menu-card-wide"
+        onclick="ouvrirVue('compteurs','GESTION DES COMPTEURS')">
+        <div class="menu-icon">🔢</div>
+        <div class="menu-content">
+          <strong>Gestion des compteurs</strong>
+          <span>Réinitialiser les compteurs de numérotation des dossiers et des factures.</span>
+        </div>
+        <span class="menu-arrow">›</span>
+      </button>
+
+      <button class="menu-card"
+        onclick="ouvrirVue('verificationDrive','VÉRIFICATION DE LA STRUCTURE DRIVE')">
+        <div class="menu-icon">🔍</div>
+        <div class="menu-content">
+          <strong>Vérification de la structure Google Drive</strong>
+          <span>Vérifier la présence du dossier principal et des quatre dossiers de classement du Cabinet Hyde.</span>
+        </div>
+        <span class="menu-arrow">›</span>
+      </button>
+
+      <button class="menu-card menu-card-wide"
+        onclick="ouvrirVue('gestionCabinet','GESTION GLOBALE DU CABINET')">
+        <div class="menu-icon">🏛️</div>
+        <div class="menu-content">
+          <strong>Gestion globale du cabinet</strong>
+          <span>Accéder à la gestion des comptes ainsi qu'aux outils de gestion du personnel et des effectifs.</span>
+        </div>
+        <span class="menu-arrow">›</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- SOUS-MENU : GESTION GLOBALE -->
+
+  <div class="view" id="vueGestionCabinet">
+    <div class="page-heading">
+      <span class="eyebrow">ADMINISTRATION GÉNÉRALE</span>
+      <h1>Gestion globale du cabinet</h1>
+      <p>
+        Retrouvez dans cet espace les outils de gestion des comptes
+        et les outils de gestion interne du Cabinet Hyde.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon">🏛️</div>
+        <span>GESTION DU CABINET</span>
+      </div>
+
+      <div class="admin-grid">
+
+        <button class="admin-card"
+          id="btnGestionComptes"
+          type="button"
+          onclick="ouvrirGestionComptes()">
+          <div class="menu-icon">👥</div>
+          <div class="menu-content">
+            <strong>Gestion des comptes</strong>
+            <span>
+              Créer et gérer les comptes utilisateurs, les rôles,
+              les codes personnels et les sessions de connexion.
+            </span>
+          </div>
+          <span class="admin-arrow">›</span>
+        </button>
+
+        <button class="admin-card"
+          id="btnSalairesEffectifs"
+          type="button"
+          onclick="ouvrirVue('salairesEffectifs','SALAIRES ET EFFECTIFS')">
+          <div class="menu-icon">💼</div>
+          <div class="menu-content">
+            <strong>Salaires et effectifs</strong>
+            <span>
+              Gestion du personnel, des fonctions, des rémunérations
+              et du suivi des effectifs.
+            </span>
+          </div>
+          <span class="admin-arrow">›</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODULE : SALAIRES ET EFFECTIFS -->
+
+  <div class="view" id="vueSalairesEffectifs">
+    <div class="page-heading">
+      <span class="eyebrow">GESTION DES RESSOURCES HUMAINES</span>
+      <h1>Salaires et effectifs</h1>
+      <p>Gérez les avocats, leurs grades, les rémunérations et les statuts de paiement.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon">👥</div>
+        <span>LISTE DES EFFECTIFS</span>
+      </div>
+      <p class="section-description">
+        Cette interface modifie uniquement le nom, le grade et le statut de paiement.
+      </p>
+
+      <div class="toolbar">
+        <div class="counter-group">
+          <span class="counter" id="compteurEffectifs">Chargement...</span>
+        </div>
+        <button type="button" class="small-btn" onclick="chargerEffectifs()">↻ Actualiser</button>
+      </div>
+
+      <div class="effectifs-actions">
+        <button type="button" class="small-btn" onclick="ouvrirFormulaireEffectif()">＋ Ajouter un avocat</button>
+      </div>
+
+      <div class="effectifs-form" id="formulaireEffectif">
+        <h3 id="titreFormulaireEffectif">Ajouter un avocat</h3>
+        <input type="hidden" id="effectifLigne">
+        <div class="effectifs-form-grid">
+          <div class="form-field">
+            <label for="effectifNom">Nom et prénom</label>
+            <input id="effectifNom" type="text" maxlength="150" placeholder="Nom et prénom de l'avocat">
+          </div>
+          <div class="form-field">
+            <label for="effectifGrade">Grade</label>
+            <select id="effectifGrade" class="effectif-select" style="width:100%">
+              <option value="">Chargement des grades...</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="effectifStatut">Statut de paiement</label>
+            <select id="effectifStatut" class="effectif-select" style="width:100%">
+              <option value="À payer">À payer</option>
+              <option value="Payé">Payé</option>
+            </select>
+          </div>
+        </div>
+        <div class="effectifs-form-actions">
+          <button type="button" class="effectifs-save" onclick="enregistrerEffectif()">ENREGISTRER</button>
+          <button type="button" class="effectifs-cancel" onclick="fermerFormulaireEffectif()">ANNULER</button>
+        </div>
+      </div>
+
+      <div id="listeEffectifs">
+        <div class="empty"><div class="empty-icon">⏳</div>Chargement des effectifs...</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon">💰</div>
+        <span>PARAMÈTRES DES GRADES ET SALAIRES</span>
+      </div>
+      <p class="section-description">
+        Modifiez ici les grades, les salaires fixes, les taux de commission et les descriptions.
+      </p>
+      <div class="toolbar">
+        <div class="counter-group"><span class="counter">4 grades configurables</span></div>
+        <button type="button" class="small-btn" onclick="chargerParametresEffectifs()">↻ Actualiser</button>
+      </div>
+      <div id="listeParametresEffectifs">
+        <div class="empty"><div class="empty-icon">⏳</div>Chargement des paramètres...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GESTION DES SUPPRESSIONS -->
+
+  <div class="view" id="vueSuppressions">
+    <div class="page-heading">
+      <span class="eyebrow">ESPACE DE TRAVAIL</span>
+      <h1>Gestion des suppressions</h1>
+      <p>Sélectionnez les factures ou les dossiers à retirer des tableaux du cabinet.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon">🗑️</div>
+        <span>ÉLÉMENTS À GÉRER</span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tabFactures"
+          onclick="changerOnglet('factures')">💶 FACTURES</button>
+        <button class="tab" id="tabDossiers"
+          onclick="changerOnglet('dossiers')">📁 DOSSIERS</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="counter-group">
+          <span class="counter" id="compteur">Chargement...</span>
+          <span class="selection-count" id="compteurSelection">0 sélectionné</span>
+        </div>
+        <button class="small-btn" id="btnToutSelectionner"
+          onclick="toutSelectionner()">Tout sélectionner</button>
+      </div>
+
+      <div id="liste">
+        <div class="empty"><div class="empty-icon">⏳</div>Chargement des données...</div>
+      </div>
+
+      <button class="delete" id="btnSupprimer"
+        onclick="supprimerSelection()">🗑️ &nbsp; SUPPRIMER LA SÉLECTION</button>
+
+      <div class="warning">
+        <span>⚠️</span>
+        <span>
+          Les données correspondantes seront effacées du tableur.
+          Les documents Google Docs et les dossiers Drive seront conservés.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU ADMINISTRATION -->
+
+  <div class="view" id="vueAdministration">
+    <div class="page-heading">
+      <span class="eyebrow">PARAMÉTRAGE DU CABINET</span>
+      <h1>Gestion administrative</h1>
+      <p>Retrouvez les opérations techniques et administratives du Cabinet Hyde.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon">⚙️</div>
+        <span>OUTILS D'ADMINISTRATION</span>
+      </div>
+
+      <p class="section-description">
+        Chaque opération dispose de son propre espace et d'une confirmation avant exécution.
+      </p>
+
+      <div class="admin-grid">
+
+        <button class="admin-card" id="btnDrive"
+          onclick="confirmerActionAdmin('drive')">
+          <div class="menu-icon">📂</div>
+          <div class="menu-content">
+            <strong>Automatismes Google Drive</strong>
+            <span>Installer le déclencheur de déplacement automatique des dossiers.</span>
+          </div>
+          <span class="admin-arrow">›</span>
+        </button>
+
+        <button class="admin-card" id="btnFacturation"
+          onclick="confirmerActionAdmin('facturation')">
+          <div class="menu-icon">💶</div>
+          <div class="menu-content">
+            <strong>Automatismes de facturation</strong>
+            <span>Installer le déclencheur automatique de gestion des factures.</span>
+          </div>
+          <span class="admin-arrow">›</span>
+        </button>
+
+        <button class="admin-card" id="btnRaz"
+          onclick="confirmerActionAdmin('raz')">
+          <div class="menu-icon">♻️</div>
+          <div class="menu-content">
+            <strong>Remise à zéro des saisies</strong>
+            <span>Créer une sauvegarde et retirer les factures et dépenses payées des tableaux.</span>
+          </div>
+          <span class="admin-arrow">›</span>
+        </button>
+
+        <button class="admin-card" id="btnTarifs"
+          onclick="ouvrirVue('tarifs','GESTION DES TARIFS DES PRESTATIONS'); chargerTarifs();">
+          <div class="menu-icon">💵</div>
+          <div class="menu-content">
+            <strong>Gestion des tarifs des prestations</strong>
+            <span>Ajouter, modifier, activer ou désactiver les prestations, leurs tarifs en dollars et leurs descriptions.</span>
+          </div>
+          <span class="admin-arrow">›</span>
+          </button>
+          <button class="admin-card"
+            id="btnParametresFinanciers"
+            type="button"
+            onclick="ouvrirVue('finances','PARAMÈTRES FINANCIERS')">
+          <div class="menu-icon">💰</div>
+          <div class="menu-content">
+          <strong>Paramètres financiers</strong>
+          <span>
+            Modifier la trésorerie initiale et le taux d'imposition du cabinet.
+          </span>
+          </div>
+          <span class="admin-arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GESTION DES TARIFS -->
+
+  <div class="view" id="vueTarifs">
+    <div class="page-heading">
+      <span class="eyebrow">PARAMÉTRAGE DES PRESTATIONS</span>
+      <h1>Gestion des tarifs des prestations</h1>
+      <p>
+        Gérez les prestations proposées par le Cabinet Hyde,
+        leurs tarifs en dollars et leurs descriptions.
+        Les modifications sont enregistrées dans les propriétés du script.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon">💵</div>
+        <span>AJOUTER OU MODIFIER UNE PRESTATION</span>
+      </div>
+
+      <div class="tarif-form">
+        <h3 id="titreFormulaireTarif">Nouvelle prestation</h3>
+        <input type="hidden" id="tarifId">
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="tarifNom">Nom de la prestation</label>
+            <input type="text" id="tarifNom" placeholder="Ex. : Consultation juridique">
+          </div>
+          <div class="form-field">
+            <label for="tarifMontant">Tarif en dollars ($)</label>
+            <input type="number" id="tarifMontant" min="0" step="0.01" placeholder="Ex. : 1000">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="tarifDescription">Description de la prestation</label>
+          <textarea id="tarifDescription" placeholder="Décrivez la prestation..."></textarea>
+        </div>
+
+        <label class="tarif-checkbox">
+          <input type="checkbox" id="tarifActif" checked>
+          Prestation active
+        </label>
+
+        <div class="tarif-actions">
+          <button type="button" class="tarif-save" id="btnEnregistrerTarif"
+            onclick="enregistrerTarif()">ENREGISTRER LA PRESTATION</button>
+          <button type="button" class="tarif-cancel"
+            onclick="reinitialiserFormulaireTarif()">ANNULER</button>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <div class="section-icon">📋</div>
+        <span>LISTE DES PRESTATIONS</span>
+      </div>
+
+      <p class="section-description">
+        Les prestations désactivées restent enregistrées, mais sont identifiées comme inactives.
+      </p>
+
+      <div id="listeTarifs" class="tarif-list">
+        <div class="empty"><div class="empty-icon">⏳</div>Chargement des prestations...</div>
+      </div>
+
+      <div class="warning">
+        <span>ℹ️</span>
+        <span>
+          Les tarifs sont conservés dans les propriétés du script Google Apps Script.
+          Ils ne sont pas enregistrés dans une feuille du tableur.
+        </span>
+      </div>
+    </div>
+  </div>
+
+
+<!-- PARAMÈTRES FINANCIERS -->
+
+<div class="view" id="vueFinances">
+
+  <div class="page-heading">
+    <span class="eyebrow">PARAMÉTRAGE FINANCIER</span>
+    <h1>Paramètres financiers</h1>
+    <p>
+      Gérez la trésorerie initiale et le taux d'imposition
+      du Cabinet Hyde.
+    </p>
+  </div>
+
+  <div class="section">
+
+    <div class="section-title">
+      <div class="section-icon">💰</div>
+      <span>TRÉSORERIE ET IMPOSITION</span>
+    </div>
+
+    <div class="tarif-form">
+
+      <div class="form-field">
+        <label for="financeTresorerie">
+          Trésorerie initiale ($)
+        </label>
+        <input
+          type="number"
+          id="financeTresorerie"
+          min="0"
+          step="0.01"
+          placeholder="Montant en dollars">
+      </div>
+
+      <div class="form-field">
+        <label for="financeTauxImposition">
+          Taux d'imposition (%)
+        </label>
+        <input
+          type="number"
+          id="financeTauxImposition"
+          min="0"
+          max="100"
+          step="0.01"
+          placeholder="Exemple : 15">
+      </div>
+
+      <div class="tarif-actions">
+        <button
+          type="button"
+          class="tarif-save"
+          onclick="enregistrerParametresFinanciers()">
+          ENREGISTRER LES PARAMÈTRES
+        </button>
+      </div>
+
+    </div>
+
+    <div class="warning">
+      <span>ℹ️</span>
+      <span>
+        Les paramètres sont enregistrés directement dans la feuille
+        « Paramètres & Tarifs ».
+      </span>
+    </div>
+
+  </div>
+
+</div>
+
+  <!-- GESTION DES COMPTEURS -->
+
+  <div class="view" id="vueCompteurs">
+    <div class="page-heading">
+      <span class="eyebrow">NUMÉROTATION DU CABINET</span>
+      <h1>Gestion des compteurs</h1>
+      <p>Gérez la numérotation automatique des dossiers et des factures.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon">🔢</div>
+        <span>RÉINITIALISATION DES COMPTEURS</span>
+      </div>
+
+      <div class="action-detail">
+        <div class="menu-icon">♻️</div>
+        <div>
+          <strong>Remettre les compteurs à zéro</strong>
+          <p>
+            Cette opération réinitialise les propriétés utilisées pour la numérotation
+            des dossiers et des factures. Elle ne supprime aucune donnée du tableur.
+          </p>
+        </div>
+      </div>
+
+      <button class="primary-action" id="btnRazCompteurs"
+        onclick="remettreCompteursAZero()">♻️ &nbsp; RÉINITIALISER LES COMPTEURS</button>
+
+      <div class="warning">
+        <span>⚠️</span>
+        <span>
+          Cette opération concerne les compteurs de numérotation.
+          Elle ne supprime ni les dossiers, ni les factures, ni les documents Google Drive.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VÉRIFICATION DRIVE -->
+
+  <div class="view" id="vueVerificationDrive">
+    <div class="page-heading">
+      <span class="eyebrow">CONTRÔLE DE GOOGLE DRIVE</span>
+      <h1>Vérification de la structure Drive</h1>
+      <p>
+        Contrôlez la présence du dossier principal et des dossiers nécessaires
+        au classement automatique des dossiers du cabinet.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon">🔍</div>
+        <span>CONTRÔLE DE LA STRUCTURE</span>
+      </div>
+
+      <div class="action-detail">
+        <div class="menu-icon">📂</div>
+        <div>
+          <strong>Vérifier l'organisation Google Drive</strong>
+          <p>
+            Cette opération vérifie la disponibilité des quatre dossiers de classement :
+            Nouveaux, En Cours, En attente et Clôturé.
+            Elle ne supprime aucun fichier et ne modifie aucun dossier.
+          </p>
+        </div>
+      </div>
+
+      <button class="primary-action" id="btnVerificationDrive"
+        onclick="executerVerificationDrive()">🔍 &nbsp; LANCER LA VÉRIFICATION DRIVE</button>
+
+      <div class="warning">
+        <span>ℹ️</span>
+        <span>
+          La vérification utilise la fonction existante du Cabinet Hyde.
+          Si un dossier est introuvable ou inaccessible, une erreur sera signalée.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div id="message" role="status" aria-live="polite"></div>
+
+  <button class="close" onclick="google.script.host.close()">
+    ✕ &nbsp; FERMER LE CENTRE DE GESTION
+  </button>
+
+  <div class="footer">CABINET HYDE &nbsp; • &nbsp; GESTION INTERNE</div>
+
+  <!-- CONFIRMATION -->
+
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="confirm-icon" id="confirmIcon">⚠️</div>
+      <div class="confirm-title" id="confirmTitle">CONFIRMATION</div>
+      <div class="confirm-text" id="confirmText"></div>
+      <div class="confirm-actions">
+        <button class="confirm-cancel" id="confirmCancel"
+          onclick="fermerConfirmation()">ANNULER</button>
+        <button class="confirm-validate" id="confirmValidate">CONFIRMER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERROUILLAGE -->
+
+  <div id="verrouillage">
+    <div class="spinner"></div>
+    <div id="verrouillageTexte">TRAITEMENT EN COURS...</div>
+    <div class="verrouillage-detail">Veuillez patienter jusqu'à la fin de l'opération.</div>
+  </div>
+
+<script>
+  let donnees = { factures: [], dossiers: [] };
+  let ongletActif = 'factures';
+  let traitementEnCours = false;
+  let confirmationOuverte = false;
+  let actionConfirmation = null;
+  let prestationsTarifs = [];
+  let effectifsCabinet = [];
+  let gradesEffectifs = [];
+
+  let etatsDisabledAvantVerrouillage = new Map();
+
+  /* NAVIGATION */
+
+  function ouvrirVue(nom, titre) {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    document.querySelectorAll('.view').forEach(function(vue) {
+      vue.classList.remove('active');
+    });
+
+    const correspondance = {
+      accueil: 'vueAccueil',
+      suppressions: 'vueSuppressions',
+      administration: 'vueAdministration',
+      gestionCabinet: 'vueGestionCabinet',
+      salairesEffectifs: 'vueSalairesEffectifs',
+      compteurs: 'vueCompteurs',
+      tarifs: 'vueTarifs',
+      finances: 'vueFinances',
+      verificationDrive: 'vueVerificationDrive'
+    };
+
+    const cible = document.getElementById(correspondance[nom]);
+    if (!cible) return;
+
+    cible.classList.add('active');
+
+    const estAccueil = nom === 'accueil';
+
+    document.getElementById('boutonRetour').style.display =
+      estAccueil ? 'none' : 'inline-flex';
+
+    document.getElementById('breadcrumb').innerHTML = estAccueil
+      ? 'CABINET HYDE &nbsp;›&nbsp; <strong>MENU PRINCIPAL</strong>'
+      : 'CABINET HYDE &nbsp;›&nbsp; <strong>' + echapper(titre || '') + '</strong>';
+
+    masquerMessage();
+
+    if (nom === 'salairesEffectifs') {
+      chargerEffectifs();
+      chargerParametresEffectifs();
+    }
+    if (nom === 'finances') {
+      chargerParametresFinanciers();
+    }
+  }
+
+  function retourMenu() {
+    ouvrirVue('accueil');
+  }
+
+  /* OUVERTURE DE LA GESTION DES COMPTES */
+
+  function ouvrirGestionComptes() {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    if (!verrouillerInterface('OUVERTURE DE LA GESTION DES COMPTES...')) return;
+
+    google.script.run
+      .withSuccessHandler(function() {
+        deverrouillerInterface();
+      })
+      .withFailureHandler(function(e) {
+        deverrouillerInterface();
+        afficherErreur(e);
+      })
+      .hydeOuvrirGestionAcces();
+  }
+
+  /* VERROUILLAGE */
+
+  function verrouillerInterface(message) {
+    if (traitementEnCours) return false;
+
+    traitementEnCours = true;
+    etatsDisabledAvantVerrouillage.clear();
+
+    document.getElementById('verrouillageTexte').textContent =
+      message || 'TRAITEMENT EN COURS...';
+
+    document.getElementById('verrouillage').classList.add('visible');
+
+    document.querySelectorAll('button, input, select, textarea').forEach(function(element) {
+      etatsDisabledAvantVerrouillage.set(element, element.disabled);
+      element.disabled = true;
+    });
+
+    return true;
+  }
+
+  function deverrouillerInterface() {
+    document.getElementById('verrouillage').classList.remove('visible');
+
+    etatsDisabledAvantVerrouillage.forEach(function(disabled, element) {
+      if (element && element.isConnected) element.disabled = disabled;
+    });
+
+    etatsDisabledAvantVerrouillage.clear();
+    traitementEnCours = false;
+
+    document.getElementById('confirmOverlay').classList.remove('visible');
+    confirmationOuverte = false;
+    actionConfirmation = null;
+  }
+
+  /* CHARGEMENT DES DONNÉES */
+
+  function chargerDonnees() {
+    if (traitementEnCours) return;
+    if (!verrouillerInterface('CHARGEMENT DES DONNÉES...')) return;
+
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        if (resultat) {
+          donnees = resultat;
+          afficherListe();
+        } else {
+          afficherMessage('Impossible de charger les données.');
+        }
+        deverrouillerInterface();
+      })
+      .withFailureHandler(function(e) {
+        deverrouillerInterface();
+        afficherErreur(e);
+      })
+      .hydeObtenirDonneesSuppressions();
+  }
+
+  /* ONGLET FACTURES / DOSSIERS */
+
+  function changerOnglet(onglet) {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    ongletActif = onglet;
+    document.getElementById('tabFactures').classList.toggle('active', onglet === 'factures');
+    document.getElementById('tabDossiers').classList.toggle('active', onglet === 'dossiers');
+    afficherListe();
+  }
+
+  function echapper(texte) {
+    return String(texte ?? '').replace(/[&<>"']/g, function(c) {
+      return {
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[c];
+    });
+  }
+
+  function afficherListe() {
+    const liste = document.getElementById('liste');
+    const elements = donnees[ongletActif] || [];
+
+    document.getElementById('compteur').textContent = elements.length + ' élément(s)';
+    mettreAJourCompteurSelection();
+
+    if (elements.length === 0) {
+      liste.innerHTML = '<div class="empty"><div class="empty-icon">📂</div>Aucun élément disponible.</div>';
+      return;
+    }
+
+    liste.innerHTML = elements.map(function(item, index) {
+      const informations = ongletActif === 'factures'
+        ? `
+          <strong>Date :</strong> ${echapper(item.date)}<br>
+          <strong>Dossier :</strong> ${echapper(item.dossier)}<br>
+          <strong>Client :</strong> ${echapper(item.client)}<br>
+          <strong>Avocat :</strong> ${echapper(item.avocat)}<br>
+          <strong>Statut :</strong> ${echapper(item.statut)}
+        `
+        : `
+          <strong>Date :</strong> ${echapper(item.date)}<br>
+          <strong>Client :</strong> ${echapper(item.client)}<br>
+          <strong>Prestation :</strong> ${echapper(item.prestation)}<br>
+          <strong>Avocat :</strong> ${echapper(item.avocat)}<br>
+          <strong>Statut :</strong> ${echapper(item.statut)}
+        `;
+
+      const type = ongletActif === 'factures' ? 'FACTURE' : 'DOSSIER';
+
+      return `
+        <label class="item">
+          <input type="checkbox" class="selection"
+            data-index="${index}" onchange="mettreAJourCompteurSelection()">
+          <div class="details">
+            <div class="item-top">
+              <div class="numero">${echapper(item.numero)}</div>
+              <span class="item-type">${type}</span>
+            </div>
+            <div class="info">${informations}</div>
+          </div>
+        </label>
+      `;
+    }).join('');
+  }
+
+  function mettreAJourCompteurSelection() {
+    const cases = document.querySelectorAll('.selection');
+    const selectionnes = document.querySelectorAll('.selection:checked');
+    const nombre = selectionnes.length;
+
+    document.getElementById('compteurSelection').textContent =
+      nombre + (nombre > 1 ? ' sélectionnés' : ' sélectionné');
+
+    document.getElementById('btnToutSelectionner').textContent =
+      cases.length && nombre === cases.length
+        ? 'Tout désélectionner'
+        : 'Tout sélectionner';
+  }
+
+  function toutSelectionner() {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    const cases = Array.from(document.querySelectorAll('.selection'));
+    const tousCoches = cases.length > 0 && cases.every(function(c) {
+      return c.checked;
+    });
+
+    cases.forEach(function(c) { c.checked = !tousCoches; });
+    mettreAJourCompteurSelection();
+  }
+
+  /* CONFIRMATIONS */
+
+  function afficherConfirmation(titre, texte, icone, callback) {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    confirmationOuverte = true;
+
+    const overlay = document.getElementById('confirmOverlay');
+    const bouton = document.getElementById('confirmValidate');
+
+    document.getElementById('confirmTitle').textContent = titre;
+    document.getElementById('confirmText').textContent = texte;
+    document.getElementById('confirmIcon').textContent = icone;
+
+    bouton.disabled = false;
+    bouton.textContent = 'CONFIRMER';
+
+    actionConfirmation = callback;
+    bouton.onclick = validerConfirmation;
+
+    overlay.classList.add('visible');
+    document.getElementById('confirmCancel').focus();
+  }
+
+  function validerConfirmation() {
+    if (traitementEnCours || !confirmationOuverte || !actionConfirmation) return;
+
+    const callback = actionConfirmation;
+    confirmationOuverte = false;
+    actionConfirmation = null;
+
+    document.getElementById('confirmOverlay').classList.remove('visible');
+    callback();
+  }
+
+  function fermerConfirmation() {
+    if (traitementEnCours) return;
+
+    document.getElementById('confirmOverlay').classList.remove('visible');
+    confirmationOuverte = false;
+    actionConfirmation = null;
+  }
+
+  /* SUPPRESSION */
+
+  function supprimerSelection() {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    const cases = Array.from(document.querySelectorAll('.selection:checked'));
+
+    if (cases.length === 0) {
+      afficherMessage('Veuillez sélectionner au moins un élément.');
+      return;
+    }
+
+    const ongletSelection = ongletActif;
+    const selection = cases.map(function(checkbox) {
+      return donnees[ongletSelection][Number(checkbox.dataset.index)];
+    });
+
+    const type = ongletSelection === 'factures' ? 'facture(s)' : 'dossier(s)';
+
+    afficherConfirmation(
+      'CONFIRMER LA SUPPRESSION',
+      'Vous allez supprimer ' + selection.length + ' ' + type +
+      ' du tableur.\n\nLes Google Docs et les dossiers Drive seront conservés.\n\nCette opération ne pourra pas être annulée.',
+      '🗑️',
+      function() { executerSuppression(selection, ongletSelection); }
+    );
+  }
+
+  function executerSuppression(selection, onglet) {
+    if (!verrouillerInterface('SUPPRESSION EN COURS...')) return;
+
+    const boutonSupprimer = document.getElementById('btnSupprimer');
+    boutonSupprimer.textContent = 'SUPPRESSION EN COURS...';
+
+    const terminer = function() {
+      boutonSupprimer.textContent = '🗑️  SUPPRIMER LA SÉLECTION';
+      deverrouillerInterface();
+    };
+
+    const succes = function(resultat) {
+      terminer();
+
+      if (!resultat || !resultat.success) {
+        afficherMessage(resultat && resultat.message
+          ? resultat.message : 'La suppression n’a pas abouti.');
+        return;
+      }
+
+      afficherMessage(
+        (resultat.nombreSupprime ?? resultat.compteur ?? 0) + ' élément(s) supprimé(s).'
+      );
+      chargerDonnees();
+    };
+
+    const erreur = function(e) {
+      terminer();
+      afficherErreur(e);
+    };
+
+    if (onglet === 'factures') {
+      google.script.run.withSuccessHandler(succes).withFailureHandler(erreur)
+        .hydeSupprimerFacturesSelectionnees(selection);
+    } else {
+      google.script.run.withSuccessHandler(succes).withFailureHandler(erreur)
+        .hydeSupprimerDossiersSelectionnes(selection);
+    }
+  }
+
+  /* RÉINITIALISATION COMPTEURS */
+
+  function remettreCompteursAZero() {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    afficherConfirmation(
+      'RAZ DES COMPTEURS',
+      'Les compteurs des dossiers et des factures seront réinitialisés.\n\nAucune donnée du tableur ne sera supprimée.\nAucun document Google Docs ou dossier Drive ne sera supprimé.\n\nConfirmer cette opération ?',
+      '♻️',
+      executerRAZCompteurs
+    );
+  }
+
+  function executerRAZCompteurs() {
+    if (!verrouillerInterface('RÉINITIALISATION DES COMPTEURS...')) return;
+
+    const bouton = document.getElementById('btnRazCompteurs');
+    bouton.textContent = 'RÉINITIALISATION EN COURS...';
+
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        bouton.textContent = '♻️  RÉINITIALISER LES COMPTEURS';
+        deverrouillerInterface();
+
+        if (!resultat || !resultat.success) {
+          afficherMessage(resultat && resultat.message
+            ? resultat.message : 'La réinitialisation n’a pas abouti.');
+          return;
+        }
+
+        afficherMessage(
+          '✓ Compteurs réinitialisés : ' +
+          (resultat.nombreSupprime ?? 0) + ' propriété(s) supprimée(s).'
+        );
+      })
+      .withFailureHandler(function(e) {
+        bouton.textContent = '♻️  RÉINITIALISER LES COMPTEURS';
+        deverrouillerInterface();
+        afficherErreur(e);
+      })
+      .hydeRemettreCompteursAZero();
+  }
+
+  /* ADMINISTRATION */
+
+  function confirmerActionAdmin(action) {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    const configurations = {
+      drive: {
+        titre:'INSTALLATION DRIVE',
+        icone:'📂',
+        texte:'Le déclencheur de déplacement automatique des dossiers sera réinstallé.\n\nConfirmer cette opération ?'
+      },
+      facturation: {
+        titre:'INSTALLATION FACTURATION',
+        icone:'💶',
+        texte:'Le déclencheur automatique de gestion des factures sera réinstallé.\n\nConfirmer cette opération ?'
+      },
+      raz: {
+        titre:'REMISE À ZÉRO DES SAISIES',
+        icone:'♻️',
+        texte:'Une sauvegarde complète du classeur sera créée.\n\nLes factures et dépenses payées seront retirées des tableaux. Les autres seront conservées.\n\nConfirmer cette opération ?'
+      }
+    };
+
+    const config = configurations[action];
+    if (!config) return;
+
+    afficherConfirmation(config.titre,config.texte,config.icone,function() {
+      executerActionAdmin(action);
+    });
+  }
+
+  function executerActionAdmin(action) {
+    if (!verrouillerInterface('OPÉRATION EN COURS...')) return;
+
+    const boutons = {
+      drive:document.getElementById('btnDrive'),
+      facturation:document.getElementById('btnFacturation'),
+      raz:document.getElementById('btnRaz')
+    };
+
+    const bouton = boutons[action];
+    if (!bouton) {
+      deverrouillerInterface();
+      return;
+    }
+
+    const texteInitial = bouton.innerHTML;
+    bouton.textContent = 'OPÉRATION EN COURS...';
+
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        bouton.innerHTML = texteInitial;
+        deverrouillerInterface();
+
+        if (!resultat || !resultat.success) {
+          afficherMessage(resultat && resultat.message
+            ? resultat.message : 'L’opération a échoué.');
+          return;
+        }
+
+        afficherMessage('✓ ' + (resultat.message || 'Opération terminée.'));
+      })
+      .withFailureHandler(function(e) {
+        bouton.innerHTML = texteInitial;
+        deverrouillerInterface();
+        afficherErreur(e);
+      })
+      .hydeExecuterActionAdministration(action);
+  }
+
+  /* GESTION DES TARIFS */
+
+  function chargerTarifs() {
+    if (traitementEnCours) return;
+
+    document.getElementById('listeTarifs').innerHTML =
+      '<div class="empty"><div class="empty-icon">⏳</div>Chargement des prestations...</div>';
+
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        prestationsTarifs = Array.isArray(resultat) ? resultat : [];
+        afficherTarifs();
+      })
+      .withFailureHandler(function(e) {
+        document.getElementById('listeTarifs').innerHTML =
+          '<div class="tarif-empty">Impossible de charger les prestations.</div>';
+        afficherErreur(e);
+      })
+      .hydeObtenirTarifsPrestations();
+  }
+
+  function afficherTarifs() {
+    const conteneur = document.getElementById('listeTarifs');
+
+    if (!prestationsTarifs.length) {
+      conteneur.innerHTML = '<div class="tarif-empty">Aucune prestation enregistrée.</div>';
+      return;
+    }
+
+    conteneur.innerHTML = prestationsTarifs.map(function(prestation,index) {
+      const actif = prestation.actif !== false;
+
+      return `
+        <div class="tarif-item ${actif ? '' : 'inactive'}">
+          <div class="tarif-item-content">
+            <div class="tarif-item-title">
+              <strong>${echapper(prestation.nom || '')}</strong>
+              <span class="tarif-price">${formaterTarif(prestation.tarif)} $</span>
+            </div>
+            <div class="tarif-description">
+              ${echapper(prestation.description || 'Aucune description renseignée.')}
+            </div>
+            <span class="tarif-status ${actif ? '' : 'off'}">
+              ${actif ? 'ACTIVE' : 'DÉSACTIVÉE'}
+            </span>
+          </div>
+          <div class="tarif-item-buttons">
+            <button type="button" onclick="modifierTarif(${index})">✏️ Modifier</button>
+            <button type="button" onclick="basculerTarif(${index})">
+              ${actif ? 'Désactiver' : 'Activer'}
+            </button>
+            <button type="button" class="tarif-delete"
+              onclick="confirmerSuppressionTarif(${index})">🗑️ Supprimer</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function formaterTarif(montant) {
+    return Number(montant || 0).toLocaleString('fr-FR',{
+      maximumFractionDigits:2
+    });
+  }
+
+  function modifierTarif(index) {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    const prestation = prestationsTarifs[index];
+    if (!prestation) return;
+
+    document.getElementById('tarifId').value = prestation.id || '';
+    document.getElementById('tarifNom').value = prestation.nom || '';
+    document.getElementById('tarifMontant').value = prestation.tarif ?? '';
+    document.getElementById('tarifDescription').value = prestation.description || '';
+    document.getElementById('tarifActif').checked = prestation.actif !== false;
+    document.getElementById('titreFormulaireTarif').textContent = 'Modifier la prestation';
+    document.getElementById('btnEnregistrerTarif').textContent = 'ENREGISTRER LES MODIFICATIONS';
+    document.getElementById('tarifNom').focus();
+
+    document.getElementById('vueTarifs').scrollIntoView({
+      behavior:'smooth',block:'start'
+    });
+  }
+
+  function reinitialiserFormulaireTarif() {
+    document.getElementById('tarifId').value = '';
+    document.getElementById('tarifNom').value = '';
+    document.getElementById('tarifMontant').value = '';
+    document.getElementById('tarifDescription').value = '';
+    document.getElementById('tarifActif').checked = true;
+    document.getElementById('titreFormulaireTarif').textContent = 'Nouvelle prestation';
+    document.getElementById('btnEnregistrerTarif').textContent = 'ENREGISTRER LA PRESTATION';
+  }
+
+  function enregistrerTarif() {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    const nom = document.getElementById('tarifNom').value.trim();
+    const montantTexte = document.getElementById('tarifMontant').value;
+    const description = document.getElementById('tarifDescription').value.trim();
+    const id = document.getElementById('tarifId').value;
+    const actif = document.getElementById('tarifActif').checked;
+
+    if (!nom) {
+      afficherMessage('Veuillez renseigner le nom de la prestation.');
+      return;
+    }
+
+    if (montantTexte === '' || !Number.isFinite(Number(montantTexte)) ||
+        Number(montantTexte) < 0) {
+      afficherMessage('Veuillez renseigner un tarif valide en dollars.');
+      return;
+    }
+
+    const prestation = {
+      id:id,nom:nom,tarif:Number(montantTexte),
+      description:description,actif:actif
+    };
+
+    if (!verrouillerInterface('ENREGISTREMENT DE LA PRESTATION...')) return;
+
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        deverrouillerInterface();
+
+        if (!resultat || !resultat.success) {
+          afficherMessage(resultat && resultat.message
+            ? resultat.message : 'Impossible d’enregistrer cette prestation.');
+          return;
+        }
+
+        reinitialiserFormulaireTarif();
+        afficherMessage('✓ Prestation enregistrée.');
+        chargerTarifs();
+      })
+      .withFailureHandler(function(e) {
+        deverrouillerInterface();
+        afficherErreur(e);
+      })
+      .hydeEnregistrerTarifPrestation(prestation);
+  }
+
+  function basculerTarif(index) {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    const prestation = prestationsTarifs[index];
+    if (!prestation) return;
+
+    const nouvelleValeur = prestation.actif === false;
+
+    const copie = {
+      id:prestation.id,
+      nom:prestation.nom,
+      tarif:prestation.tarif,
+      description:prestation.description,
+      actif:nouvelleValeur
+    };
+
+    if (!verrouillerInterface('MISE À JOUR DE LA PRESTATION...')) return;
+
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        deverrouillerInterface();
+
+        if (!resultat || !resultat.success) {
+          afficherMessage(resultat && resultat.message
+            ? resultat.message : 'Impossible de modifier le statut de la prestation.');
+          return;
+        }
+
+        afficherMessage(nouvelleValeur
+          ? '✓ Prestation activée.'
+          : '✓ Prestation désactivée.');
+
+        chargerTarifs();
+      })
+      .withFailureHandler(function(e) {
+        deverrouillerInterface();
+        afficherErreur(e);
+      })
+      .hydeEnregistrerTarifPrestation(copie);
+  }
+
+  function confirmerSuppressionTarif(index) {
+    if (traitementEnCours || confirmationOuverte) return;
+
+    const prestation = prestationsTarifs[index];
+    if (!prestation) return;
+
+    afficherConfirmation(
+      'SUPPRIMER LA PRESTATION',
+      'Voulez-vous vraiment supprimer définitivement la prestation « ' +
+      prestation.nom + ' » ?\n\nCette suppression concerne uniquement la grille des tarifs.',
+      '🗑️',
+      function() { supprimerTarif(prestation.id); }
+    );
+  }
+
+  function supprimerTarif(id) {
+    if (!verrouillerInterface('SUPPRESSION DE LA PRESTATION...')) return;
+
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        deverrouillerInterface();
+
+        if (!resultat || !resultat.success) {
+          afficherMessage(resultat && resultat.message
+            ? resultat.message : 'Impossible de supprimer cette prestation.');
+          return;
+        }
+
+        reinitialiserFormulaireTarif();
+        afficherMessage('✓ Prestation supprimée.');
+        chargerTarifs();
+      })
+      .withFailureHandler(function(e) {
+        deverrouillerInterface();
+        afficherErreur(e);
+      })
+      .hydeSupprimerTarifPrestation(id);
+  }
+
+
+  /* GESTION DES EFFECTIFS ET DES GRADES */
+
+  function chargerEffectifs() {
+    const liste = document.getElementById('listeEffectifs');
+    if (!liste || traitementEnCours) return;
+    liste.innerHTML = '<div class="empty"><div class="empty-icon">⏳</div>Chargement des effectifs...</div>';
+
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        effectifsCabinet = resultat && Array.isArray(resultat.effectifs)
+          ? resultat.effectifs : [];
+        afficherEffectifs();
+      })
+      .withFailureHandler(function(e) {
+        liste.innerHTML = '<div class="effectifs-empty">Impossible de charger les effectifs.</div>';
+        afficherErreur(e);
+      })
+      .hydeEffectifsObtenirDonnees();
+  }
+
+  function afficherEffectifs() {
+    const liste = document.getElementById('listeEffectifs');
+    const actifs = effectifsCabinet.filter(function(item) {
+      return String(item.nom || '').trim() !== '';
+    });
+
+    document.getElementById('compteurEffectifs').textContent =
+      actifs.length + (actifs.length > 1 ? ' avocats' : ' avocat');
+
+    if (!actifs.length) {
+      liste.innerHTML = '<div class="empty"><div class="empty-icon">👥</div><strong>Aucun avocat enregistré.</strong><span>Utilisez « Ajouter un avocat » pour compléter les effectifs.</span></div>';
+      return;
+    }
+
+    liste.innerHTML = actifs.map(function(item) {
+      const statut = String(item.statut || '').trim();
+      const paye = statut === 'Payé';
+      return `
+        <div class="effectif-item">
+          <div class="effectif-avatar">⚖️</div>
+          <div class="effectif-informations">
+            <strong>${echapper(item.nom)}</strong>
+            <span>${echapper(item.grade || 'Grade non renseigné')}</span>
+            <div class="effectif-meta">
+              <span class="effectif-pill">Dossiers : ${echapper(item.dossiers || '0')}</span>
+              <span class="effectif-pill">CA : ${echapper(item.chiffreAffaires || '—')}</span>
+              <span class="effectif-pill">Total : ${echapper(item.totalVerse || '—')}</span>
+              <span class="effectif-pill ${paye ? 'paid' : 'unpaid'}">${echapper(statut || 'Statut non renseigné')}</span>
+            </div>
+          </div>
+<div class="effectif-buttons">
+  <button type="button" onclick="editerEffectif(${Number(item.ligne)})">
+    ✏️ Modifier
+  </button>
+
+<button
+  type="button"
+  onclick="basculerStatutEffectif(${Number(item.ligne)})">
+  ${paye ? 'Marquer à payer' : 'Marquer payé'}
+</button>
+
+  <button type="button" class="danger" onclick="confirmerSuppressionEffectif(${Number(item.ligne)})">
+    Supprimer
+  </button>
+</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function chargerParametresEffectifs() {
+    const conteneur = document.getElementById('listeParametresEffectifs');
+    if (!conteneur || traitementEnCours) return;
+    conteneur.innerHTML = '<div class="empty"><div class="empty-icon">⏳</div>Chargement des paramètres...</div>';
+
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        gradesEffectifs = resultat && Array.isArray(resultat.grades)
+          ? resultat.grades : [];
+        afficherParametresEffectifs();
+        remplirSelectGrades();
+      })
+      .withFailureHandler(function(e) {
+        conteneur.innerHTML = '<div class="effectifs-empty">Impossible de charger les paramètres des grades.</div>';
+        afficherErreur(e);
+      })
+      .hydeEffectifsObtenirParametres();
+  }
+
+  function afficherParametresEffectifs() {
+    const conteneur = document.getElementById('listeParametresEffectifs');
+    if (!gradesEffectifs.length) {
+      conteneur.innerHTML = '<div class="effectifs-empty">Aucun paramètre de grade trouvé dans B19:E22.</div>';
+      return;
+    }
+
+    conteneur.innerHTML = `
+      <div class="effectifs-table-wrap">
+        <table class="effectifs-table">
+          <thead>
+            <tr>
+              <th>GRADE</th><th>SALAIRE FIXE ($)</th><th>COMMISSION (%)</th>
+              <th>DESCRIPTION DU POSTE</th><th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${gradesEffectifs.map(function(g) {
+              return `
+                <tr>
+                  <td><input class="grade-name" id="gradeNom${g.ligne}" value="${echapper(g.grade)}" aria-label="Grade"></td>
+                  <td><input type="number" min="0" step="0.01" id="gradeSalaire${g.ligne}" value="${echapper(nombrePourInput(g.salaireFixe))}" aria-label="Salaire fixe"></td>
+                  <td><input type="number" min="0" max="100" step="0.1" id="gradeCommission${g.ligne}" value="${echapper(tauxPourInput(g.tauxCommission))}" aria-label="Commission en pourcentage"></td>
+                  <td><input class="grade-description" id="gradeDescription${g.ligne}" value="${echapper(g.description)}" aria-label="Description"></td>
+                  <td class="grade-actions">
+                    <button type="button" onclick="enregistrerGradeEffectif(${g.ligne})">Enregistrer</button>
+                    <button type="button" class="danger" onclick="confirmerSuppressionGrade(${g.ligne})">Vider</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function nombrePourInput(valeur) {
+    const texte = String(valeur ?? '').replace(/\s/g, '').replace(/[^\d,.-]/g, '').replace(',', '.');
+    const nombre = Number(texte);
+    return Number.isFinite(nombre) ? nombre : '';
+  }
+
+  function tauxPourInput(valeur) {
+    let texte = String(valeur ?? '').trim();
+    if (texte.indexOf('%') !== -1) {
+      texte = texte.replace('%', '').replace(/\s/g, '').replace(',', '.');
+      const n = Number(texte);
+      return Number.isFinite(n) ? n : '';
+    }
+    const n = nombrePourInput(texte);
+    return n <= 1 ? n * 100 : n;
+  }
+
+  function remplirSelectGrades() {
+    const select = document.getElementById('effectifGrade');
+    if (!select) return;
+    const valeurActuelle = select.value;
+    const options = gradesEffectifs.filter(function(g) {
+      return String(g.grade || '').trim() !== '';
+    });
+    select.innerHTML = '<option value="">Sélectionner un grade</option>' +
+      options.map(function(g) {
+        return '<option value="' + echapper(g.grade) + '">' + echapper(g.grade) + '</option>';
+      }).join('');
+    if (options.some(function(g) { return g.grade === valeurActuelle; })) {
+      select.value = valeurActuelle;
+    }
+  }
+
+  function ouvrirFormulaireEffectif() {
+    if (traitementEnCours || confirmationOuverte) return;
+    document.getElementById('titreFormulaireEffectif').textContent = 'Ajouter un avocat';
+    document.getElementById('effectifLigne').value = '';
+    document.getElementById('effectifNom').value = '';
+    document.getElementById('effectifGrade').value = '';
+    document.getElementById('effectifStatut').value = 'À payer';
+    document.getElementById('formulaireEffectif').classList.add('visible');
+    document.getElementById('effectifNom').focus();
+  }
+
+  function editerEffectif(ligne) {
+    if (traitementEnCours || confirmationOuverte) return;
+    const item = effectifsCabinet.find(function(e) { return Number(e.ligne) === Number(ligne); });
+    if (!item) return;
+    document.getElementById('titreFormulaireEffectif').textContent = 'Modifier un avocat';
+    document.getElementById('effectifLigne').value = item.ligne;
+    document.getElementById('effectifNom').value = item.nom || '';
+    document.getElementById('effectifGrade').value = item.grade || '';
+    document.getElementById('effectifStatut').value = item.statut === 'Payé' ? 'Payé' : 'À payer';
+    document.getElementById('formulaireEffectif').classList.add('visible');
+    document.getElementById('effectifNom').focus();
+  }
+
+  function fermerFormulaireEffectif() {
+    document.getElementById('formulaireEffectif').classList.remove('visible');
+    document.getElementById('effectifLigne').value = '';
+  }
+
+  function enregistrerEffectif() {
+    if (traitementEnCours || confirmationOuverte) return;
+    const nom = document.getElementById('effectifNom').value.trim();
+    const grade = document.getElementById('effectifGrade').value;
+    const statut = document.getElementById('effectifStatut').value;
+    const ligne = document.getElementById('effectifLigne').value;
+
+    if (!nom) { afficherMessage('Veuillez saisir le nom et le prénom de l’avocat.'); return; }
+    if (!grade) { afficherMessage('Veuillez sélectionner un grade.'); return; }
+
+    if (!verrouillerInterface('ENREGISTREMENT DE L’AVOCAT...')) return;
+    const donneesAvocat = { nom:nom, grade:grade, statut:statut };
+    if (ligne) donneesAvocat.ligne = Number(ligne);
+
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        deverrouillerInterface();
+        if (!resultat || !resultat.succes) {
+          afficherMessage(resultat && resultat.message ? resultat.message : 'Impossible d’enregistrer cet avocat.');
+          return;
+        }
+        fermerFormulaireEffectif();
+        afficherMessage('✓ Effectif enregistré.');
+        chargerEffectifs();
+      })
+      .withFailureHandler(function(e) { deverrouillerInterface(); afficherErreur(e); })
+      .hydeEffectifsEnregistrerAvocat(donneesAvocat);
+  }
+
+
+
+  function confirmerSuppressionEffectif(ligne) {
+    const item = effectifsCabinet.find(function(e) { return Number(e.ligne) === Number(ligne); });
+    if (!item) return;
+    afficherConfirmation(
+      'SUPPRIMER CET AVOCAT',
+      'Voulez-vous retirer « ' + item.nom + ' » de la liste des effectifs ?\\n\\nLes cellules de calcul D à H ne seront pas modifiées.',
+      '🗑️',
+      function() { supprimerEffectif(ligne); }
+    );
+  }
+
+  function supprimerEffectif(ligne) {
+    if (!verrouillerInterface('SUPPRESSION DE L’AVOCAT...')) return;
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        deverrouillerInterface();
+        if (!resultat || !resultat.succes) {
+          afficherMessage(resultat && resultat.message ? resultat.message : 'Impossible de supprimer cet avocat.');
+          return;
+        }
+        afficherMessage('✓ Avocat retiré des effectifs.');
+        chargerEffectifs();
+      })
+      .withFailureHandler(function(e) { deverrouillerInterface(); afficherErreur(e); })
+      .hydeEffectifsSupprimerAvocat(ligne);
+  }
+
+  function enregistrerGradeEffectif(ligne) {
+    if (traitementEnCours || confirmationOuverte) return;
+    const grade = document.getElementById('gradeNom' + ligne).value.trim();
+    const salaireFixe = Number(document.getElementById('gradeSalaire' + ligne).value);
+    const commissionPourcent = Number(document.getElementById('gradeCommission' + ligne).value);
+    const description = document.getElementById('gradeDescription' + ligne).value.trim();
+
+    if (!grade) { afficherMessage('Le nom du grade est obligatoire.'); return; }
+    if (!Number.isFinite(salaireFixe) || salaireFixe < 0) { afficherMessage('Le salaire fixe doit être positif ou nul.'); return; }
+    if (!Number.isFinite(commissionPourcent) || commissionPourcent < 0 || commissionPourcent > 100) {
+      afficherMessage('Le taux de commission doit être compris entre 0 et 100 %.'); return;
+    }
+
+    if (!verrouillerInterface('ENREGISTREMENT DU GRADE...')) return;
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        deverrouillerInterface();
+        if (!resultat || !resultat.succes) {
+          afficherMessage(resultat && resultat.message ? resultat.message : 'Impossible d’enregistrer le grade.');
+          return;
+        }
+        afficherMessage('✓ Paramètres du grade enregistrés.');
+        chargerParametresEffectifs();
+        chargerEffectifs();
+      })
+      .withFailureHandler(function(e) { deverrouillerInterface(); afficherErreur(e); })
+      .hydeEffectifsEnregistrerGrade({
+        ligne:ligne,
+        grade:grade,
+        salaireFixe:salaireFixe,
+        tauxCommission:commissionPourcent / 100,
+        description:description
+      });
+  }
+
+  function confirmerSuppressionGrade(ligne) {
+    const grade = gradesEffectifs.find(function(g) { return Number(g.ligne) === Number(ligne); });
+    if (!grade) return;
+    afficherConfirmation(
+      'VIDER CE GRADE',
+      'Voulez-vous vider les paramètres de la ligne ' + ligne + ' (« ' + (grade.grade || 'grade vide') + ' ») ?',
+      '⚠️',
+      function() { supprimerGradeEffectif(ligne); }
+    );
+  }
+
+  function supprimerGradeEffectif(ligne) {
+    if (!verrouillerInterface('MISE À JOUR DES PARAMÈTRES...')) return;
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        deverrouillerInterface();
+        if (!resultat || !resultat.succes) {
+          afficherMessage(resultat && resultat.message ? resultat.message : 'Impossible de vider cette ligne.');
+          return;
+        }
+        afficherMessage('✓ Ligne de grade vidée.');
+        chargerParametresEffectifs();
+      })
+      .withFailureHandler(function(e) { deverrouillerInterface(); afficherErreur(e); })
+      .hydeEffectifsSupprimerGrade(ligne);
+  }
+
+  /* VÉRIFICATION DRIVE */
+
+  function executerVerificationDrive() {
+    if (traitementEnCours || confirmationOuverte) return;
+    if (!verrouillerInterface('VÉRIFICATION DE LA STRUCTURE DRIVE...')) return;
+
+    const bouton = document.getElementById('btnVerificationDrive');
+    bouton.textContent = 'VÉRIFICATION EN COURS...';
+
+    google.script.run
+      .withSuccessHandler(function(resultat) {
+        bouton.textContent = '🔍  LANCER LA VÉRIFICATION DRIVE';
+        deverrouillerInterface();
+
+        if (resultat && resultat.success === false) {
+          afficherMessage(resultat.message || 'La vérification Drive a signalé un problème.');
+          document.getElementById('message').classList.add('message-error');
+          return;
+        }
+
+        afficherMessage(
+          resultat && resultat.message
+            ? '✓ ' + resultat.message
+            : '✓ Vérification terminée.'
+        );
+      })
+      .withFailureHandler(function(e) {
+        bouton.textContent = '🔍  LANCER LA VÉRIFICATION DRIVE';
+        deverrouillerInterface();
+        afficherErreur(e);
+      })
+      .hydeVerifierDrive();
+  }
+
+  /* MESSAGES */
+
+  function afficherMessage(message) {
+    const element = document.getElementById('message');
+    element.textContent = message;
+    element.classList.remove('message-error');
+  }
+
+  function masquerMessage() {
+    const element = document.getElementById('message');
+    element.textContent = '';
+    element.classList.remove('message-error');
+  }
+
+  function afficherErreur(e) {
+    const element = document.getElementById('message');
+    element.textContent = 'Erreur : ' + (e && e.message ? e.message : e);
+    element.classList.add('message-error');
+  }
+
+  /* RACCOURCIS CLAVIER */
+
+  document.addEventListener('keydown',function(e) {
+    if (e.key === 'Escape' && confirmationOuverte && !traitementEnCours) {
+      fermerConfirmation();
+    }
+  });
+
+  /* INITIALISATION */
+
+  chargerDonnees();
+
+  function basculerStatutEffectif(ligne) {
+  if (traitementEnCours || confirmationOuverte) return;
+
+  if (!verrouillerInterface('MISE À JOUR DU STATUT...')) {
+    return;
+  }
+
+  google.script.run
+    .withSuccessHandler(function(resultat) {
+      deverrouillerInterface();
+
+      if (!resultat || !resultat.succes) {
+        afficherMessage(
+          resultat && resultat.message
+            ? resultat.message
+            : 'Impossible de modifier le statut.'
+        );
+        return;
+      }
+
+      afficherMessage('✓ Statut modifié : ' + resultat.statut);
+      chargerEffectifs();
+    })
+    .withFailureHandler(function(erreur) {
+      deverrouillerInterface();
+      afficherErreur(erreur);
+    })
+    .hydeEffectifsBasculerStatut(Number(ligne));
+}
+
+function chargerParametresFinanciers() {
+  const tresorerie = document.getElementById('financeTresorerie');
+  const taux = document.getElementById('financeTauxImposition');
+
+  if (!tresorerie || !taux) return;
+
+  tresorerie.value = '';
+  taux.value = '';
+
+  google.script.run
+    .withSuccessHandler(function(resultat) {
+      tresorerie.value = resultat.tresorerie ?? 0;
+      taux.value = resultat.tauxImposition ?? 0;
+    })
+    .withFailureHandler(function(erreur) {
+      afficherErreur(erreur.message || erreur);
+    })
+    .hydeObtenirParametresFinanciers();
+}
+
+
+function enregistrerParametresFinanciers() {
+  if (traitementEnCours || confirmationOuverte) return;
+
+  const tresorerie = Number(
+    document.getElementById('financeTresorerie').value
+  );
+
+  const taux = Number(
+    document.getElementById('financeTauxImposition').value
+  );
+
+  if (!Number.isFinite(tresorerie) || tresorerie < 0) {
+    afficherErreur('La trésorerie doit être un montant positif ou nul.');
+    return;
+  }
+
+  if (!Number.isFinite(taux) || taux < 0 || taux > 100) {
+    afficherErreur('Le taux d’imposition doit être compris entre 0 et 100 %.');
+    return;
+  }
+
+  if (!verrouillerInterface('Enregistrement des paramètres financiers...')) {
+    return;
+  }
+
+  google.script.run
+    .withSuccessHandler(function() {
+      deverrouillerInterface();
+      afficherMessage('Paramètres financiers enregistrés avec succès.');
+    })
+    .withFailureHandler(function(erreur) {
+      deverrouillerInterface();
+      afficherErreur(erreur.message || erreur);
+    })
+    .hydeEnregistrerParametresFinanciers({
+      tresorerie: tresorerie,
+      tauxImposition: taux
+    });
+}
+</script>
+
+</div></body>
+</html>

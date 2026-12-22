@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d3047">
+  <title>Accueil · Centre de contrôle · Cabinet Hyde</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js">
+  </script>
+  <script src="nav.js" defer>
+  </script>
+</head>
+<body data-admin="false">
+  <aside class="app-sidebar" data-sidebar aria-label="Navigation principale">
+  </aside>
+  <main class="app-main">
+    <div class="mobile-topbar">
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button>
+  <span class="mobile-brand">CABINET HYDE</span>
+  </div>
+    <div class="page-wrap">
+      <p class="breadcrumb">Cabinet Hyde <span aria-hidden="true">/</span> Accueil · Centre de contrôle</p>
+      <header class="page-heading">
+  <div>
+  <p class="eyebrow">CABINET HYDE · ESPACE DE GESTION</p>
+  <h1>Accueil · Centre de contrôle</h1>
+  <p>Le cabinet, en un regard. Les tâches essentielles à portée de main.</p>
+  </div>
+  </header>
+      <section class="dashboard-actions" aria-label="Actions courantes">
+  <a class="dashboard-action primary" href="dossiers.html"><span class="module-icon" aria-hidden="true">§</span><span><h2>Dossiers</h2><p>Retrouver et suivre les dossiers du cabinet.</p></span><span class="module-arrow" aria-hidden="true">›</span></a>
+  <a class="dashboard-action primary" href="nouveau-dossier.html"><span class="module-icon" aria-hidden="true">＋</span><span><h2>Nouveau dossier</h2><p>Ouvrir le formulaire de création d’un dossier.</p></span><span class="module-arrow" aria-hidden="true">›</span></a>
+  <a class="dashboard-action" href="consultation-dossiers.html"><span class="module-icon" aria-hidden="true">⌕</span><span><h2>Consulter les dossiers</h2><p>Accéder à la recherche et aux fiches dossier.</p></span><span class="module-arrow" aria-hidden="true">›</span></a>
+  </section>
+  <section class="panel">
+  <div class="panel-head"><div><h2>Autres tâches courantes</h2><p class="panel-intro">Raccourcis vers la facturation, les charges et les informations du cabinet.</p></div></div>
+  <div class="card-grid">
+  <a class="module-card" href="facturer-dossier.html"><span class="module-icon">€</span><span><h3>Créer une facture</h3><p>Accéder au parcours de facturation d’un dossier.</p></span><span class="module-arrow">›</span></a>
+  <a class="module-card" href="gestion-factures.html"><span class="module-icon">▤</span><span><h3>Consulter les factures</h3><p>Ouvrir l’espace de gestion des factures.</p></span><span class="module-arrow">›</span></a>
+  <a class="module-card" href="depenses-charges.html"><span class="module-icon">↘</span><span><h3>Dépenses & charges</h3><p>Accéder au suivi des dépenses du cabinet.</p></span><span class="module-arrow">›</span></a>
+  </div>
+  </section>
+  <p class="notice">Aperçu de l’interface : Les modules raccordés utilisent la Web App via un relais HTTPS. Sans relais configuré, les appels sont bloqués sans données de démonstration.</p>
+      <footer class="page-footer">CABINET HYDE · GESTION ADMINISTRATIVE</footer>
+    </div>
+  </main>
+</body>
+</html>

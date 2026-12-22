@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js"></script><script src="../bridge.js"></script><script src="../source-nav.js" defer></script>
+
+  <base target="_top">
+  <meta charset="UTF-8">
+
+  <style>
+    :root {
+      --navy:#243447;--navy2:#182637;--gold:#b3945e;
+      --bg:#f3f5f8;--white:#fff;--text:#263445;
+      --muted:#7d8996;--border:#e4e9ef;
+      --green:#23845c;--red:#c34d4d;--orange:#c28a36;
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:13px Arial,sans-serif}
+    header{background:linear-gradient(120deg,var(--navy2),var(--navy));color:white;padding:23px 30px;border-bottom:3px solid var(--gold)}
+    .brand{font-size:21px;font-weight:700;letter-spacing:3px}
+    .subtitle{color:#d3bd91;margin-top:6px;font-size:10px;letter-spacing:2px}
+    main{width:100%;max-width:1600px;margin:auto;padding:25px 30px 45px}
+    .topline,.backline{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+    h1{font-size:22px;margin:0;color:var(--navy)}
+    .muted{color:var(--muted);font-size:12px;margin-top:5px}
+    .button{border:0;border-radius:6px;padding:11px 16px;cursor:pointer;font-weight:700;font-size:12px}
+    .button:disabled{opacity:.5;cursor:not-allowed}
+    .primary{background:var(--navy);color:white}
+    .primary:hover{background:var(--navy2)}
+    .gold{background:var(--gold);color:white}
+    .secondary{background:#e9edf2;color:var(--navy)}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:15px}
+    .stat,.panel,.section-card{background:white;border:1px solid var(--border);border-radius:9px}
+    .stat{padding:17px;box-shadow:0 2px 8px #1c2a3a08}
+    .stat-label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+    .stat-value{color:var(--navy);font-size:22px;font-weight:700;margin-top:9px;overflow-wrap:anywhere}
+    .panel,.section-card{margin-bottom:18px;overflow:hidden}
+    .panel-head,.section-head{padding:18px 21px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .panel-title{color:var(--navy);font-size:14px;font-weight:700;letter-spacing:.4px}
+    .filters{padding:15px 20px;display:flex;gap:10px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+    input,select{border:1px solid #dce2e9;background:white;border-radius:6px;padding:11px 12px;color:var(--text);outline:none;font:12px Arial,sans-serif}
+    input:focus,select:focus{border-color:var(--gold)}
+    #search{flex:1;min-width:220px}
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:500px}
+    th{background:#f7f8fa;color:#778391;font-size:10px;text-transform:uppercase;letter-spacing:.7px;text-align:left;padding:14px 18px}
+    td{padding:15px 18px;border-top:1px solid var(--border)}
+    tbody tr{cursor:pointer;transition:background .15s}
+    tbody tr:hover{background:#f8f9fb}
+    tbody tr.selected{background:#f4efe5;box-shadow:inset 3px 0 var(--gold)}
+    .invoice-number{color:var(--navy);font-weight:700;font-size:13px}
+    .status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+    .s-paid{color:#20734e;background:#e4f3eb}
+    .s-partial{color:#9a6a1e;background:#fbf0d9}
+    .s-waiting{color:#52749b;background:#e9f0f8}
+    .s-cancelled{color:#a53d3d;background:#f9e8e8}
+    .selection-bar{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fbfcfd}
+    .selection-label{color:var(--muted);font-size:12px}
+    .empty{text-align:center;padding:45px 20px;color:var(--muted)}
+    #detailView{display:none}
+    .invoice-hero{background:linear-gradient(120deg,var(--navy2),var(--navy));border-radius:10px;padding:24px 27px;color:white;margin-bottom:20px;border-bottom:3px solid var(--gold)}
+    .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .hero-number{font-size:25px;font-weight:700;letter-spacing:.5px}
+    .hero-caption{color:#d3bd91;font-size:10px;letter-spacing:1.5px;margin-bottom:8px}
+    .hero-date{color:#dce3eb;margin-top:7px;font-size:12px}
+    .hero-amount{text-align:right}
+    .hero-amount strong{display:block;font-size:25px;margin-top:7px}
+    .hero-amount span{color:#d3bd91;font-size:10px;letter-spacing:1px}
+    .section-card{margin-bottom:15px}
+    .section-heading{display:flex;align-items:center;gap:12px}
+    .section-number{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:#f2eee6;color:#987b4d;font-weight:700;font-size:12px}
+    .section-title{color:var(--navy);font-weight:700;font-size:13px}
+    .section-body{padding:20px}
+    .data-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .data-cell{background:#f6f8fa;border:1px solid #edf0f3;border-radius:7px;padding:13px 14px;min-width:0}
+    .data-label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
+    .data-value{color:var(--navy);font-size:14px;font-weight:700;overflow-wrap:anywhere}
+    .data-value.large{font-size:19px}
+    .edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .field label{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:7px}
+    .field input,.field select{width:100%}
+    .field-note{color:var(--muted);font-size:11px;margin-top:7px;line-height:1.5}
+    .edit-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+    .inline-edit{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .inline-edit input{flex:1;min-width:180px}
+    .inline-edit .button{white-space:nowrap}
+    .hidden{display:none!important}
+    .payment-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+    .payment-box{background:#f6f8fa;padding:15px;border-radius:7px}
+    .payment-box span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;margin-bottom:7px}
+    .payment-box strong{color:var(--navy);font-size:17px}
+    .progress-track{height:9px;background:#e9edf1;border-radius:20px;overflow:hidden;margin-top:15px}
+    .progress-fill{height:100%;background:var(--green);border-radius:20px;width:0}
+
+    /* Historique des versements : ajout à la section 04 */
+    .payment-history{margin-top:22px}
+    .payment-history-title{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;margin-bottom:10px}
+    .payment-history-table{width:100%;border-collapse:collapse;min-width:0}
+    .payment-history-table th{padding:11px 13px}
+    .payment-history-table td{padding:12px 13px;font-size:12px}
+    .payment-history-empty{background:#f6f8fa;border:1px solid #edf0f3;border-radius:7px;padding:14px;color:var(--muted);font-size:12px}
+
+    .doc-row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    #message{position:fixed;bottom:20px;right:20px;padding:13px 18px;border-radius:7px;background:var(--navy);color:white;box-shadow:0 5px 20px #0002;display:none;z-index:60;max-width:400px}
+    #loading{position:fixed;inset:0;background:#f4f6f8ed;z-index:50;display:none;align-items:center;justify-content:center;color:var(--navy)}
+    .loading-inner{text-align:center}
+    .spinner{width:32px;height:32px;border:3px solid #dce2e9;border-top-color:var(--gold);border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .overlay{position:fixed;inset:0;background:#15233677;display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+    .modal{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:white;border-radius:10px;box-shadow:0 15px 50px #0003}
+    .modal-head{background:var(--navy);color:white;padding:17px 21px;display:flex;justify-content:space-between;align-items:center}
+    .modal-head strong{letter-spacing:.5px}
+    .close{border:0;background:none;color:white;font-size:23px;cursor:pointer}
+    .modal-body{padding:22px}
+
+    @media(max-width:900px){
+      main{padding:20px}
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+
+    @media(max-width:600px){
+      header{padding:19px}
+      main{padding:14px}
+      .stats{gap:8px}
+      .stat{padding:12px}
+      .stat-value{font-size:17px}
+      .data-grid,.edit-grid,.payment-summary{grid-template-columns:1fr}
+      .hero-amount{text-align:left}
+      .hero-number{font-size:20px}
+    }
+  </style>
+</head>
+
+<body><aside class="app-sidebar" data-sidebar aria-label="Navigation principale"></aside><div class="app-main source-main"><div class="mobile-topbar"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button><span class="mobile-brand">CABINET HYDE</span></div>
+
+<header>
+  <div class="brand">CABINET HYDE</div>
+  <div class="subtitle">GESTION ADMINISTRATIVE ET FINANCIÈRE</div>
+</header>
+
+<main>
+
+  <!-- LISTE DES FACTURES -->
+  <div id="listView">
+    <div class="topline">
+      <div>
+        <h1>Gestion des Factures</h1>
+        <div class="muted">Sélection et consultation des factures du cabinet</div>
+      </div>
+      <button class="button primary" id="refreshButton" onclick="chargerFactures()">↻ Actualiser</button>
+    </div>
+
+    <section class="stats">
+      <div class="stat"><div class="stat-label">Factures enregistrées</div><div class="stat-value" id="statNombre">—</div></div>
+      <div class="stat"><div class="stat-label">Total facturé TTC</div><div class="stat-value" id="statTTC">—</div></div>
+      <div class="stat"><div class="stat-label">Total encaissé</div><div class="stat-value" id="statEncaisse">—</div></div>
+      <div class="stat"><div class="stat-label">Reste à encaisser</div><div class="stat-value" id="statRestant">—</div></div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><div class="stat-label">Payées</div><div class="stat-value" id="statPayees">—</div></div>
+      <div class="stat"><div class="stat-label">Partiellement</div><div class="stat-value" id="statPartielles">—</div></div>
+      <div class="stat"><div class="stat-label">En attente</div><div class="stat-value" id="statAttente">—</div></div>
+      <div class="stat"><div class="stat-label">Annulées</div><div class="stat-value" id="statAnnulees">—</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">REGISTRE DES FACTURES</div>
+        <div class="muted" id="resultCount"></div>
+      </div>
+
+      <div class="filters">
+        <input id="search" type="text" placeholder="Rechercher un numéro de facture..." oninput="afficherFactures()">
+
+        <select id="filterStatus" onchange="afficherFactures()">
+          <option value="">Tous les statuts</option>
+          <option value="En attente">En attente</option>
+          <option value="Partiellement">Partiellement</option>
+          <option value="Payée">Payée</option>
+          <option value="Annulée">Annulée</option>
+        </select>
+
+        <select id="filterYear" onchange="afficherFactures()">
+          <option value="">Toutes les années</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>N° Facture</th><th>Date</th><th>Statut</th></tr>
+          </thead>
+          <tbody id="invoiceRows">
+            <tr><td colspan="3" class="empty">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="selection-bar">
+        <div class="selection-label" id="selectionLabel">Sélectionne une facture dans le registre.</div>
+        <button class="button primary" id="openInvoiceButton" disabled onclick="ouvrirFactureSelectionnee()">Ouvrir la facture →</button>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- FICHE DÉTAILLÉE -->
+  <div id="detailView">
+
+    <div class="backline">
+      <button class="button secondary" onclick="retourRegistre()">← Retour au registre</button>
+      <button class="button secondary" onclick="chargerDetailActuel()">↻ Actualiser la fiche</button>
+    </div>
+
+    <div class="invoice-hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-caption">FICHE DE FACTURATION</div>
+          <div class="hero-number" id="heroNumero">—</div>
+          <div class="hero-date" id="heroDate">—</div>
+        </div>
+
+        <div class="hero-amount">
+          <span>MONTANT TOTAL TTC</span>
+          <strong id="heroTTC">—</strong>
+          <div id="heroStatut"></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- SECTION 01 -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-heading">
+          <div class="section-number">01</div>
+          <div class="section-title">Informations générales</div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div id="generalDisplay" class="data-grid"></div>
+
+        <div class="edit-grid" style="margin-top:16px">
+          <div class="field">
+            <label>Date de facture</label>
+            <div class="inline-edit">
+              <input type="date" id="editDate">
+              <button class="button secondary" onclick="enregistrerChamp('date')">Modifier la date</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Numéro de dossier</label>
+            <div class="inline-edit">
+              <input type="text" id="editDossier" placeholder="Numéro du dossier">
+              <button class="button secondary" onclick="enregistrerChamp('dossier')">Modifier le dossier</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-note">
+          Chaque information peut être modifiée indépendamment. Le client, l'avocat et les montants calculés sont actualisés par les formules de la feuille.
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 02 -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-heading">
+          <div class="section-number">02</div>
+          <div class="section-title">Informations client et dossier</div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="data-grid" id="clientDisplay"></div>
+        <div class="field-note">
+          Ces informations proviennent des données du dossier et des formules de la feuille Facturation.
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 03 -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-heading">
+          <div class="section-number">03</div>
+          <div class="section-title">Détail financier</div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="data-grid" id="financialDisplay"></div>
+        <div class="field-note">
+          Les montants HT, taxes et TTC sont calculés par les formules de la feuille. Ils ne sont pas modifiables depuis cette interface.
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 04 : ENCAISSEMENTS ET HISTORIQUE -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-heading">
+          <div class="section-number">04</div>
+          <div class="section-title">Encaissements et solde</div>
+        </div>
+
+        <button class="button primary" id="paymentButton" onclick="ouvrirPaiementDepuisFiche()">
+          Gérer les règlements
+        </button>
+      </div>
+
+      <div class="section-body">
+
+        <div class="payment-summary">
+          <div class="payment-box">
+            <span>Total TTC</span>
+            <strong id="paymentTTC">—</strong>
+          </div>
+
+          <div class="payment-box">
+            <span>Total encaissé</span>
+            <strong id="paymentEncaisse">—</strong>
+          </div>
+
+          <div class="payment-box">
+            <span>Solde restant</span>
+            <strong id="paymentRestant">—</strong>
+          </div>
+        </div>
+
+        <div class="muted" id="paymentProgressText"></div>
+        <div class="progress-track">
+          <div class="progress-fill" id="paymentProgress"></div>
+        </div>
+
+        <!-- HISTORIQUE AJOUTÉ -->
+        <div class="payment-history">
+          <div class="payment-history-title">Historique des versements</div>
+          <div id="paymentHistoryContent">
+            <div class="payment-history-empty">Aucun versement enregistré.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SECTION 05 -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-heading">
+          <div class="section-number">05</div>
+          <div class="section-title">Statut de la facture</div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="data-grid">
+          <div class="data-cell">
+            <div class="data-label">Situation actuelle</div>
+            <div class="data-value" id="statusCurrent">—</div>
+          </div>
+
+          <div class="data-cell">
+            <div class="data-label">Statut enregistré</div>
+            <div class="data-value" id="statusHistorical">—</div>
+          </div>
+
+          <div class="data-cell">
+            <div class="data-label">Conséquence</div>
+            <div class="data-value" id="statusExplanation">—</div>
+          </div>
+        </div>
+
+        <div class="edit-grid" style="margin-top:17px">
+          <div class="field">
+            <label>Modifier le statut</label>
+
+            <select id="editStatus">
+              <option value="En attente">En attente</option>
+              <option value="Partiellement">Partiellement</option>
+              <option value="Payée">Payée</option>
+              <option value="Annulée">Annulée</option>
+            </select>
+
+            <div class="field-note">
+              Partiellement nécessite un encaissement supérieur à zéro et inférieur au total TTC. Payée nécessite un règlement intégral. Une facture encaissée ne peut pas être annulée.
+            </div>
+          </div>
+
+          <div class="field" style="display:flex;align-items:flex-end">
+            <button class="button gold" style="width:100%" onclick="enregistrerStatut()">
+              Enregistrer le statut
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 06 -->
+    <section class="section-card">
+      <div class="section-head">
+        <div class="section-heading">
+          <div class="section-number">06</div>
+          <div class="section-title">Document de facturation</div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="doc-row">
+          <div>
+            <div class="data-value" id="docLabel">Document Google Docs</div>
+            <div class="muted" id="docDescription">Ouvrir le document associé à cette facture.</div>
+          </div>
+
+          <button class="button gold" id="openDocButton" onclick="ouvrirDocumentActuel()">
+            Ouvrir le Google Docs ↗
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+
+<!-- MODAL DE PAIEMENT -->
+<div class="overlay" id="paymentOverlay">
+  <div class="modal">
+
+    <div class="modal-head">
+      <strong>GESTION DES ENCAISSEMENTS</strong>
+      <button class="close" onclick="fermerPaiement()">×</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="field">
+        <label>Facture</label>
+        <input id="paymentInvoice" readonly>
+      </div>
+
+      <div class="field">
+        <label>Total TTC</label>
+        <input id="paymentTotal" readonly>
+      </div>
+
+      <div class="field">
+        <label>Montant déjà encaissé</label>
+        <input id="paymentOld" readonly>
+      </div>
+
+      <div class="field">
+        <label>Total encaissé après règlement</label>
+        <input id="paymentAmount" type="number" min="0" step="0.01" inputmode="decimal">
+      </div>
+
+      <div class="field-note">
+        Saisis le montant cumulé encaissé depuis le début, et non uniquement le montant du dernier versement. Le système calculera automatiquement le nouveau versement et l'ajoutera à l'historique.
+      </div>
+
+      <div class="edit-actions">
+        <button class="button secondary" onclick="fermerPaiement()">Annuler</button>
+        <button class="button primary" id="savePaymentButton" onclick="enregistrerPaiement()">
+          Enregistrer le règlement
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div id="message"></div>
+
+<div id="loading">
+  <div class="loading-inner">
+    <div class="spinner"></div>
+    Traitement en cours...
+  </div>
+</div>
+
+
+<script>
+  let factures = [];
+  let factureSelectionnee = null;
+  let factureActive = null;
+  let chargementEnCours = false;
+  let messageTimer = null;
+
+
+  /************************************************************
+   * OUTILS D'AFFICHAGE
+   ************************************************************/
+
+  function monnaie(valeur) {
+    const montant = Math.round(Number(valeur) || 0);
+
+    const nombre = montant.toLocaleString('fr-FR', {
+      maximumFractionDigits: 0
+    }).replace(/[\u00A0\u202F]/g, ' ');
+
+    return '$' + nombre;
+  }
+
+
+  function echapper(valeur) {
+    return String(valeur == null ? '' : valeur)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+
+  function afficherMessage(texte) {
+    const element = document.getElementById('message');
+
+    element.textContent = texte;
+    element.style.display = 'block';
+
+    if (messageTimer) clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(function() {
+      element.style.display = 'none';
+    }, 6000);
+  }
+
+
+  function chargement(actif) {
+    chargementEnCours = Boolean(actif);
+
+    document.getElementById('loading').style.display =
+      actif ? 'flex' : 'none';
+
+    document.getElementById('refreshButton').disabled = Boolean(actif);
+    document.getElementById('savePaymentButton').disabled = Boolean(actif);
+  }
+
+
+  function classeStatut(statut) {
+    if (statut === 'Payée') return 's-paid';
+    if (statut === 'Partiellement') return 's-partial';
+    if (statut === 'Annulée') return 's-cancelled';
+    return 's-waiting';
+  }
+
+
+  function badgeStatut(statut) {
+    return '<span class="status ' + classeStatut(statut) + '">' +
+      echapper(statut) + '</span>';
+  }
+
+
+  function cellule(label, valeur, large) {
+    return '<div class="data-cell">' +
+      '<div class="data-label">' + echapper(label) + '</div>' +
+      '<div class="data-value ' + (large ? 'large' : '') + '">' +
+      echapper(valeur) + '</div></div>';
+  }
+
+
+  /************************************************************
+   * CHARGEMENT DU REGISTRE
+   ************************************************************/
+
+  function chargerFactures() {
+    if (chargementEnCours) return;
+
+    chargement(true);
+
+    google.script.run
+      .withSuccessHandler(function(r) {
+        chargement(false);
+
+        if (!r || !r.success) {
+          afficherMessage('Impossible de charger les factures.');
+          return;
+        }
+
+        factures = Array.isArray(r.factures) ? r.factures : [];
+
+        afficherStatistiques(r.statistiques || {});
+        remplirAnnees();
+        afficherFactures();
+      })
+      .withFailureHandler(function(e) {
+        chargement(false);
+        afficherMessage(e.message || 'Erreur de chargement.');
+      })
+      .hydeGFListerFactures();
+  }
+
+
+  function afficherStatistiques(s) {
+    document.getElementById('statNombre').textContent = s.nombre || 0;
+    document.getElementById('statTTC').textContent = monnaie(s.totalTTC);
+    document.getElementById('statEncaisse').textContent = monnaie(s.encaisse);
+    document.getElementById('statRestant').textContent = monnaie(s.restant);
+    document.getElementById('statPayees').textContent = s.payees || 0;
+    document.getElementById('statPartielles').textContent = s.partielles || 0;
+    document.getElementById('statAttente').textContent = s.attente || 0;
+    document.getElementById('statAnnulees').textContent = s.annulees || 0;
+  }
+
+
+  function remplirAnnees() {
+    const select = document.getElementById('filterYear');
+    const ancienne = select.value;
+
+    const annees = [...new Set(
+      factures
+        .map(f => f.date ? String(f.date).substring(0, 4) : '')
+        .filter(Boolean)
+    )].sort().reverse();
+
+    select.innerHTML = '<option value="">Toutes les années</option>';
+
+    annees.forEach(function(a) {
+      const option = document.createElement('option');
+      option.value = a;
+      option.textContent = a;
+      select.appendChild(option);
+    });
+
+    select.value = annees.includes(ancienne) ? ancienne : '';
+  }
+
+
+  function afficherFactures() {
+    const recherche = document.getElementById('search').value.toLowerCase().trim();
+    const statut = document.getElementById('filterStatus').value;
+    const annee = document.getElementById('filterYear').value;
+
+    const resultat = factures.filter(function(f) {
+      if (recherche && !String(f.numero).toLowerCase().includes(recherche)) return false;
+      if (statut && f.statut !== statut) return false;
+      if (annee && (!f.date || String(f.date).substring(0, 4) !== annee)) return false;
+      return true;
+    });
+
+    document.getElementById('resultCount').textContent =
+      resultat.length + ' facture(s)';
+
+    const tbody = document.getElementById('invoiceRows');
+
+    if (!resultat.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="3" class="empty">Aucune facture trouvée.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = resultat.map(function(f) {
+      return '<tr data-ligne="' + Number(f.ligne) + '" class="' +
+        (factureSelectionnee &&
+         Number(factureSelectionnee.ligne) === Number(f.ligne)
+          ? 'selected' : '') +
+        '" onclick="selectionnerFacture(' + Number(f.ligne) + ')">' +
+        '<td class="invoice-number">' + echapper(f.numero) + '</td>' +
+        '<td>' + echapper(f.date) + '</td>' +
+        '<td>' + badgeStatut(f.statut) + '</td></tr>';
+    }).join('');
+  }
+
+
+  function selectionnerFacture(ligne) {
+    factureSelectionnee = factures.find(function(f) {
+      return Number(f.ligne) === Number(ligne);
+    }) || null;
+
+    document.querySelectorAll('#invoiceRows tr').forEach(function(tr) {
+      tr.classList.toggle(
+        'selected',
+        Number(tr.dataset.ligne) === Number(ligne)
+      );
+    });
+
+    document.getElementById('selectionLabel').textContent =
+      factureSelectionnee
+        ? 'Facture sélectionnée : ' + factureSelectionnee.numero
+        : 'Sélectionne une facture dans le registre.';
+
+    document.getElementById('openInvoiceButton').disabled =
+      !factureSelectionnee;
+  }
+
+
+  /************************************************************
+   * OUVERTURE ET FERMETURE DE LA FICHE
+   ************************************************************/
+
+  function ouvrirFactureSelectionnee() {
+    if (!factureSelectionnee) {
+      afficherMessage('Sélectionne d’abord une facture.');
+      return;
+    }
+
+    factureActive = factureSelectionnee;
+
+    document.getElementById('listView').style.display = 'none';
+    document.getElementById('detailView').style.display = 'block';
+
+    chargerDetailActuel();
+  }
+
+
+  function retourRegistre() {
+    document.getElementById('detailView').style.display = 'none';
+    document.getElementById('listView').style.display = 'block';
+
+    factureActive = null;
+
+    chargerFactures();
+  }
+
+
+  function chargerDetailActuel() {
+    if (!factureActive || chargementEnCours) return;
+
+    chargement(true);
+
+    google.script.run
+      .withSuccessHandler(function(r) {
+        chargement(false);
+
+        if (!r || !r.success || !r.facture) {
+          afficherMessage('Impossible de récupérer la facture.');
+          return;
+        }
+
+        factureActive = r.facture;
+        afficherFiche(factureActive);
+      })
+      .withFailureHandler(function(e) {
+        chargement(false);
+        afficherMessage(e.message || 'Erreur de lecture.');
+      })
+      .hydeGFObtenirDetailFacture(factureActive.ligne);
+  }
+
+
+  /************************************************************
+   * HISTORIQUE DES VERSEMENTS
+   ************************************************************/
+
+  function afficherHistoriquePaiements(paiements) {
+    const element = document.getElementById('paymentHistoryContent');
+
+    if (!Array.isArray(paiements) || paiements.length === 0) {
+      element.innerHTML =
+        '<div class="payment-history-empty">' +
+        'Aucun versement enregistré.' +
+        '</div>';
+      return;
+    }
+
+    const lignes = paiements.map(function(p) {
+      return '<tr>' +
+        '<td class="invoice-number">' +
+          echapper(p.reference || '') +
+        '</td>' +
+        '<td>' +
+          echapper(p.date || '') +
+        '</td>' +
+        '<td><strong>' +
+          echapper(monnaie(p.montant)) +
+        '</strong></td>' +
+        '</tr>';
+    }).join('');
+
+    element.innerHTML =
+      '<div class="table-wrap">' +
+        '<table class="payment-history-table">' +
+          '<thead>' +
+            '<tr>' +
+              '<th>Référence</th>' +
+              '<th>Date</th>' +
+              '<th>Montant versé</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody>' + lignes + '</tbody>' +
+        '</table>' +
+      '</div>';
+  }
+
+
+  /************************************************************
+   * AFFICHAGE DE LA FICHE
+   ************************************************************/
+
+  function afficherFiche(f) {
+    document.getElementById('heroNumero').textContent = f.numero;
+    document.getElementById('heroDate').textContent =
+      'Date de facture : ' + f.date;
+
+    document.getElementById('heroTTC').textContent = monnaie(f.ttc);
+    document.getElementById('heroStatut').innerHTML = badgeStatut(f.statut);
+
+    document.getElementById('generalDisplay').innerHTML =
+      cellule('Numéro de facture', f.numero) +
+      cellule('Date de facture', f.date) +
+      cellule('Numéro de dossier', f.dossier);
+
+    document.getElementById('clientDisplay').innerHTML =
+      cellule('Client', f.client || 'Non renseigné') +
+      cellule('Avocat', f.avocat || 'Non renseigné') +
+      cellule('Dossier associé', f.dossier || 'Non renseigné');
+
+    document.getElementById('financialDisplay').innerHTML =
+      cellule('Montant HT', monnaie(f.ht), true) +
+      cellule('Taxes', monnaie(f.taxes), true) +
+      cellule('Total TTC', monnaie(f.ttc), true);
+
+    document.getElementById('paymentTTC').textContent = monnaie(f.ttc);
+    document.getElementById('paymentEncaisse').textContent = monnaie(f.encaisse);
+    document.getElementById('paymentRestant').textContent = monnaie(f.restant);
+
+    const pct = f.ttc > 0
+      ? Math.min(100, Math.max(0, f.encaisse / f.ttc * 100))
+      : 0;
+
+    document.getElementById('paymentProgress').style.width = pct + '%';
+
+    document.getElementById('paymentProgressText').textContent =
+      pct.toFixed(1) + ' % du montant TTC encaissé';
+
+    // Actualisation de l'historique à chaque ouverture/relecture.
+    afficherHistoriquePaiements(f.historiquePaiements || []);
+
+    document.getElementById('statusCurrent').innerHTML =
+      badgeStatut(f.statut);
+
+    document.getElementById('statusHistorical').textContent =
+      f.statutHistorique;
+
+    document.getElementById('statusExplanation').textContent =
+      f.statut === 'Partiellement' ? 'Solde encore dû' :
+      f.statut === 'Payée' ? 'Règlement complet' :
+      f.statut === 'Annulée' ? 'Facture annulée' :
+      'Règlement attendu';
+
+    document.getElementById('editStatus').value = f.statutHistorique;
+    document.getElementById('editDate').value = f.date || '';
+    document.getElementById('editDossier').value = f.dossier || '';
+
+    document.getElementById('paymentButton').disabled =
+      f.statut === 'Annulée';
+
+    document.getElementById('openDocButton').disabled =
+      !f.lien && !f.docId;
+
+    document.getElementById('docLabel').textContent =
+      f.lien || f.docId
+        ? 'Document associé disponible'
+        : 'Aucun document associé';
+
+    document.getElementById('docDescription').textContent =
+      f.lien || f.docId
+        ? 'Ouvrir le document Google Docs de cette facture.'
+        : 'Aucun identifiant Google Docs enregistré pour cette facture.';
+  }
+
+
+  /************************************************************
+   * MODIFICATION DATE / DOSSIER
+   ************************************************************/
+
+  function enregistrerChamp(section) {
+    if (!factureActive || chargementEnCours) return;
+
+    let donnees = {};
+
+    if (section === 'date') {
+      donnees.date = document.getElementById('editDate').value;
+
+      if (!donnees.date) {
+        afficherMessage('Saisis une date de facture.');
+        return;
+      }
+
+    } else if (section === 'dossier') {
+      donnees.dossier =
+        document.getElementById('editDossier').value.trim();
+
+      if (!donnees.dossier) {
+        afficherMessage('Saisis un numéro de dossier.');
+        return;
+      }
+
+    } else {
+      afficherMessage('Modification non reconnue.');
+      return;
+    }
+
+    chargement(true);
+
+    google.script.run
+      .withSuccessHandler(function(r) {
+        chargement(false);
+
+        if (!r || !r.success || !r.facture) {
+          afficherMessage('La modification n’a pas été enregistrée.');
+          return;
+        }
+
+        factureActive = r.facture;
+        afficherFiche(factureActive);
+        chargerFacturesSilencieusement();
+
+        afficherMessage(
+          section === 'date'
+            ? 'Date de facture mise à jour.'
+            : 'Numéro de dossier mis à jour.'
+        );
+      })
+      .withFailureHandler(function(e) {
+        chargement(false);
+        afficherMessage(e.message || 'Erreur de modification.');
+      })
+      .hydeGFModifierInformationsFacture(
+        factureActive.ligne,
+        section,
+        donnees
+      );
+  }
+
+
+  /************************************************************
+   * GESTION DES RÈGLEMENTS
+   ************************************************************/
+
+  function ouvrirPaiementDepuisFiche() {
+    if (!factureActive) return;
+
+    if (factureActive.statut === 'Annulée') {
+      afficherMessage('Cette facture est annulée.');
+      return;
+    }
+
+    document.getElementById('paymentInvoice').value =
+      factureActive.numero;
+
+    document.getElementById('paymentTotal').value =
+      monnaie(factureActive.ttc);
+
+    document.getElementById('paymentOld').value =
+      monnaie(factureActive.encaisse);
+
+    document.getElementById('paymentAmount').value =
+      Number(factureActive.encaisse || 0).toFixed(2);
+
+    document.getElementById('paymentAmount').max =
+      factureActive.ttc;
+
+    document.getElementById('paymentOverlay').style.display = 'flex';
+  }
+
+
+  function fermerPaiement() {
+    document.getElementById('paymentOverlay').style.display = 'none';
+  }
+
+
+  function enregistrerPaiement() {
+    if (!factureActive || chargementEnCours) return;
+
+    const valeur = document.getElementById('paymentAmount').value;
+
+    if (valeur === '') {
+      afficherMessage('Saisis un montant encaissé.');
+      return;
+    }
+
+    const montant = Number(valeur);
+
+    if (!Number.isFinite(montant) || montant < 0) {
+      afficherMessage('Montant invalide.');
+      return;
+    }
+
+    if (montant > Number(factureActive.ttc || 0)) {
+      afficherMessage('Le montant ne peut pas dépasser le total TTC.');
+      return;
+    }
+
+    if (montant < Number(factureActive.encaisse || 0)) {
+      afficherMessage(
+        'Le cumul ne peut pas être inférieur au montant déjà encaissé.'
+      );
+      return;
+    }
+
+    chargement(true);
+
+    google.script.run
+      .withSuccessHandler(function(r) {
+        if (!r || !r.success) {
+          chargement(false);
+          afficherMessage('Le règlement n’a pas été enregistré.');
+          return;
+        }
+
+        fermerPaiement();
+
+        google.script.run
+          .withSuccessHandler(function(detail) {
+            chargement(false);
+
+            if (detail && detail.success) {
+              factureActive = detail.facture;
+              afficherFiche(factureActive);
+            }
+
+            chargerFacturesSilencieusement();
+
+            let message;
+
+            if (Number(r.nouveauVersement || 0) === 0) {
+              message = 'Aucun nouveau versement : le cumul est inchangé.';
+            } else if (r.statut === 'Payée') {
+              message = 'Facture intégralement réglée.';
+            } else if (r.statut === 'Partiellement') {
+              message = 'Paiement partiel enregistré.';
+            } else {
+              message = 'Encaissement mis à jour.';
+            }
+
+            if (r.referenceEncaissement) {
+              message += ' Référence : ' + r.referenceEncaissement + '.';
+            }
+
+            if (r.nouveauVersement > 0) {
+              message += ' Versement ajouté : ' +
+                monnaie(r.nouveauVersement) + '.';
+            }
+
+            if (r.avertissement) {
+              message += ' Attention : ' + r.avertissement;
+            }
+
+            afficherMessage(message);
+          })
+          .withFailureHandler(function(e) {
+            chargement(false);
+            afficherMessage(
+              e.message || 'Paiement enregistré, mais erreur de relecture.'
+            );
+          })
+          .hydeGFObtenirDetailFacture(factureActive.ligne);
+      })
+      .withFailureHandler(function(e) {
+        chargement(false);
+        afficherMessage(e.message || 'Erreur lors du règlement.');
+      })
+      .hydeGFEnregistrerPaiement(factureActive.ligne, montant);
+  }
+
+
+  /************************************************************
+   * MODIFICATION DU STATUT
+   ************************************************************/
+
+  function enregistrerStatut() {
+    if (!factureActive || chargementEnCours) return;
+
+    const statut = document.getElementById('editStatus').value;
+
+    chargement(true);
+
+    google.script.run
+      .withSuccessHandler(function(r) {
+        if (!r || !r.success) {
+          chargement(false);
+          afficherMessage('Le statut n’a pas été modifié.');
+          return;
+        }
+
+        google.script.run
+          .withSuccessHandler(function(detail) {
+            chargement(false);
+
+            if (detail && detail.success) {
+              factureActive = detail.facture;
+              afficherFiche(factureActive);
+            }
+
+            chargerFacturesSilencieusement();
+
+            let message = 'Statut de la facture mis à jour.';
+
+            if (r.avertissement) {
+              message += ' Attention : ' + r.avertissement;
+            }
+
+            afficherMessage(message);
+          })
+          .withFailureHandler(function(e) {
+            chargement(false);
+            afficherMessage(e.message || 'Erreur de lecture.');
+          })
+          .hydeGFObtenirDetailFacture(factureActive.ligne);
+      })
+      .withFailureHandler(function(e) {
+        chargement(false);
+        afficherMessage(e.message || 'Erreur de modification du statut.');
+      })
+      .hydeGFModifierStatut(factureActive.ligne, statut);
+  }
+
+
+  /************************************************************
+   * GOOGLE DOCS
+   ************************************************************/
+
+  function ouvrirDocumentActuel() {
+    if (!factureActive) return;
+
+    google.script.run
+      .withSuccessHandler(function(r) {
+        if (!r || !r.success || !r.url) {
+          afficherMessage('Lien Google Docs introuvable.');
+          return;
+        }
+
+        const fenetre = window.open(r.url, '_blank');
+
+        if (!fenetre) {
+          afficherMessage('Le navigateur a bloqué l’ouverture du document.');
+        }
+      })
+      .withFailureHandler(function(e) {
+        afficherMessage(e.message || 'Impossible d’ouvrir le document.');
+      })
+      .hydeGFOuvrirDocument(factureActive.ligne);
+  }
+
+
+  /************************************************************
+   * ACTUALISATION SILENCIEUSE DU REGISTRE
+   ************************************************************/
+
+  function chargerFacturesSilencieusement() {
+    google.script.run
+      .withSuccessHandler(function(r) {
+        if (!r || !r.success) return;
+
+        factures = r.factures || [];
+
+        afficherStatistiques(r.statistiques || {});
+        remplirAnnees();
+        afficherFactures();
+
+        if (factureActive) {
+          const actualisee = factures.find(function(f) {
+            return Number(f.ligne) === Number(factureActive.ligne);
+          });
+
+          if (actualisee) {
+            factureSelectionnee = actualisee;
+          }
+        }
+      })
+      .withFailureHandler(function(e) {
+        console.error(e);
+      })
+      .hydeGFListerFactures();
+  }
+
+
+  /************************************************************
+   * INITIALISATION
+   ************************************************************/
+
+  window.addEventListener('load', chargerFactures);
+
+</script>
+
+</div></body>
+</html>

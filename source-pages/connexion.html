@@ -1,0 +1,1105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js"></script><script src="../bridge.js"></script><script src="../source-nav.js" defer></script>
+
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --bleu-nuit: #17283d;
+      --bleu: #263e59;
+      --bleu-clair: #edf2f7;
+      --or: #b89555;
+      --fond: #f3f5f8;
+      --blanc: #ffffff;
+      --texte: #263445;
+      --secondaire: #748194;
+      --bordure: #e0e5ec;
+      --rouge: #a43838;
+      --rouge-fond: #fff0f0;
+      --vert: #286744;
+      --vert-fond: #eaf6ee;
+      --ombre: 0 16px 45px rgba(23,40,61,.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--texte);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(184,149,85,.09), transparent 35%),
+        var(--fond);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      padding: 36px;
+      background: var(--blanc);
+      border: 1px solid rgba(224,229,236,.9);
+      border-radius: 18px;
+      box-shadow: var(--ombre);
+    }
+
+    .logo {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 25px;
+      border-radius: 15px;
+      color: var(--or);
+      background: var(--bleu-nuit);
+      font-size: 29px;
+      box-shadow: 0 7px 16px rgba(23,40,61,.15);
+    }
+
+    .surtitre {
+      margin-bottom: 9px;
+      color: var(--or);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      color: var(--bleu-nuit);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--secondaire);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      margin: 26px 0 9px;
+      color: #536276;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .9px;
+      text-transform: uppercase;
+    }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 15px;
+      border: 1px solid var(--bordure);
+      border-radius: 9px;
+      outline: none;
+      background: #fbfcfd;
+      color: var(--texte);
+      font-family: inherit;
+      font-size: 16px;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+
+    input:focus {
+      border-color: var(--or);
+      background: var(--blanc);
+      box-shadow: 0 0 0 3px rgba(184,149,85,.12);
+    }
+
+    input:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    #code {
+      min-height: 58px;
+      text-align: center;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 12px;
+    }
+
+    button {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 20px;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--bleu-nuit);
+      color: var(--blanc);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--bleu);
+      box-shadow: 0 5px 14px rgba(23,40,61,.16);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: wait;
+      transform: none;
+    }
+
+    .bouton-secondaire {
+      min-height: 40px;
+      margin-top: 7px;
+      padding: 9px;
+      background: transparent;
+      color: var(--bleu);
+      font-size: 11px;
+      box-shadow: none;
+    }
+
+    .bouton-secondaire:hover:not(:disabled) {
+      background: var(--bleu-clair);
+      color: var(--bleu-nuit);
+      box-shadow: none;
+    }
+
+    .bouton-annuler {
+      margin-top: 9px;
+      background: #edf0f4;
+      color: #536276;
+    }
+
+    .bouton-annuler:hover:not(:disabled) {
+      background: #e2e7ed;
+      color: var(--bleu-nuit);
+      box-shadow: none;
+    }
+
+    #message, #messageOubli {
+      display: none;
+      margin-top: 17px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .erreur {
+      display: block !important;
+      border: 1px solid #f1d4d4;
+      color: var(--rouge);
+      background: var(--rouge-fond);
+    }
+
+    .succes {
+      display: block !important;
+      border: 1px solid #d2e9da;
+      color: var(--vert);
+      background: var(--vert-fond);
+    }
+
+    .pied {
+      margin-top: 25px;
+      color: #98a2b0;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      text-align: center;
+    }
+
+    .pied span {
+      color: var(--or);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 2px solid rgba(255,255,255,.35);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: tourner .7s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes tourner {
+      to { transform: rotate(360deg); }
+    }
+
+    #fenetreOubli {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      padding: 20px;
+      background: rgba(15,28,44,.68);
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      backdrop-filter: blur(3px);
+    }
+
+    .carteOubli {
+      width: 100%;
+      max-width: 440px;
+      max-height: 95vh;
+      overflow-y: auto;
+      padding: 32px;
+      border: 1px solid rgba(224,229,236,.9);
+      border-radius: 17px;
+      background: var(--blanc);
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    }
+
+    .enteteOubli {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 19px;
+      border-radius: 11px;
+      background: var(--bleu-clair);
+      color: var(--or);
+      font-size: 21px;
+    }
+
+    .carteOubli h2 {
+      margin-bottom: 10px;
+      font-size: 21px;
+    }
+
+    .carteOubli input {
+      min-height: 45px;
+      font-size: 14px;
+      letter-spacing: normal;
+    }
+
+    .carteOubli #nouveauPIN,
+    .carteOubli #confirmationPIN {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 8px;
+    }
+
+    .carteOubli label {
+      margin-top: 18px;
+    }
+
+    .note {
+      margin-top: 17px;
+      padding: 11px 13px;
+      border-left: 3px solid var(--or);
+      border-radius: 4px;
+      background: #faf8f3;
+      color: #7b705d;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 18px 13px;
+      }
+
+      .card {
+        padding: 27px 23px;
+      }
+
+      .carteOubli {
+        padding: 25px 21px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+    }
+
+/* =====================================
+   ÉCRAN DE BIENVENUE
+===================================== */
+
+#fenetreBienvenue {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+  background: #f3f5f8;
+}
+
+.carteBienvenue {
+  width: 100%;
+  max-width: 430px;
+  padding: 38px 30px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e0e5ec;
+  border-radius: 19px;
+  box-shadow: 0 16px 45px rgba(23,40,61,.12);
+  animation: apparitionBienvenue .5s ease-out;
+}
+
+.logoBienvenue {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 23px;
+  border-radius: 17px;
+  color: #b89555;
+  background: #17283d;
+  font-size: 34px;
+}
+
+.carteBienvenue .surtitre {
+  margin-bottom: 12px;
+}
+
+.carteBienvenue h2 {
+  margin-bottom: 12px;
+  font-size: 26px;
+}
+
+.carteBienvenue p {
+  line-height: 1.7;
+}
+
+.badgeConnexion {
+  display: inline-block;
+  margin-top: 23px;
+  padding: 9px 16px;
+  border: 1px solid #d2e9da;
+  border-radius: 30px;
+  background: #eaf6ee;
+  color: #286744;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.profilBienvenue {
+  margin-top: 23px;
+  padding: 17px;
+  border: 1px solid #e0e5ec;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.profilLabel {
+  margin-bottom: 8px;
+  color: #748194;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+#bienvenueRole {
+  color: #17283d;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.texteOuverture {
+  margin-top: 24px;
+  color: #748194;
+  font-size: 11px;
+}
+
+.barreBienvenue {
+  height: 3px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #edf0f4;
+}
+
+.barreBienvenue span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #b89555;
+  transform-origin: left;
+  animation: progressionBienvenue 8s linear forwards;
+}
+
+@keyframes progressionBienvenue {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes apparitionBienvenue {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+</head>
+
+<body><aside class="app-sidebar" data-sidebar aria-label="Navigation principale"></aside><div class="app-main source-main"><div class="mobile-topbar"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button><span class="mobile-brand">CABINET HYDE</span></div>
+
+  <div class="card">
+    <div class="logo">⚖</div>
+
+    <div class="surtitre">Espace sécurisé</div>
+
+    <h2>Cabinet Hyde</h2>
+
+    <p>
+      Veuillez saisir votre code personnel pour accéder à votre espace de travail.
+    </p>
+
+    <label for="code">Code personnel</label>
+
+    <input
+      type="password"
+      id="code"
+      maxlength="4"
+      inputmode="numeric"
+      pattern="[0-9]{4}"
+      placeholder="••••"
+      autocomplete="off"
+      autofocus
+    >
+
+    <button id="bouton" type="button" onclick="connexion()">
+      Se connecter
+    </button>
+
+    <button
+      type="button"
+      id="boutonOublie"
+      class="bouton-secondaire"
+      onclick="ouvrirOubliPIN()"
+    >
+      PIN oublié ?
+    </button>
+
+    <div id="message"></div>
+  </div>
+
+  <!-- RÉINITIALISATION DU PIN -->
+
+  <div id="fenetreOubli">
+    <div class="carteOubli">
+
+      <div class="enteteOubli">🔐</div>
+
+      <div class="surtitre">Récupération du compte</div>
+
+      <h2>Réinitialiser mon PIN</h2>
+
+      <p>
+        Saisissez votre identifiant et le code de récupération
+        remis par l’administrateur. Vous pourrez ensuite choisir
+        un nouveau PIN.
+      </p>
+
+      <label for="identifiantOubli">Identifiant utilisateur</label>
+      <input
+        type="text"
+        id="identifiantOubli"
+        placeholder="Votre identifiant"
+        autocomplete="off"
+      >
+
+      <label for="codeRecuperation">Code de récupération</label>
+      <input
+        type="text"
+        id="codeRecuperation"
+        placeholder="XXXX-XXXX-XXXX-XXXX"
+        autocomplete="off"
+        autocapitalize="characters"
+      >
+
+      <label for="nouveauPIN">Nouveau PIN</label>
+      <input
+        type="password"
+        id="nouveauPIN"
+        maxlength="4"
+        inputmode="numeric"
+        placeholder="4 chiffres"
+        autocomplete="new-password"
+      >
+
+      <label for="confirmationPIN">Confirmer le nouveau PIN</label>
+      <input
+        type="password"
+        id="confirmationPIN"
+        maxlength="4"
+        inputmode="numeric"
+        placeholder="Répétez le PIN"
+        autocomplete="new-password"
+      >
+
+      <div class="note">
+        Le code de récupération est à usage unique.
+        Après validation, il ne pourra plus être réutilisé.
+      </div>
+
+      <div id="messageOubli"></div>
+
+      <button
+        type="button"
+        id="boutonDemandeOubli"
+        onclick="reinitialiserPIN()"
+      >
+        Enregistrer mon nouveau PIN
+      </button>
+
+      <button
+        type="button"
+        class="bouton-annuler"
+        onclick="fermerOubliPIN()"
+      >
+        Annuler
+      </button>
+
+    </div>
+  </div>
+
+<!-- ÉCRAN DE BIENVENUE APRÈS CONNEXION -->
+
+<div id="fenetreBienvenue">
+  <div class="carteBienvenue">
+
+    <div class="logoBienvenue">⚖</div>
+
+    <div class="surtitre">CABINET HYDE</div>
+
+    <h2 id="bienvenueNom">Bienvenue !</h2>
+
+    <p>
+      Vous êtes maintenant connecté à votre espace de travail.
+    </p>
+
+    <div class="badgeConnexion">
+      ✓ SESSION ACTIVE
+    </div>
+
+    <div class="profilBienvenue">
+      <div class="profilLabel">VOTRE PROFIL</div>
+      <div id="bienvenueRole">Utilisateur</div>
+    </div>
+
+    <div class="texteOuverture">
+      Ouverture de votre espace de travail...
+    </div>
+
+    <div class="barreBienvenue">
+      <span></span>
+    </div>
+
+  </div>
+</div>
+
+  <div class="pied">
+    ACCÈS SÉCURISÉ <span>·</span> CABINET HYDE
+  </div>
+
+  <script>
+    let connexionEnCours = false;
+    let demandePINEnCours = false;
+
+    /* =====================================
+       MESSAGES
+    ===================================== */
+
+    function afficherMessage(texte, type) {
+      const zone = document.getElementById('message');
+      zone.className = type || '';
+      zone.textContent = texte || '';
+      zone.style.display = texte ? 'block' : 'none';
+    }
+
+    function masquerMessage() {
+      const zone = document.getElementById('message');
+      zone.className = '';
+      zone.textContent = '';
+      zone.style.display = 'none';
+    }
+
+    function afficherMessageOubli(texte, type) {
+      const zone = document.getElementById('messageOubli');
+      zone.className = type || '';
+      zone.textContent = texte || '';
+      zone.style.display = texte ? 'block' : 'none';
+    }
+
+    function masquerMessageOubli() {
+      const zone = document.getElementById('messageOubli');
+      zone.className = '';
+      zone.textContent = '';
+      zone.style.display = 'none';
+    }
+
+    function nettoyerMessageErreur(erreur) {
+      let message = erreur && erreur.message
+        ? erreur.message
+        : 'Une erreur est survenue.';
+
+      return String(message)
+        .replace(/^(Error|Exception):\s*/i, '')
+        .trim();
+    }
+
+    /* =====================================
+       CHARGEMENT CONNEXION
+    ===================================== */
+
+    function afficherChargement(actif) {
+      const bouton = document.getElementById('bouton');
+      const champ = document.getElementById('code');
+
+      bouton.disabled = actif;
+      champ.disabled = actif;
+
+      bouton.innerHTML = actif
+        ? '<span class="spinner"></span>Vérification...'
+        : 'Se connecter';
+    }
+
+    /* =====================================
+       CONNEXION PAR PIN UNIQUEMENT
+    ===================================== */
+
+    function connexion() {
+      if (connexionEnCours) return;
+
+      const champ = document.getElementById('code');
+      const code = champ.value.trim();
+
+      masquerMessage();
+
+      if (!/^[0-9]{4}$/.test(code)) {
+        afficherMessage(
+          'Veuillez saisir exactement 4 chiffres.',
+          'erreur'
+        );
+        champ.focus();
+        return;
+      }
+
+      let jetonActuel = '';
+
+      try {
+        jetonActuel = sessionStorage.getItem('HYDE_JETON') || '';
+      } catch (e) {
+        jetonActuel = '';
+      }
+
+      connexionEnCours = true;
+      afficherChargement(true);
+
+      google.script.run
+        .withSuccessHandler(function(resultat) {
+
+          if (!resultat || !resultat.success || !resultat.jeton) {
+            connexionEnCours = false;
+            afficherChargement(false);
+            afficherMessage('La connexion a échoué.', 'erreur');
+            return;
+          }
+
+          try {
+            sessionStorage.setItem('HYDE_JETON', resultat.jeton);
+            sessionStorage.setItem(
+              'HYDE_EXPIRATION',
+              resultat.expiration || ''
+            );
+            sessionStorage.setItem(
+              'HYDE_UTILISATEUR',
+              JSON.stringify(resultat.utilisateur || {})
+            );
+
+          } catch (e) {
+            connexionEnCours = false;
+            afficherChargement(false);
+
+            afficherMessage(
+              'Le stockage local est indisponible. La session n’a pas pu être enregistrée.',
+              'erreur'
+            );
+
+            google.script.run
+              .withFailureHandler(function(erreur) {
+                console.error(erreur);
+              })
+              .hydeDeconnexion(resultat.jeton);
+
+            return;
+          }
+
+          google.script.run
+            .withSuccessHandler(function(enregistrement) {
+
+              if (!enregistrement || !enregistrement.success) {
+                connexionEnCours = false;
+                afficherChargement(false);
+                nettoyerSessionLocale();
+
+                afficherMessage(
+                  'Impossible d’activer la session.',
+                  'erreur'
+                );
+
+                google.script.run
+                  .withFailureHandler(function(erreur) {
+                    console.error(erreur);
+                  })
+                  .hydeDeconnexion(resultat.jeton);
+
+                return;
+              }
+
+              afficherBienvenue(resultat.utilisateur);
+
+            })
+            .withFailureHandler(function(erreur) {
+              connexionEnCours = false;
+              afficherChargement(false);
+              nettoyerSessionLocale();
+
+              afficherMessage(
+                nettoyerMessageErreur(erreur),
+                'erreur'
+              );
+
+              google.script.run
+                .withFailureHandler(function(e) {
+                  console.error(e);
+                })
+                .hydeDeconnexion(resultat.jeton);
+            })
+            .hydeEnregistrerSessionUtilisateur(resultat.jeton);
+        })
+        .withFailureHandler(function(erreur) {
+          connexionEnCours = false;
+          afficherChargement(false);
+
+          afficherMessage(
+            nettoyerMessageErreur(erreur),
+            'erreur'
+          );
+
+          champ.focus();
+          champ.select();
+        })
+        .hydeConnexion(code, jetonActuel);
+    }
+
+    /* =====================================
+       OUVERTURE / FERMETURE PIN OUBLIÉ
+    ===================================== */
+
+    function ouvrirOubliPIN() {
+      if (demandePINEnCours) return;
+
+      document.getElementById('fenetreOubli').style.display = 'flex';
+      masquerMessageOubli();
+
+      setTimeout(function() {
+        document.getElementById('identifiantOubli').focus();
+      }, 50);
+    }
+
+    function fermerOubliPIN() {
+      if (demandePINEnCours) return;
+
+      document.getElementById('fenetreOubli').style.display = 'none';
+
+      [
+        'identifiantOubli',
+        'codeRecuperation',
+        'nouveauPIN',
+        'confirmationPIN'
+      ].forEach(function(id) {
+        document.getElementById(id).value = '';
+      });
+
+      masquerMessageOubli();
+    }
+
+    /* =====================================
+       RÉINITIALISATION DU PIN
+    ===================================== */
+
+    function reinitialiserPIN() {
+      if (demandePINEnCours) return;
+
+      const identifiant =
+        document.getElementById('identifiantOubli').value.trim();
+
+      const codeRecuperation =
+        document.getElementById('codeRecuperation').value.trim();
+
+      const nouveauPIN =
+        document.getElementById('nouveauPIN').value.trim();
+
+      const confirmationPIN =
+        document.getElementById('confirmationPIN').value.trim();
+
+      const bouton =
+        document.getElementById('boutonDemandeOubli');
+
+      masquerMessageOubli();
+
+      if (!identifiant) {
+        afficherMessageOubli(
+          'Veuillez saisir votre identifiant.',
+          'erreur'
+        );
+        document.getElementById('identifiantOubli').focus();
+        return;
+      }
+
+      if (!codeRecuperation) {
+        afficherMessageOubli(
+          'Veuillez saisir votre code de récupération.',
+          'erreur'
+        );
+        document.getElementById('codeRecuperation').focus();
+        return;
+      }
+
+      if (!/^[0-9]{4}$/.test(nouveauPIN)) {
+        afficherMessageOubli(
+          'Le nouveau PIN doit contenir exactement 4 chiffres.',
+          'erreur'
+        );
+        document.getElementById('nouveauPIN').focus();
+        return;
+      }
+
+      if (nouveauPIN !== confirmationPIN) {
+        afficherMessageOubli(
+          'Les deux nouveaux PIN ne correspondent pas.',
+          'erreur'
+        );
+        document.getElementById('confirmationPIN').focus();
+        return;
+      }
+
+      demandePINEnCours = true;
+      bouton.disabled = true;
+      bouton.textContent = 'Vérification et enregistrement...';
+
+      google.script.run
+        .withSuccessHandler(function(resultat) {
+          demandePINEnCours = false;
+          bouton.disabled = false;
+          bouton.textContent = 'Enregistrer mon nouveau PIN';
+
+          if (resultat && resultat.success) {
+            afficherMessageOubli(
+              resultat.message ||
+              'Votre PIN a été modifié. Vous pouvez vous connecter.',
+              'succes'
+            );
+
+            [
+              'identifiantOubli',
+              'codeRecuperation',
+              'nouveauPIN',
+              'confirmationPIN'
+            ].forEach(function(id) {
+              document.getElementById(id).value = '';
+            });
+
+            setTimeout(function() {
+              document.getElementById('fenetreOubli').style.display = 'none';
+              masquerMessageOubli();
+              document.getElementById('code').focus();
+            }, 2200);
+
+          } else {
+            afficherMessageOubli(
+              resultat && resultat.message
+                ? resultat.message
+                : 'La réinitialisation a échoué.',
+              'erreur'
+            );
+          }
+        })
+        .withFailureHandler(function(erreur) {
+          demandePINEnCours = false;
+          bouton.disabled = false;
+          bouton.textContent = 'Enregistrer mon nouveau PIN';
+
+          afficherMessageOubli(
+            nettoyerMessageErreur(erreur),
+            'erreur'
+          );
+        })
+        .hydeReinitialiserPINAvecCodeRecuperation(
+          identifiant,
+          codeRecuperation,
+          nouveauPIN,
+          confirmationPIN
+        );
+    }
+
+    /* =====================================
+       NETTOYAGE DU STOCKAGE LOCAL
+    ===================================== */
+
+    function nettoyerSessionLocale() {
+      try {
+        sessionStorage.removeItem('HYDE_JETON');
+        sessionStorage.removeItem('HYDE_EXPIRATION');
+        sessionStorage.removeItem('HYDE_UTILISATEUR');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    /* =====================================
+       ENTRÉE : CONNEXION
+    ===================================== */
+
+    document.getElementById('code').addEventListener(
+      'keydown',
+      function(event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          connexion();
+        }
+      }
+    );
+
+    /* =====================================
+       ENTRÉE : RÉINITIALISATION
+    ===================================== */
+
+    [
+      'identifiantOubli',
+      'codeRecuperation',
+      'nouveauPIN',
+      'confirmationPIN'
+    ].forEach(function(id) {
+      document.getElementById(id).addEventListener(
+        'keydown',
+        function(event) {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            reinitialiserPIN();
+          }
+        }
+      );
+    });
+
+    /* =====================================
+       CHAMPS PIN : CHIFFRES UNIQUEMENT
+    ===================================== */
+
+    ['code', 'nouveauPIN', 'confirmationPIN'].forEach(function(id) {
+      document.getElementById(id).addEventListener(
+        'input',
+        function() {
+          this.value = this.value.replace(/\D/g, '').slice(0, 4);
+        }
+      );
+    });
+
+    /* =====================================
+       CODE DE RÉCUPÉRATION : FORMAT
+    ===================================== */
+
+    document.getElementById('codeRecuperation').addEventListener(
+      'input',
+      function() {
+        this.value = this.value
+          .toUpperCase()
+          .replace(/[^A-Z0-9]/g, '')
+          .slice(0, 16)
+          .match(/.{1,4}/g)?.join('-') || '';
+      }
+    );
+
+    /* =====================================
+       FOCUS AUTOMATIQUE
+    ===================================== */
+
+    window.addEventListener('load', function() {
+      document.getElementById('code').focus();
+    });
+
+
+
+/* =====================================
+   AFFICHAGE DU BIENVENUE PERSONNALISÉ
+===================================== */
+
+function afficherBienvenue(utilisateur) {
+
+  utilisateur = utilisateur || {};
+
+  // Recherche du nom dans les informations utilisateur
+  const nom =
+    utilisateur.nomComplet ||
+    utilisateur.nom_complet ||
+    utilisateur.nom ||
+    utilisateur.prenom ||
+    utilisateur.identifiant ||
+    utilisateur.email ||
+    'Utilisateur';
+
+  // Recherche du rôle ou de la fonction
+  const role =
+    utilisateur.role ||
+    utilisateur.fonction ||
+    utilisateur.profil ||
+    utilisateur.type ||
+    'Utilisateur';
+
+  document.getElementById('bienvenueNom').textContent =
+    'Bienvenue, ' + nom + ' !';
+
+  document.getElementById('bienvenueRole').textContent =
+    role;
+
+  // Masquer le formulaire de connexion
+  document.querySelector('.card').style.display = 'none';
+  document.querySelector('.pied').style.display = 'none';
+
+  // Afficher l'écran de bienvenue
+  document.getElementById('fenetreBienvenue').style.display = 'flex';
+
+  // Fermer après 10 secondes
+  setTimeout(function() {
+    google.script.host.close();
+  }, 8000);
+}
+
+  </script>
+
+</div></body>
+</html>

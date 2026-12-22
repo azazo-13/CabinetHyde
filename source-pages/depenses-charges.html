@@ -1,0 +1,1117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js"></script><script src="../bridge.js"></script><script src="../source-nav.js" defer></script>
+
+  <base target="_top">
+  <meta charset="UTF-8">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 22px;
+      background: #f3f5f8;
+      color: #202735;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      position: relative;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      color: #a17b43;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 25px;
+      color: #17243a;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(20,30,48,.06);
+    }
+
+    .panel-header {
+      padding: 17px;
+      border-bottom: 1px solid #e5e7eb;
+      font-weight: bold;
+      color: #17243a;
+    }
+
+    .panel-content { padding: 18px; }
+
+    .field { margin-bottom: 13px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #414b5b;
+    }
+
+    input, select {
+      width: 100%;
+      height: 41px;
+      padding: 9px 11px;
+      border: 1px solid #d7dce3;
+      border-radius: 8px;
+      background: white;
+      font-size: 13px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #b58b4b;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    .primary {
+      background: #17243a;
+      color: white;
+      flex: 1;
+    }
+
+    .secondary {
+      background: #edf0f4;
+      color: #344054;
+    }
+
+    .danger {
+      background: #fff0ef;
+      color: #b42318;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 17px;
+    }
+
+    .search { margin-bottom: 13px; }
+
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 580px;
+      overflow-y: auto;
+    }
+
+    .expense {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .expense.selected {
+      border-color: #bd965d;
+      background: #fffdf9;
+    }
+
+    .expense-title {
+      font-weight: bold;
+      color: #17243a;
+      font-size: 13px;
+    }
+
+    .expense-meta {
+      margin-top: 5px;
+      color: #6b7280;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .amount {
+      font-weight: bold;
+      white-space: nowrap;
+      color: #17243a;
+      font-size: 13px;
+    }
+
+    .pill {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 4px 8px;
+      border-radius: 20px;
+      background: #fff3dc;
+      color: #8a5a13;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .pill.paid {
+      background: #e7f5ed;
+      color: #18794e;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .item-actions button {
+      padding: 7px 9px;
+      font-size: 10px;
+    }
+
+    .empty {
+      padding: 25px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .notice {
+      display: none;
+      padding: 11px;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .notice.ok {
+      display: block;
+      background: #e9f7ef;
+      color: #17633f;
+    }
+
+    .notice.error {
+      display: block;
+      background: #fff0ef;
+      color: #a32118;
+    }
+
+    .count {
+      color: #6b7280;
+      font-size: 11px;
+      float: right;
+    }
+
+    /* Confirmation de suppression intégrée */
+
+    .confirmation-suppression {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #fff3f3;
+      border: 1px solid #e0b5b5;
+    }
+
+    .confirmation-suppression p {
+      margin: 0 0 12px;
+      font-size: 13px;
+    }
+
+    .confirmation-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-annuler {
+      background: #e8e8e8;
+      color: #333;
+    }
+
+    .btn-confirmer {
+      background: #b83232;
+      color: white;
+    }
+
+    /* Écran de chargement */
+
+    #depensesLoading {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(255,255,255,.88);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    #depensesLoading.visible {
+      display: flex;
+    }
+
+    .loading-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 25px;
+    }
+
+    .loading-spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid #e5e5e5;
+      border-top-color: #17243a;
+      border-radius: 50%;
+      animation: depensesSpin .8s linear infinite;
+    }
+
+    @keyframes depensesSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: #17243a;
+    }
+
+    .loading-message {
+      color: #777;
+      font-size: 13px;
+    }
+
+    @media(max-width:780px) {
+      .layout { grid-template-columns: 1fr; }
+      body { padding: 12px; }
+    }
+  </style>
+</head>
+
+<body><aside class="app-sidebar" data-sidebar aria-label="Navigation principale"></aside><div class="app-main source-main"><div class="mobile-topbar"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button><span class="mobile-brand">CABINET HYDE</span></div>
+
+<div class="container">
+
+  <header class="header">
+    <div>
+      <div class="eyebrow">CABINET HYDE · GESTION FINANCIÈRE</div>
+      <h1>Dépenses &amp; Charges</h1>
+      <p class="subtitle">
+        Gestion et suivi des dépenses du cabinet.
+      </p>
+    </div>
+    <div style="font-size:35px">＄</div>
+  </header>
+
+  <div id="notice" class="notice"></div>
+
+  <main class="layout">
+
+    <section class="panel">
+      <div class="panel-header" id="formTitle">
+        Nouvelle dépense
+      </div>
+
+      <div class="panel-content">
+        <form id="expenseForm">
+
+          <input type="hidden" id="ligne">
+
+          <div class="field">
+            <label for="date">Date *</label>
+            <input type="date" id="date" required>
+          </div>
+
+          <div class="field">
+            <label for="libelle">Libellé *</label>
+            <input type="text" id="libelle"
+              maxlength="180"
+              placeholder="Ex. Facture d'électricité"
+              required>
+          </div>
+
+          <div class="field">
+            <label for="categorie">Catégorie *</label>
+            <select id="categorie" required>
+              <option value="">Choisir une catégorie</option>
+              <option>Loyer &amp; Locaux</option>
+              <option>Salaires &amp; Primes</option>
+              <option>Véhicules &amp; Essence</option>
+              <option>Équipement &amp; Fournitures</option>
+              <option>Impôts &amp; Taxes</option>
+              <option>Autre</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="beneficiaire">Bénéficiaire *</label>
+            <input type="text" id="beneficiaire"
+              maxlength="180"
+              placeholder="Entreprise ou personne"
+              required>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="montant">Montant (USD) *</label>
+              <input type="number" id="montant"
+                min="0" step="0.01"
+                placeholder="0.00"
+                required>
+            </div>
+
+            <div class="field">
+              <label for="statut">Statut *</label>
+              <select id="statut" required>
+                <option value="À payer">À payer</option>
+                <option value="Payé">Payé</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary" id="saveButton">
+              Enregistrer la dépense
+            </button>
+
+            <button type="button" class="secondary"
+              id="cancelButton" hidden>
+              Annuler
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        Dépenses enregistrées
+        <span class="count" id="count">Chargement…</span>
+      </div>
+
+      <div class="panel-content">
+        <input type="search"
+          class="search"
+          id="search"
+          placeholder="Rechercher une dépense…">
+
+        <div class="expense-list" id="expenseList">
+          <div class="empty">Chargement des dépenses…</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Chargement global -->
+<div id="depensesLoading">
+  <div class="loading-content">
+    <div class="loading-spinner"></div>
+    <div class="loading-title" id="loadingTitle">
+      Suppression en cours…
+    </div>
+    <div class="loading-message" id="loadingMessage">
+      Veuillez patienter pendant l'opération.
+    </div>
+  </div>
+</div>
+
+<script>
+
+let depenses = [];
+let traitementEnCours = false;
+let ligneSelectionnee = null;
+
+const $ = function(id) {
+  return document.getElementById(id);
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+
+  $('expenseForm').addEventListener(
+    'submit',
+    enregistrerFormulaire
+  );
+
+  $('cancelButton').addEventListener(
+    'click',
+    reinitialiserFormulaire
+  );
+
+  $('search').addEventListener(
+    'input',
+    afficherListe
+  );
+
+  $('expenseList').addEventListener(
+    'click',
+    gererActionListe
+  );
+
+  reinitialiserFormulaire();
+  chargerDepenses();
+
+});
+
+
+function afficherMessage(message, type) {
+  const zone = $('notice');
+
+  zone.textContent = message;
+  zone.className = 'notice ' + (type || 'ok');
+
+  window.setTimeout(function() {
+    zone.className = 'notice';
+  }, 5000);
+}
+
+
+/* Gestion du verrouillage et du chargement */
+
+function afficherChargement(titre, message) {
+
+  $('loadingTitle').textContent = titre;
+  $('loadingMessage').textContent = message;
+
+  $('depensesLoading').classList.add('visible');
+
+}
+
+function masquerChargement() {
+  $('depensesLoading').classList.remove('visible');
+}
+
+function debutTraitement(titre, message) {
+
+  if (traitementEnCours) return false;
+
+  traitementEnCours = true;
+
+  afficherChargement(titre, message);
+
+  return true;
+
+}
+
+function finTraitement() {
+
+  traitementEnCours = false;
+  masquerChargement();
+
+}
+
+
+/* Chargement des dépenses */
+
+function chargerDepenses() {
+
+  $('expenseList').innerHTML =
+    '<div class="empty">Chargement des dépenses…</div>';
+
+  google.script.run
+
+    .withSuccessHandler(function(resultat) {
+
+      if (!resultat || !resultat.succes) {
+        afficherMessage(
+          'Impossible de charger les dépenses.',
+          'error'
+        );
+        return;
+      }
+
+      depenses = resultat.depenses || [];
+      afficherListe();
+
+    })
+
+    .withFailureHandler(function(erreur) {
+
+      afficherMessage(
+        erreur.message || String(erreur),
+        'error'
+      );
+
+    })
+
+    .depensesObtenirListe();
+
+}
+
+
+/* Affichage de la liste */
+
+function afficherListe() {
+
+  const recherche = $('search')
+    .value
+    .trim()
+    .toLowerCase();
+
+  const filtres = depenses.filter(function(item) {
+
+    const texte = [
+      item.date,
+      item.libelle,
+      item.categorie,
+      item.beneficiaire,
+      item.statut
+    ].join(' ').toLowerCase();
+
+    return texte.includes(recherche);
+
+  });
+
+  $('count').textContent =
+    filtres.length + ' / ' + depenses.length;
+
+  if (!filtres.length) {
+
+    $('expenseList').innerHTML =
+      '<div class="empty">Aucune dépense trouvée.</div>';
+
+    return;
+  }
+
+  $('expenseList').innerHTML = filtres.map(function(item) {
+
+    const paye = item.statut === 'Payé';
+
+    return `
+      <article class="expense" data-ligne="${Number(item.ligne)}">
+
+        <div>
+
+          <div class="expense-title">
+            ${echapper(item.libelle)}
+          </div>
+
+          <div class="expense-meta">
+            ${echapper(formaterDate(item.date))}<br>
+            ${echapper(item.categorie)}<br>
+            Bénéficiaire : ${echapper(item.beneficiaire)}
+          </div>
+
+          <span class="pill ${paye ? 'paid' : ''}">
+            ${echapper(item.statut)}
+          </span>
+
+          <div class="item-actions">
+
+            <button type="button"
+              class="secondary"
+              data-action="edit"
+              data-row="${Number(item.ligne)}">
+              Modifier
+            </button>
+
+            <button type="button"
+              class="secondary"
+              data-action="toggle"
+              data-row="${Number(item.ligne)}">
+              ${paye ? 'Marquer à payer' : 'Marquer payé'}
+            </button>
+
+            <button type="button"
+              class="danger"
+              data-action="delete"
+              data-row="${Number(item.ligne)}">
+              Supprimer
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="amount">
+          ${formaterMontant(item.montant)}
+        </div>
+
+      </article>
+    `;
+
+  }).join('');
+
+}
+
+
+/* Actions sur les dépenses */
+
+function gererActionListe(evenement) {
+
+  const bouton = evenement.target.closest(
+    'button[data-action]'
+  );
+
+  if (!bouton || traitementEnCours) return;
+
+  const ligne = Number(
+    bouton.getAttribute('data-row')
+  );
+
+  const action = bouton.getAttribute('data-action');
+
+  if (!Number.isInteger(ligne) || ligne < 5) return;
+
+  if (action === 'edit') modifierDepense(ligne);
+
+  if (action === 'toggle') basculerStatut(ligne);
+
+  if (action === 'delete') demanderSuppression(ligne);
+
+}
+
+
+/* Modification */
+
+function modifierDepense(ligne) {
+
+  if (traitementEnCours) return;
+
+  const item = depenses.find(function(depense) {
+    return Number(depense.ligne) === ligne;
+  });
+
+  if (!item) {
+    afficherMessage('Dépense introuvable.', 'error');
+    return;
+  }
+
+  ligneSelectionnee = ligne;
+
+  $('ligne').value = item.ligne;
+  $('date').value = item.date;
+  $('libelle').value = item.libelle;
+  $('categorie').value = item.categorie;
+  $('beneficiaire').value = item.beneficiaire;
+  $('montant').value = item.montant;
+  $('statut').value =
+    item.statut === 'Payé' ? 'Payé' : 'À payer';
+
+  $('formTitle').textContent = 'Modifier la dépense';
+  $('saveButton').textContent =
+    'Enregistrer les modifications';
+
+  $('cancelButton').hidden = false;
+
+  $('date').focus();
+
+}
+
+
+function reinitialiserFormulaire() {
+
+  if (traitementEnCours) return;
+
+  ligneSelectionnee = null;
+
+  $('expenseForm').reset();
+
+  $('ligne').value = '';
+  $('statut').value = 'À payer';
+
+  $('formTitle').textContent = 'Nouvelle dépense';
+
+  $('saveButton').textContent =
+    'Enregistrer la dépense';
+
+  $('cancelButton').hidden = true;
+
+}
+
+
+/* Enregistrement */
+
+function enregistrerFormulaire(evenement) {
+
+  evenement.preventDefault();
+
+  if (!debutTraitement(
+    'Enregistrement en cours…',
+    'Veuillez patienter pendant l’enregistrement.'
+  )) return;
+
+  const donnees = {
+
+    ligne: $('ligne').value || null,
+    date: $('date').value,
+    libelle: $('libelle').value.trim(),
+    categorie: $('categorie').value,
+    beneficiaire: $('beneficiaire').value.trim(),
+    montant: $('montant').value,
+    statut: $('statut').value
+
+  };
+
+  if (
+    !donnees.date ||
+    !donnees.libelle ||
+    !donnees.categorie ||
+    !donnees.beneficiaire ||
+    donnees.montant === ''
+  ) {
+
+    finTraitement();
+
+    afficherMessage(
+      'Complète tous les champs obligatoires.',
+      'error'
+    );
+
+    return;
+  }
+
+  google.script.run
+
+    .withSuccessHandler(function(resultat) {
+
+      if (!resultat || !resultat.succes) {
+
+        finTraitement();
+
+        afficherMessage(
+          'Enregistrement impossible.',
+          'error'
+        );
+
+        return;
+      }
+
+      reinitialiserFormulaireApresTraitement();
+
+      afficherMessage(resultat.message);
+
+      actualiserApresOperation();
+
+    })
+
+    .withFailureHandler(function(erreur) {
+
+      finTraitement();
+
+      afficherMessage(
+        erreur.message || String(erreur),
+        'error'
+      );
+
+    })
+
+    .depensesEnregistrer(donnees);
+
+}
+
+
+/* Changement de statut */
+
+function basculerStatut(ligne) {
+
+  if (!debutTraitement(
+    'Modification en cours…',
+    'Veuillez patienter pendant la mise à jour du statut.'
+  )) return;
+
+  google.script.run
+
+    .withSuccessHandler(function(resultat) {
+
+      if (!resultat || !resultat.succes) {
+
+        finTraitement();
+
+        afficherMessage(
+          'Impossible de modifier le statut.',
+          'error'
+        );
+
+        return;
+      }
+
+      afficherMessage(
+        'Statut modifié : ' + resultat.statut
+      );
+
+      actualiserApresOperation();
+
+    })
+
+    .withFailureHandler(function(erreur) {
+
+      finTraitement();
+
+      afficherMessage(
+        erreur.message || String(erreur),
+        'error'
+      );
+
+    })
+
+    .depensesBasculerStatut(ligne);
+
+}
+
+
+/* Confirmation intégrée de suppression */
+
+function demanderSuppression(ligne) {
+
+  if (traitementEnCours) return;
+
+  const carte = document.querySelector(
+    `.expense[data-ligne="${ligne}"]`
+  );
+
+  if (!carte) return;
+
+  const confirmationExistante =
+    carte.querySelector('.confirmation-suppression');
+
+  if (confirmationExistante) return;
+
+  const confirmation = document.createElement('div');
+
+  confirmation.className = 'confirmation-suppression';
+
+  confirmation.innerHTML = `
+    <p>Voulez-vous vraiment supprimer cette dépense ?</p>
+
+    <div class="confirmation-actions">
+
+      <button type="button" class="btn-annuler">
+        Annuler
+      </button>
+
+      <button type="button" class="btn-confirmer">
+        Confirmer la suppression
+      </button>
+
+    </div>
+  `;
+
+  carte.appendChild(confirmation);
+
+  confirmation.querySelector('.btn-annuler')
+    .addEventListener('click', function() {
+      confirmation.remove();
+    });
+
+  confirmation.querySelector('.btn-confirmer')
+    .addEventListener('click', function() {
+
+      if (!confirmation.isConnected) return;
+
+      supprimerDepense(ligne);
+
+    });
+
+}
+
+
+/* Suppression sécurisée */
+
+function supprimerDepense(ligne) {
+
+  if (!debutTraitement(
+    'Suppression en cours…',
+    'Veuillez patienter. La dépense est en cours de suppression.'
+  )) return;
+
+  google.script.run
+
+    .withSuccessHandler(function(resultat) {
+
+      if (resultat && resultat.succes === false) {
+
+        finTraitement();
+
+        afficherMessage(
+          resultat.message || 'La suppression a échoué.',
+          'error'
+        );
+
+        return;
+      }
+
+      afficherMessage('Dépense supprimée avec succès.');
+
+      actualiserApresOperation();
+
+    })
+
+    .withFailureHandler(function(erreur) {
+
+      finTraitement();
+
+      afficherMessage(
+        erreur.message || 'Erreur lors de la suppression.',
+        'error'
+      );
+
+    })
+
+    .depensesSupprimer(ligne);
+
+}
+
+
+/* Actualisation avant de libérer les actions */
+
+function actualiserApresOperation() {
+
+  google.script.run
+
+    .withSuccessHandler(function(resultat) {
+
+      finTraitement();
+
+      if (!resultat || !resultat.succes) {
+        afficherMessage(
+          'Opération effectuée, mais actualisation impossible.',
+          'error'
+        );
+        return;
+      }
+
+      depenses = resultat.depenses || [];
+      afficherListe();
+
+    })
+
+    .withFailureHandler(function(erreur) {
+
+      finTraitement();
+
+      afficherMessage(
+        'Opération effectuée, mais actualisation impossible : ' +
+        (erreur.message || String(erreur)),
+        'error'
+      );
+
+    })
+
+    .depensesObtenirListe();
+
+}
+
+
+/* Réinitialisation après enregistrement */
+
+function reinitialiserFormulaireApresTraitement() {
+
+  ligneSelectionnee = null;
+
+  $('expenseForm').reset();
+
+  $('ligne').value = '';
+  $('statut').value = 'À payer';
+
+  $('formTitle').textContent = 'Nouvelle dépense';
+
+  $('saveButton').textContent =
+    'Enregistrer la dépense';
+
+  $('cancelButton').hidden = true;
+
+}
+
+
+/* Utilitaires */
+
+function echapper(valeur) {
+
+  return String(valeur == null ? '' : valeur)
+    .replace(/[&<>"']/g, function(caractere) {
+
+      return {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[caractere];
+
+    });
+
+}
+
+
+function formaterMontant(valeur) {
+
+  const montant = Number(valeur);
+
+  if (!Number.isFinite(montant)) return '—';
+
+  return new Intl.NumberFormat('fr-FR', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2
+  }).format(montant);
+
+}
+
+
+function formaterDate(valeur) {
+
+  if (!valeur) return 'Date non renseignée';
+
+  const morceaux = String(valeur).split('-');
+
+  if (morceaux.length !== 3) return valeur;
+
+  return morceaux[2] + '/' +
+    morceaux[1] + '/' +
+    morceaux[0];
+
+}
+
+</script>
+
+</div></body>
+</html>

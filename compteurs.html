@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d3047">
+  <title>Gestion des compteurs · Cabinet Hyde</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js">
+  </script>
+  <script src="nav.js" defer>
+  </script>
+</head>
+<body data-admin="true">
+  <aside class="app-sidebar" data-sidebar aria-label="Navigation principale">
+  </aside>
+  <main class="app-main">
+    <div class="mobile-topbar">
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button>
+  <span class="mobile-brand">CABINET HYDE</span>
+  </div>
+    <div class="page-wrap">
+      <p class="breadcrumb">Cabinet Hyde <span aria-hidden="true">/</span> Gestion des compteurs</p>
+      <header class="page-heading">
+  <div>
+  <p class="eyebrow">CABINET HYDE · ESPACE DE GESTION</p>
+  <h1>Gestion des compteurs</h1>
+  <p>Réinitialiser les compteurs de numérotation des dossiers et des factures.</p>
+  </div>
+  </header>
+      <section class="panel">
+  <h2>Gestion des compteurs</h2>
+  <p class="panel-intro">Numérotation des dossiers et des factures du Cabinet Hyde.</p>
+  <div class="grid grid-2" style="margin-top:16px">
+  <div class="recap-item">
+  <strong>Prochain numéro de dossier</strong>
+  <span>HY-2026-015</span>
+  </div>
+  <div class="recap-item">
+  <strong>Prochain numéro de facture</strong>
+  <span>FAC-2026-009</span>
+  </div>
+  </div>
+  <div class="notice" style="margin-top:16px">La remise à zéro est une opération administrative. En production, vérifiez d’abord les séquences du tableur.</div>
+  <div class="button-row">
+  <button class="button button-danger" data-demo-action>♻ RÉINITIALISER LES COMPTEURS</button>
+  </div>
+  </section>
+      <footer class="page-footer">CABINET HYDE · GESTION ADMINISTRATIVE</footer>
+    </div>
+  </main>
+</body>
+</html>

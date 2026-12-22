@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js"></script><script src="../bridge.js"></script><script src="../source-nav.js" defer></script>
+
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --bleu-nuit: #17283d;
+      --bleu: #263e59;
+      --bleu-clair: #edf2f7;
+      --or: #b89555;
+      --fond: #f3f5f8;
+      --blanc: #ffffff;
+      --texte: #263445;
+      --secondaire: #748194;
+      --bordure: #e0e5ec;
+      --rouge: #a43838;
+      --rouge-fond: #fff0f0;
+      --vert: #286744;
+      --vert-fond: #eaf6ee;
+      --ombre: 0 8px 26px rgba(23,40,61,.055);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+    }
+
+    body.traitement-actif {
+      cursor: wait;
+    }
+
+    .conteneur {
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    /* EN-TÊTE */
+
+    .entete {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .entete-gauche {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .entete-icone {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--bleu-nuit);
+      color: var(--or);
+      font-size: 23px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--bleu-nuit);
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+    }
+
+    .sous-titre {
+      margin-top: 6px;
+      color: var(--secondaire);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* CARTES */
+
+    .carte {
+      margin-bottom: 18px;
+      padding: 22px;
+      border: 1px solid var(--bordure);
+      border-radius: 13px;
+      background: var(--blanc);
+      box-shadow: var(--ombre);
+    }
+
+    .carte-entete {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .carte-icone {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--bleu-clair);
+      color: var(--or);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .carte-titre {
+      color: var(--bleu-nuit);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .carte-description {
+      margin: 0 0 17px 42px;
+      color: var(--secondaire);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* FORMULAIRE */
+
+    .ligne {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 190px;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-width: 0;
+      min-height: 43px;
+      padding: 11px 13px;
+      border: 1px solid var(--bordure);
+      border-radius: 8px;
+      outline: none;
+      background: #fbfcfd;
+      color: var(--texte);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--or);
+      background: var(--blanc);
+      box-shadow: 0 0 0 3px rgba(184,149,85,.11);
+    }
+
+    input:disabled,
+    select:disabled {
+      opacity: .45;
+      cursor: not-allowed !important;
+      pointer-events: none;
+    }
+
+    /* BOUTONS */
+
+    button {
+      min-height: 38px;
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--bleu-nuit);
+      color: var(--blanc);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--bleu);
+      box-shadow: 0 4px 11px rgba(23,40,61,.12);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed !important;
+      pointer-events: none;
+      transform: none;
+      box-shadow: none;
+    }
+
+    button.secondaire {
+      background: #edf0f4;
+      color: #43536a;
+    }
+
+    button.secondaire:hover:not(:disabled) {
+      background: #e1e7ee;
+      color: var(--bleu-nuit);
+      box-shadow: none;
+    }
+
+    button.danger,
+    button.deconnexion {
+      background: #a63b3b;
+      color: white;
+    }
+
+    button.danger:hover:not(:disabled),
+    button.deconnexion:hover:not(:disabled) {
+      background: #8e3030;
+    }
+
+    button.deconnexion {
+      margin-left: 5px;
+    }
+
+    button.deconnexion:disabled {
+      background: #edf0f4;
+      color: #788493;
+      opacity: 1;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* CODE GÉNÉRÉ */
+
+    #codeGenere {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid #eadbb8;
+      border-radius: 10px;
+      background: #fcf9f1;
+    }
+
+    .code-entete {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--bleu-nuit);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .code-entete-icone {
+      color: var(--or);
+      font-size: 17px;
+    }
+
+    #codeValeur {
+      display: block;
+      width: 100%;
+      margin: 14px 0;
+      padding: 15px;
+      border: 1px dashed #c7a85a;
+      border-radius: 8px;
+      background: white;
+      color: var(--bleu-nuit);
+      font-family: monospace;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-align: center;
+      user-select: text;
+      cursor: text;
+      overflow-wrap: anywhere;
+    }
+
+    .code-note {
+      margin-top: 10px;
+      color: #81765f;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    /* TABLEAU */
+
+    .tableau-conteneur {
+      width: 100%;
+      margin-top: 17px;
+      overflow-x: auto;
+      border: 1px solid #e9edf2;
+      border-radius: 9px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+      background: white;
+      font-size: 12px;
+    }
+
+    th {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--bordure);
+      background: #f8f9fb;
+      color: #788596;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-align: left;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 12px;
+      border-bottom: 1px solid #edf0f3;
+      color: #39495c;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #fafbfd;
+    }
+
+    .etat {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 20px;
+      padding: 5px 9px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      white-space: nowrap;
+    }
+
+    .actif {
+      color: #267047;
+      background: #e7f5ec;
+    }
+
+    .inactif {
+      color: #9c3838;
+      background: #fbeaea;
+    }
+
+    .connexion {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .connexion-point {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .connexion-point.connecte {
+      background: #2eaa62;
+      box-shadow: 0 0 0 3px #e1f4e8;
+    }
+
+    .connexion-point.deconnecte {
+      background: #c94b4b;
+      box-shadow: 0 0 0 3px #fbe7e7;
+    }
+
+    .texte-connecte {
+      color: #267047;
+    }
+
+    .texte-deconnecte {
+      color: #a63b3b;
+    }
+
+    .vide {
+      padding: 28px;
+      color: #8995a2;
+      text-align: center;
+    }
+
+    /* MESSAGES */
+
+    #message {
+      display: none;
+      margin-bottom: 17px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .erreur {
+      display: block !important;
+      border: 1px solid #f1d4d4;
+      color: #9c2f2f;
+      background: #fff0f0;
+    }
+
+    .succes {
+      display: block !important;
+      border: 1px solid #d2e9da;
+      color: #22623c;
+      background: #eaf7ef;
+    }
+
+    /* ZONE SESSIONS */
+
+    .session-description {
+      max-width: 700px;
+      margin: 5px 0 0 42px;
+      color: var(--secondaire);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    /* CONFIRMATION */
+
+    #confirmation {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      padding: 20px;
+      background: rgba(15,28,44,.68);
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(3px);
+    }
+
+    .confirmation-carte {
+      width: 100%;
+      max-width: 400px;
+      padding: 25px;
+      border: 1px solid var(--bordure);
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 16px 45px rgba(0,0,0,.2);
+    }
+
+    .confirmation-icone {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      background: #fdf2e9;
+      color: var(--or);
+      font-size: 18px;
+    }
+
+    .confirmation-carte h3 {
+      margin: 0 0 10px;
+      color: var(--bleu-nuit);
+      font-size: 18px;
+    }
+
+    .confirmation-carte p {
+      margin: 0;
+      color: #647386;
+      font-size: 12px;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .confirmation-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      margin-top: 23px;
+    }
+
+    /* VERROUILLAGE */
+
+    #verrouillage {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(8,14,25,.82);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 17px;
+      color: #e4c27e;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      text-align: center;
+      backdrop-filter: blur(3px);
+    }
+
+    #verrouillage.visible {
+      display: flex;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid rgba(255,255,255,.2);
+      border-top-color: var(--or);
+      border-radius: 50%;
+      animation: tourner .8s linear infinite;
+    }
+
+    @keyframes tourner {
+      to { transform: rotate(360deg); }
+    }
+
+    .verrouillage-detail {
+      color: #aeb8c7;
+      font-size: 11px;
+      font-weight: normal;
+      letter-spacing: 0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 700px) {
+      body {
+        padding: 18px 13px;
+      }
+
+      .entete {
+        align-items: flex-start;
+      }
+
+      .entete h2 {
+        font-size: 20px;
+      }
+
+      .carte {
+        padding: 17px;
+      }
+
+      .ligne {
+        grid-template-columns: 1fr;
+      }
+
+      .session-description,
+      .carte-description {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .entete {
+        flex-direction: column;
+      }
+
+      .entete > button {
+        width: 100%;
+      }
+
+      .entete-gauche {
+        align-items: flex-start;
+      }
+
+      .confirmation-actions {
+        flex-direction: column-reverse;
+      }
+
+      .confirmation-actions button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body data-admin="true"><aside class="app-sidebar" data-sidebar aria-label="Navigation principale"></aside><div class="app-main source-main"><div class="mobile-topbar"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button><span class="mobile-brand">CABINET HYDE</span></div>
+
+  <div class="conteneur">
+
+    <!-- EN-TÊTE -->
+
+    <div class="entete">
+      <div class="entete-gauche">
+        <div class="entete-icone">⚖</div>
+
+        <div>
+          <h2>Gestion des accès</h2>
+          <div class="sous-titre">
+            Administration des utilisateurs du Cabinet Hyde
+          </div>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:0;">
+        <button
+          class="secondaire"
+          onclick="retourMenuGestion()"
+          title="Revenir au menu précédent"
+        >
+          ← Retour au menu
+        </button>
+
+        <button
+          class="secondaire"
+          onclick="chargerUtilisateurs()"
+        >
+          ↻ Actualiser
+        </button>
+      </div>
+    </div>
+
+    <div id="message"></div>
+
+    <!-- CRÉATION UTILISATEUR -->
+
+    <div class="carte">
+
+      <div class="carte-entete">
+        <div class="carte-icone">＋</div>
+        <div class="carte-titre">Créer un utilisateur</div>
+      </div>
+
+      <div class="carte-description">
+        Un code personnel sécurisé sera généré automatiquement.
+      </div>
+
+      <div class="ligne">
+        <input
+          id="nom"
+          placeholder="Nom et prénom"
+          autocomplete="off"
+        >
+
+        <select id="role">
+          <option value="AVOCAT">Avocat</option>
+          <option value="ADMIN">Administrateur</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button
+          id="boutonCreation"
+          onclick="creerUtilisateur()"
+        >
+          Créer le compte
+        </button>
+      </div>
+
+      <div id="codeGenere">
+
+        <div class="code-entete">
+          <span class="code-entete-icone">🔑</span>
+          Code personnel généré
+        </div>
+
+        <div class="sous-titre">
+          Copiez ce code et transmettez-le à son titulaire.
+        </div>
+
+        <div id="codeValeur"></div>
+
+        <div class="actions">
+          <button onclick="copierCode()">
+            Copier le code
+          </button>
+        </div>
+
+        <div class="code-note">
+          Après la copie, ce bloc sera automatiquement fermé.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LISTE DES UTILISATEURS -->
+
+    <div class="carte">
+
+      <div class="carte-entete">
+        <div class="carte-icone">♙</div>
+        <div class="carte-titre">Utilisateurs enregistrés</div>
+      </div>
+
+      <div class="sous-titre">
+        Gestion des comptes, des statuts et des connexions.
+      </div>
+
+      <div class="tableau-conteneur">
+        <table>
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Rôle</th>
+              <th>État</th>
+              <th>Connexion</th>
+              <th>Création</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="liste">
+            <tr>
+              <td colspan="6" class="vide">
+                Vérification de la session...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- GESTION DES SESSIONS -->
+
+    <div class="carte">
+
+      <div class="carte-entete">
+        <div class="carte-icone">⌁</div>
+        <div class="carte-titre">Gestion des sessions</div>
+      </div>
+
+      <div class="session-description">
+        Cette action déconnecte immédiatement tous les utilisateurs
+        actuellement connectés, sans désactiver leurs comptes.
+      </div>
+
+      <div class="actions">
+        <button
+          class="danger"
+          onclick="confirmerRevoquerToutes()"
+        >
+          Révoquer toutes les sessions
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODALE DE CONFIRMATION -->
+
+  <div id="confirmation">
+    <div class="confirmation-carte">
+
+      <div class="confirmation-icone">⚠</div>
+
+      <h3 id="confirmationTitre">Confirmation</h3>
+
+      <p id="confirmationTexte"></p>
+
+      <div class="confirmation-actions">
+
+        <button
+          class="secondaire"
+          onclick="fermerConfirmation()"
+        >
+          Annuler
+        </button>
+
+        <button
+          id="confirmationValider"
+          onclick="executerConfirmation()"
+        >
+          Confirmer
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- VERROUILLAGE GLOBAL -->
+
+  <div id="verrouillage">
+    <div class="spinner"></div>
+
+    <div id="verrouillageTexte">
+      TRAITEMENT EN COURS...
+    </div>
+
+    <div class="verrouillage-detail">
+      Veuillez patienter jusqu'à la fin de l'opération.
+    </div>
+  </div>
+
+  <script>
+    let jetonAdmin = '';
+    let dernierCode = '';
+    let operationEnCours = false;
+    let actionConfirmation = null;
+    let confirmationOuverte = false;
+
+    /* =====================================
+       RETOUR AU MENU DE GESTION
+    ===================================== */
+
+function retourMenuGestion() {
+  if (operationEnCours || confirmationOuverte) return;
+
+  google.script.run
+    .withSuccessHandler(function() {
+      google.script.host.close();
+    })
+    .withFailureHandler(function(e) {
+      afficherMessage(
+        e.message || 'Impossible de revenir au menu de gestion.',
+        'erreur'
+      );
+    })
+    .hydeRetourGestionCabinet();
+}
+
+    function nettoyerMessageErreur(erreur) {
+      let message = erreur && erreur.message
+        ? erreur.message
+        : 'Une erreur est survenue.';
+
+      return String(message)
+        .replace(/^(Error|Exception):\s*/i, '')
+        .trim();
+    }
+
+    function afficherMessage(texte, type) {
+      const zone = document.getElementById('message');
+
+      zone.className = type || '';
+      zone.textContent = texte || '';
+      zone.style.display = texte ? 'block' : 'none';
+    }
+
+    function masquerMessage() {
+      const zone = document.getElementById('message');
+
+      zone.style.display = 'none';
+      zone.textContent = '';
+      zone.className = '';
+    }
+
+    /* =====================================
+       VERROUILLAGE GLOBAL
+    ===================================== */
+
+    function verrouillerInterface(message) {
+      if (operationEnCours) return false;
+
+      operationEnCours = true;
+
+      document.body.classList.add('traitement-actif');
+
+      document.getElementById('verrouillageTexte').textContent =
+        message || 'TRAITEMENT EN COURS...';
+
+      document.getElementById('verrouillage')
+        .classList.add('visible');
+
+      document.querySelectorAll(
+        'button, input, select, textarea'
+      ).forEach(function(element) {
+        element.dataset.etaitDesactive =
+          element.disabled ? 'true' : 'false';
+
+        element.disabled = true;
+      });
+
+      return true;
+    }
+
+    function deverrouillerInterface() {
+      operationEnCours = false;
+
+      document.body.classList.remove('traitement-actif');
+
+      document.getElementById('verrouillage')
+        .classList.remove('visible');
+
+      document.querySelectorAll(
+        'button, input, select, textarea'
+      ).forEach(function(element) {
+        if (element.dataset.etaitDesactive !== undefined) {
+          element.disabled =
+            element.dataset.etaitDesactive === 'true';
+
+          delete element.dataset.etaitDesactive;
+        }
+      });
+    }
+
+    /* =====================================
+       SESSION ET ADMINISTRATION
+    ===================================== */
+
+    function obtenirJeton() {
+      try {
+        return sessionStorage.getItem('HYDE_JETON') || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function verifierAdmin() {
+      if (!verrouillerInterface('VÉRIFICATION DE LA SESSION...')) {
+        return;
+      }
+
+      jetonAdmin = obtenirJeton();
+
+      google.script.run
+        .withSuccessHandler(function(resultat) {
+          deverrouillerInterface();
+
+          if (
+            !resultat ||
+            !resultat.success ||
+            !resultat.utilisateur ||
+            String(resultat.utilisateur.role).toUpperCase() !== 'ADMIN'
+          ) {
+            afficherMessage(
+              'Accès réservé à l’administrateur.',
+              'erreur'
+            );
+            return;
+          }
+
+          chargerUtilisateurs();
+        })
+        .withFailureHandler(function(erreur) {
+          deverrouillerInterface();
+
+          afficherMessage(
+            nettoyerMessageErreur(erreur),
+            'erreur'
+          );
+        })
+        .hydeVerifierAccesGestion(jetonAdmin);
+    }
+
+    /* =====================================
+       CHARGEMENT DES UTILISATEURS
+    ===================================== */
+
+    function chargerUtilisateurs() {
+      if (operationEnCours || confirmationOuverte) return;
+
+      if (!verrouillerInterface('CHARGEMENT DES UTILISATEURS...')) {
+        return;
+      }
+
+      masquerMessage();
+
+      google.script.run
+        .withSuccessHandler(function(utilisateurs) {
+          afficherUtilisateurs(utilisateurs);
+          deverrouillerInterface();
+        })
+        .withFailureHandler(function(erreur) {
+          deverrouillerInterface();
+
+          afficherMessage(
+            nettoyerMessageErreur(erreur),
+            'erreur'
+          );
+        })
+        .hydeListerUtilisateurs(jetonAdmin);
+    }
+
+    function afficherUtilisateurs(utilisateurs) {
+      const corps = document.getElementById('liste');
+      corps.innerHTML = '';
+
+      if (!Array.isArray(utilisateurs) || utilisateurs.length === 0) {
+        corps.innerHTML =
+          '<tr><td colspan="6" class="vide">Aucun utilisateur.</td></tr>';
+        return;
+      }
+
+      utilisateurs.forEach(function(u) {
+        const tr = document.createElement('tr');
+
+        const nom = document.createElement('td');
+        nom.textContent = u.nom || '—';
+
+        const role = document.createElement('td');
+        role.textContent =
+          String(u.role).toUpperCase() === 'ADMIN'
+            ? 'Administrateur'
+            : 'Avocat';
+
+        const etat = document.createElement('td');
+        const badge = document.createElement('span');
+
+        badge.className =
+          'etat ' + (u.actif ? 'actif' : 'inactif');
+
+        badge.textContent = u.actif ? 'ACTIF' : 'DÉSACTIVÉ';
+        etat.appendChild(badge);
+
+        /* PASTILLE DE CONNEXION */
+
+        const connexion = document.createElement('td');
+        const indicateur = document.createElement('span');
+        const point = document.createElement('span');
+        const texteConnexion = document.createElement('span');
+
+        indicateur.className = 'connexion';
+
+        point.className = 'connexion-point ' +
+          (u.connecte ? 'connecte' : 'deconnecte');
+
+        texteConnexion.className = u.connecte
+          ? 'texte-connecte'
+          : 'texte-deconnecte';
+
+        texteConnexion.textContent = u.connecte
+          ? 'Connecté'
+          : 'Déconnecté';
+
+        indicateur.appendChild(point);
+        indicateur.appendChild(texteConnexion);
+        connexion.appendChild(indicateur);
+
+        const date = document.createElement('td');
+        date.textContent = u.dateCreation || '—';
+
+        const actions = document.createElement('td');
+
+        const boutonEtat = document.createElement('button');
+        boutonEtat.className = u.actif ? 'danger' : 'secondaire';
+        boutonEtat.textContent = u.actif ? 'Désactiver' : 'Activer';
+
+        boutonEtat.onclick = function() {
+          confirmerModificationEtat(u.id, !u.actif);
+        };
+
+        const boutonCode = document.createElement('button');
+        boutonCode.className = 'secondaire';
+        boutonCode.style.marginLeft = '5px';
+        boutonCode.textContent = 'Nouveau code';
+
+        boutonCode.onclick = function() {
+          confirmerNouveauCode(u.id);
+        };
+
+        /* DÉCONNEXION INDIVIDUELLE */
+
+        const boutonDeconnexion = document.createElement('button');
+        boutonDeconnexion.className = 'deconnexion';
+        boutonDeconnexion.textContent = 'Déconnecter';
+        boutonDeconnexion.disabled = !u.connecte;
+
+        boutonDeconnexion.title = u.connecte
+          ? 'Déconnecter cet utilisateur'
+          : 'Cet utilisateur est déjà déconnecté';
+
+        boutonDeconnexion.onclick = function() {
+          confirmerDeconnexionUtilisateur(u.id, u.nom);
+        };
+
+        actions.appendChild(boutonEtat);
+        actions.appendChild(boutonCode);
+        actions.appendChild(boutonDeconnexion);
+
+        tr.appendChild(nom);
+        tr.appendChild(role);
+        tr.appendChild(etat);
+        tr.appendChild(connexion);
+        tr.appendChild(date);
+        tr.appendChild(actions);
+
+        corps.appendChild(tr);
+      });
+    }
+
+    /* =====================================
+       CRÉATION UTILISATEUR
+    ===================================== */
+
+    function creerUtilisateur() {
+      if (operationEnCours || confirmationOuverte) return;
+
+      const nom = document.getElementById('nom').value.trim();
+      const role = document.getElementById('role').value;
+
+      if (!nom) {
+        afficherMessage(
+          'Saisissez le nom de l’utilisateur.',
+          'erreur'
+        );
+        return;
+      }
+
+      if (!verrouillerInterface('CRÉATION DU COMPTE EN COURS...')) {
+        return;
+      }
+
+      masquerMessage();
+
+      google.script.run
+        .withSuccessHandler(function(resultat) {
+          deverrouillerInterface();
+
+          if (!resultat || !resultat.codePersonnel) {
+            afficherMessage(
+              'Le compte a été traité, mais aucun code personnel n’a été retourné.',
+              'erreur'
+            );
+            return;
+          }
+
+          afficherCode(resultat.codePersonnel);
+          document.getElementById('nom').value = '';
+
+          chargerUtilisateurs();
+
+          afficherMessage(
+            'Utilisateur créé avec succès.',
+            'succes'
+          );
+        })
+        .withFailureHandler(function(erreur) {
+          deverrouillerInterface();
+
+          afficherMessage(
+            nettoyerMessageErreur(erreur),
+            'erreur'
+          );
+        })
+        .hydeCreerUtilisateur(nom, role, [], jetonAdmin);
+    }
+
+    /* =====================================
+       AFFICHAGE ET COPIE DU CODE
+    ===================================== */
+
+    function afficherCode(code) {
+      dernierCode = String(code);
+
+      document.getElementById('codeValeur').textContent = dernierCode;
+      document.getElementById('codeGenere').style.display = 'block';
+
+      document.getElementById('codeGenere').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+    }
+
+    function fermerBlocCode() {
+      document.getElementById('codeGenere').style.display = 'none';
+      document.getElementById('codeValeur').textContent = '';
+
+      dernierCode = '';
+    }
+
+    function copierCode() {
+      if (!dernierCode || operationEnCours) return;
+
+      const codeACopier = dernierCode;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codeACopier)
+          .then(function() {
+            fermerBlocCode();
+
+            afficherMessage(
+              'Code copié avec succès. Le bloc du code personnel a été fermé.',
+              'succes'
+            );
+          })
+          .catch(function() {
+            selectionnerCodeManuellement();
+          });
+      } else {
+        selectionnerCodeManuellement();
+      }
+    }
+
+    function selectionnerCodeManuellement() {
+      const element = document.getElementById('codeValeur');
+
+      const selection = window.getSelection();
+      const plage = document.createRange();
+
+      plage.selectNodeContents(element);
+
+      selection.removeAllRanges();
+      selection.addRange(plage);
+
+      afficherMessage(
+        'Le code est sélectionné. Copiez-le avec Ctrl+C (ou Cmd+C sur Mac).',
+        'succes'
+      );
+    }
+
+    document.addEventListener('copy', function() {
+      if (!dernierCode) return;
+
+      const selection = window.getSelection();
+
+      if (
+        selection &&
+        selection.toString().trim() === dernierCode
+      ) {
+        setTimeout(function() {
+          if (!dernierCode) return;
+
+          fermerBlocCode();
+
+          afficherMessage(
+            'Code copié avec succès. Le bloc du code personnel a été fermé.',
+            'succes'
+          );
+        }, 150);
+      }
+    });
+
+    /* =====================================
+       CONFIRMATIONS INTÉGRÉES
+    ===================================== */
+
+    function demanderConfirmation(titre, texte, action, danger) {
+      if (operationEnCours || confirmationOuverte) return;
+
+      document.getElementById('confirmationTitre').textContent = titre;
+      document.getElementById('confirmationTexte').textContent = texte;
+
+      const bouton = document.getElementById('confirmationValider');
+
+      bouton.className = danger ? 'danger' : '';
+      bouton.textContent = 'Confirmer';
+
+      actionConfirmation = action;
+      confirmationOuverte = true;
+
+      document.getElementById('confirmation').style.display = 'flex';
+    }
+
+    function fermerConfirmation() {
+      if (operationEnCours) return;
+
+      document.getElementById('confirmation').style.display = 'none';
+
+      actionConfirmation = null;
+      confirmationOuverte = false;
+    }
+
+    function executerConfirmation() {
+      if (
+        operationEnCours ||
+        !confirmationOuverte ||
+        !actionConfirmation
+      ) {
+        return;
+      }
+
+      const action = actionConfirmation;
+
+      document.getElementById('confirmation').style.display = 'none';
+
+      actionConfirmation = null;
+      confirmationOuverte = false;
+
+      action();
+    }
+
+    /* =====================================
+       ACTIVATION / DÉSACTIVATION
+    ===================================== */
+
+    function confirmerModificationEtat(id, actif) {
+      const texte = actif
+        ? 'Voulez-vous réactiver cet utilisateur ?'
+        : 'Voulez-vous désactiver cet utilisateur et révoquer ses sessions ?';
+
+      demanderConfirmation(
+        'Modifier le compte',
+        texte,
+        function() {
+          executerModificationEtat(id, actif);
+        },
+        !actif
+      );
+    }
+
+    function executerModificationEtat(id, actif) {
+      if (!verrouillerInterface('MODIFICATION DU COMPTE EN COURS...')) {
+        return;
+      }
+
+      masquerMessage();
+
+      google.script.run
+        .withSuccessHandler(function(resultat) {
+          deverrouillerInterface();
+
+          if (resultat && resultat.success === false) {
+            afficherMessage(
+              resultat.message || 'Modification impossible.',
+              'erreur'
+            );
+            return;
+          }
+
+          chargerUtilisateurs();
+
+          afficherMessage(
+            'Modification enregistrée.',
+            'succes'
+          );
+        })
+        .withFailureHandler(function(erreur) {
+          deverrouillerInterface();
+
+          afficherMessage(
+            nettoyerMessageErreur(erreur),
+            'erreur'
+          );
+        })
+        .hydeModifierEtatUtilisateur(id, actif, jetonAdmin);
+    }
+
+    /* =====================================
+       RÉINITIALISATION DU CODE PIN
+    ===================================== */
+
+    function confirmerNouveauCode(id) {
+      demanderConfirmation(
+        'Réinitialiser le code PIN',
+        'Un nouveau code sera généré. L’ancien code ne fonctionnera plus et les sessions de cet utilisateur seront révoquées.',
+        function() {
+          executerNouveauCode(id);
+        },
+        true
+      );
+    }
+
+    function executerNouveauCode(id) {
+      if (!verrouillerInterface('GÉNÉRATION DU NOUVEAU CODE...')) {
+        return;
+      }
+
+      masquerMessage();
+
+      google.script.run
+        .withSuccessHandler(function(resultat) {
+          deverrouillerInterface();
+
+          if (!resultat || !resultat.codePersonnel) {
+            afficherMessage(
+              'Aucun nouveau code n’a été retourné.',
+              'erreur'
+            );
+            return;
+          }
+
+          afficherCode(resultat.codePersonnel);
+
+          chargerUtilisateurs();
+
+          afficherMessage(
+            'Nouveau code généré. L’ancien code ne fonctionne plus.',
+            'succes'
+          );
+        })
+        .withFailureHandler(function(erreur) {
+          deverrouillerInterface();
+
+          afficherMessage(
+            nettoyerMessageErreur(erreur),
+            'erreur'
+          );
+        })
+        .hydeReinitialiserCodeUtilisateur(id, jetonAdmin);
+    }
+
+    /* =====================================
+       DÉCONNEXION INDIVIDUELLE
+    ===================================== */
+
+    function confirmerDeconnexionUtilisateur(id, nom) {
+      demanderConfirmation(
+        'Déconnecter cet utilisateur',
+        'Voulez-vous déconnecter immédiatement ' +
+          (nom || 'cet utilisateur') +
+          ' ? Son compte restera actif et il pourra se reconnecter avec son code personnel.',
+        function() {
+          executerDeconnexionUtilisateur(id);
+        },
+        true
+      );
+    }
+
+    function executerDeconnexionUtilisateur(id) {
+      if (!verrouillerInterface('DÉCONNEXION DE L’UTILISATEUR...')) {
+        return;
+      }
+
+      masquerMessage();
+
+      google.script.run
+        .withSuccessHandler(function(resultat) {
+          deverrouillerInterface();
+
+          if (!resultat || resultat.success === false) {
+            afficherMessage(
+              resultat && resultat.message
+                ? resultat.message
+                : 'La déconnexion est impossible.',
+              'erreur'
+            );
+            return;
+          }
+
+          afficherMessage(
+            'Utilisateur déconnecté avec succès. Son compte reste actif.',
+            'succes'
+          );
+
+          chargerUtilisateurs();
+        })
+        .withFailureHandler(function(erreur) {
+          deverrouillerInterface();
+
+          afficherMessage(
+            nettoyerMessageErreur(erreur),
+            'erreur'
+          );
+        })
+        .hydeRevoquerSessionsUtilisateur(id, jetonAdmin);
+    }
+
+    /* =====================================
+       RÉVOCATION DE TOUTES LES SESSIONS
+    ===================================== */
+
+    function confirmerRevoquerToutes() {
+      demanderConfirmation(
+        'Révoquer toutes les sessions',
+        'Tous les utilisateurs actuellement connectés seront immédiatement déconnectés. Voulez-vous continuer ?',
+        executerRevoquerToutes,
+        true
+      );
+    }
+
+    function executerRevoquerToutes() {
+      if (!verrouillerInterface('RÉVOCATION DES SESSIONS EN COURS...')) {
+        return;
+      }
+
+      masquerMessage();
+
+      google.script.run
+        .withSuccessHandler(function(resultat) {
+          deverrouillerInterface();
+
+          if (resultat && resultat.success === false) {
+            afficherMessage(
+              resultat.message || 'Révocation impossible.',
+              'erreur'
+            );
+            return;
+          }
+
+          afficherMessage(
+            'Toutes les sessions ont été révoquées.',
+            'succes'
+          );
+
+          chargerUtilisateurs();
+        })
+        .withFailureHandler(function(erreur) {
+          deverrouillerInterface();
+
+          afficherMessage(
+            nettoyerMessageErreur(erreur),
+            'erreur'
+          );
+        })
+        .hydeRevoquerToutesLesSessions(jetonAdmin);
+    }
+
+    /* =====================================
+       DÉMARRAGE
+    ===================================== */
+
+    window.addEventListener('load', function() {
+      verifierAdmin();
+    });
+  </script>
+
+</div></body>
+</html>

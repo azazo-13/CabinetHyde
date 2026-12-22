@@ -1,0 +1,1051 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../config.js"></script><script src="../bridge.js"></script><script src="../source-nav.js" defer></script>
+
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --navy: #1d3047;
+      --navy-light: #294766;
+      --gold: #c5a46d;
+      --gold-light: #f5efe4;
+      --bg: #f4f6f9;
+      --white: #ffffff;
+      --text: #263648;
+      --muted: #788596;
+      --border: #e3e8ef;
+      --green: #277449;
+      --red: #a93636;
+      --orange: #946516;
+      --shadow: 0 5px 20px rgba(27, 45, 67, .055);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 26px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .header {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 25px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      background: linear-gradient(120deg, var(--navy), #304b68);
+      color: white;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -65px;
+      top: -90px;
+      border: 1px solid rgba(197,164,109,.3);
+      border-radius: 50%;
+      box-shadow: 0 0 0 22px rgba(197,164,109,.04),
+                  0 0 0 45px rgba(197,164,109,.035);
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .header p {
+      margin: 10px 0 0;
+      color: #dec99f;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      font-weight: 600;
+    }
+
+    .header-subtitle {
+      margin-top: 15px;
+      color: #d3dce6;
+      font-size: 12px;
+    }
+
+    .section {
+      background: var(--white);
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-bottom: 17px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--gold-light);
+      color: #94733d;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section-heading h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .section-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      color: #425267;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .required {
+      color: #b64b4b;
+    }
+
+    input, select {
+      width: 100%;
+      min-width: 0;
+      padding: 12px 13px;
+      border: 1px solid #dce2e9;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(197,164,109,.14);
+    }
+
+    input:disabled, select:disabled {
+      background: #f3f5f7;
+      color: #8994a2;
+      cursor: not-allowed;
+    }
+
+    /* Sélection du dossier */
+
+    .selection-box {
+      padding: 18px;
+      border: 1px solid #e8dfd0;
+      border-radius: 10px;
+      background: #fcfaf6;
+    }
+
+    .selection-box label {
+      margin-top: 0;
+      color: var(--navy);
+    }
+
+    .selection-help {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    /* Récapitulatif du dossier */
+
+    .infos-dossier {
+      display: none;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .recap-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .recap-title::before {
+      content: "";
+      width: 4px;
+      height: 17px;
+      border-radius: 4px;
+      background: var(--gold);
+    }
+
+    .recap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .recap-grid .info:nth-child(5),
+    .recap-grid .info:nth-child(6),
+    .recap-grid .info:nth-child(7) {
+      grid-column: 1 / -1;
+    }
+
+    .info {
+      min-width: 0;
+      padding: 13px;
+      background: #f8f9fb;
+      border: 1px solid #e9edf2;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .info strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #8290a0;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    .info span {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .statut {
+      display: inline-block !important;
+      width: fit-content;
+      padding: 5px 11px;
+      border-radius: 20px;
+      background: #eaf0f6;
+      color: #365b86 !important;
+      font-size: 11px;
+      font-weight: 700 !important;
+    }
+
+    /* Informations financières */
+
+    .finance-title {
+      margin: 21px 0 12px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .finance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .finance {
+      min-width: 0;
+      padding: 17px 14px;
+      background: #f7f8fa;
+      border: 1px solid #e6eaf0;
+      border-radius: 9px;
+    }
+
+    .finance strong {
+      display: block;
+      margin-bottom: 10px;
+      color: #7d8998;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .finance span {
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .finance.marge {
+      background: #edf5ef;
+      border-color: #dce9df;
+    }
+
+    .finance.marge span {
+      color: #41694a;
+    }
+
+    /* Facturation */
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 18px;
+    }
+
+    .form-grid label {
+      margin-top: 0;
+    }
+
+    .field {
+      min-width: 0;
+      margin-bottom: 16px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .amount-note {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 15px;
+      margin: 18px 0 0;
+      border: 1px solid #e9dfca;
+      border-radius: 9px;
+      background: #fcf9f2;
+      color: #776442;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .amount-note-icon {
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    /* Bouton */
+
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px;
+      margin-top: 22px;
+      border: none;
+      border-radius: 9px;
+      background: var(--navy);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .7px;
+      cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+
+    .button:hover:not(:disabled) {
+      background: var(--navy-light);
+      box-shadow: 0 5px 14px rgba(29,48,71,.18);
+      transform: translateY(-1px);
+    }
+
+    .button:disabled {
+      opacity: .48;
+      cursor: not-allowed;
+    }
+
+    /* Messages */
+
+    #message {
+      display: none;
+      padding: 16px;
+      margin-top: 18px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    #message.success {
+      display: block;
+      background: #eaf5ed;
+      border: 1px solid #cfe6d5;
+      color: #24653c;
+    }
+
+    #message.warning {
+      display: block;
+      background: #fff7e7;
+      border: 1px solid #f0dfb9;
+      color: #805b16;
+    }
+
+    #message.error {
+      display: block;
+      background: #fceeee;
+      border: 1px solid #f0d1d1;
+      color: #a12626;
+    }
+
+    #message a {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--navy-light);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .footer {
+      padding: 18px 0 8px;
+      color: #929eaa;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    /* Écran de chargement */
+
+    #verrouillage {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      background: rgba(18, 32, 49, .78);
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    #verrouillage.actif {
+      display: flex;
+    }
+
+    .loading-card {
+      width: min(320px, 100%);
+      padding: 30px 24px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 15px;
+      background: #24394f;
+      box-shadow: 0 15px 50px rgba(0,0,0,.2);
+    }
+
+    .spinner {
+      width: 43px;
+      height: 43px;
+      margin: 0 auto 20px;
+      border: 4px solid rgba(255,255,255,.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: tourner .8s linear infinite;
+    }
+
+    #texteChargement {
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.6;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    @keyframes tourner {
+      to { transform: rotate(360deg); }
+    }
+
+    body.traitement-actif {
+      cursor: wait;
+    }
+
+    @media (max-width: 850px) {
+      body {
+        padding: 18px;
+      }
+
+      .recap-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      .header {
+        padding: 25px 16px;
+      }
+
+      .header h2 {
+        font-size: 19px;
+      }
+
+      .section {
+        padding: 17px;
+      }
+
+      .recap-grid,
+      .finance-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .recap-grid .info:nth-child(5),
+      .recap-grid .info:nth-child(6),
+      .recap-grid .info:nth-child(7) {
+        grid-column: auto;
+      }
+
+      .finance span {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body><aside class="app-sidebar" data-sidebar aria-label="Navigation principale"></aside><div class="app-main source-main"><div class="mobile-topbar"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button><span class="mobile-brand">CABINET HYDE</span></div>
+
+  <div id="verrouillage">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <div id="texteChargement">Chargement en cours...</div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <header class="header">
+      <h2>CABINET HYDE</h2>
+      <p>CRÉATION D'UNE NOUVELLE FACTURE</p>
+      <div class="header-subtitle">
+        Gestion et suivi de la facturation juridique
+      </div>
+    </header>
+
+    <form id="form">
+
+      <!-- SECTION 01 : DOSSIER -->
+
+      <section class="section">
+
+        <div class="section-heading">
+          <div class="section-number">01</div>
+          <div>
+            <h3>Dossier à facturer</h3>
+            <p>Sélectionnez le dossier concerné par cette facture.</p>
+          </div>
+        </div>
+
+        <div class="selection-box">
+
+          <label for="numeroDossier">
+            Dossier concerné <span class="required">*</span>
+          </label>
+
+          <select id="numeroDossier" name="numeroDossier" required disabled>
+            <option value="">Chargement des dossiers...</option>
+          </select>
+
+          <p class="selection-help">
+            Les dossiers disponibles dans la gestion du cabinet
+            apparaîtront dans cette liste.
+          </p>
+
+        </div>
+
+        <div class="infos-dossier" id="infosDossier">
+
+          <div class="recap-title">
+            Récapitulatif du dossier sélectionné
+          </div>
+
+          <div class="recap-grid">
+
+            <div class="info">
+              <strong>Client</strong>
+              <span id="detailClient">Non renseigné</span>
+            </div>
+
+            <div class="info">
+              <strong>Téléphone</strong>
+              <span id="detailTelephone">Non renseigné</span>
+            </div>
+
+            <div class="info">
+              <strong>E-mail</strong>
+              <span id="detailEmail">Non renseigné</span>
+            </div>
+
+            <div class="info">
+              <strong>Adresse</strong>
+              <span id="detailAdresse">Non renseigné</span>
+            </div>
+
+            <div class="info">
+              <strong>Numéro de dossier</strong>
+              <span id="detailNumero">Non renseigné</span>
+            </div>
+
+            <div class="info">
+              <strong>Prestation</strong>
+              <span id="detailPrestation">Non renseigné</span>
+            </div>
+
+            <div class="info">
+              <strong>Statut du dossier</strong>
+              <span id="detailStatut" class="statut">Non renseigné</span>
+            </div>
+
+          </div>
+
+          <div class="finance-title">
+            Synthèse financière du dossier
+          </div>
+
+          <div class="finance-grid">
+
+            <div class="finance">
+              <strong>Honoraires du dossier</strong>
+              <span id="detailHonoraires">Non renseigné</span>
+            </div>
+
+            <div class="finance">
+              <strong>Part de l'avocat</strong>
+              <span id="detailPartAvocat">Non renseigné</span>
+            </div>
+
+            <div class="finance marge">
+              <strong>Marge du cabinet</strong>
+              <span id="detailMarge">Non renseigné</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- SECTION 02 : FACTURATION -->
+
+      <section class="section">
+
+        <div class="section-heading">
+          <div class="section-number">02</div>
+          <div>
+            <h3>Informations de facturation</h3>
+            <p>Définissez la date et le statut initial de la facture.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="date">
+              Date de facturation <span class="required">*</span>
+            </label>
+            <input type="date" id="date" name="date" required>
+          </div>
+
+          <div class="field">
+            <label for="statut">
+              Statut initial de la facture
+            </label>
+            <select id="statut" name="statut">
+              <option value="En attente">En attente</option>
+              <option value="Payée">Payée</option>
+              <option value="Annulée">Annulée</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="amount-note">
+          <span class="amount-note-icon">ℹ</span>
+          <span>
+            Le montant HT, les taxes et le total TTC seront calculés
+            automatiquement à partir des informations du dossier et
+            des formules présentes dans l'onglet Facturation.
+          </span>
+        </div>
+
+      </section>
+
+      <button class="button" type="submit" id="submit" disabled>
+        <span>💶</span>
+        <span>CRÉER LA FACTURE</span>
+      </button>
+
+      <div id="message" role="status" aria-live="polite"></div>
+
+    </form>
+
+    <footer class="footer">
+      CABINET HYDE — GESTION DE LA FACTURATION
+    </footer>
+
+  </div>
+
+  <script>
+    const form = document.getElementById('form');
+    const selectDossier = document.getElementById('numeroDossier');
+    const message = document.getElementById('message');
+    const button = document.getElementById('submit');
+
+    let dossiers = [];
+    let traitementEnCours = false;
+    let chargementInitialTermine = false;
+    let requeteDetails = 0;
+
+    function verrouillerInterface(texte) {
+      traitementEnCours = true;
+
+      document.getElementById('texteChargement').textContent = texte;
+      document.getElementById('verrouillage').classList.add('actif');
+      document.body.classList.add('traitement-actif');
+    }
+
+    function deverrouillerInterface() {
+      traitementEnCours = false;
+
+      document.getElementById('verrouillage').classList.remove('actif');
+      document.body.classList.remove('traitement-actif');
+    }
+
+    function dateLocale() {
+      const maintenant = new Date();
+
+      const annee = maintenant.getFullYear();
+      const mois = String(maintenant.getMonth() + 1).padStart(2, '0');
+      const jour = String(maintenant.getDate()).padStart(2, '0');
+
+      return annee + '-' + mois + '-' + jour;
+    }
+
+    document.getElementById('date').value = dateLocale();
+
+    function valeurOuDefaut(valeur) {
+      return valeur !== null &&
+        valeur !== undefined &&
+        String(valeur).trim() !== ''
+          ? valeur
+          : 'Non renseigné';
+    }
+
+    function afficherValeur(id, valeur) {
+      document.getElementById(id).textContent = valeurOuDefaut(valeur);
+    }
+
+    function afficherDetails(d) {
+      afficherValeur('detailClient', d.client);
+      afficherValeur('detailTelephone', d.telephone);
+      afficherValeur('detailEmail', d.email);
+      afficherValeur('detailAdresse', d.adresse);
+      afficherValeur('detailNumero', d.numero);
+      afficherValeur('detailPrestation', d.prestation);
+      afficherValeur('detailStatut', d.statut);
+      afficherValeur('detailHonoraires', d.honoraires);
+      afficherValeur('detailPartAvocat', d.partAvocat);
+      afficherValeur('detailMarge', d.margeCabinet || d.marge);
+
+      document.getElementById('infosDossier').style.display = 'block';
+    }
+
+    function masquerDetails() {
+      document.getElementById('infosDossier').style.display = 'none';
+    }
+
+    function chargerDossiers(silencieux) {
+      if (!silencieux) {
+        verrouillerInterface('Chargement des dossiers...');
+      }
+
+      button.disabled = true;
+      selectDossier.disabled = true;
+
+      google.script.run
+        .withSuccessHandler(function(data) {
+          dossiers = data || [];
+
+          remplirListeDossiers();
+
+          chargementInitialTermine = true;
+
+          selectDossier.disabled = dossiers.length === 0;
+          button.disabled = dossiers.length === 0;
+
+          if (dossiers.length === 0) {
+            selectDossier.innerHTML =
+              '<option value="">Aucun dossier disponible</option>';
+
+            afficherMessage(
+              'Aucun dossier n’a été trouvé dans Gestion des Dossiers.',
+              'warning'
+            );
+          }
+
+          if (!silencieux) {
+            deverrouillerInterface();
+          }
+        })
+        .withFailureHandler(function(error) {
+          chargementInitialTermine = true;
+
+          selectDossier.disabled = true;
+          button.disabled = true;
+
+          if (!silencieux) {
+            deverrouillerInterface();
+          }
+
+          afficherErreur(error);
+        })
+        .obtenirDossiersFacturation();
+    }
+
+    function remplirListeDossiers() {
+      selectDossier.innerHTML =
+        '<option value="">Sélectionner un dossier...</option>';
+
+      dossiers.forEach(function(dossier) {
+        const option = document.createElement('option');
+
+        option.value = dossier.numero;
+        option.textContent =
+          dossier.numero + ' — ' + dossier.client;
+
+        selectDossier.appendChild(option);
+      });
+    }
+
+    chargerDossiers(false);
+
+    selectDossier.addEventListener('change', function() {
+      if (traitementEnCours) return;
+
+      const numero = selectDossier.value;
+      const requeteActuelle = ++requeteDetails;
+
+      masquerMessage();
+
+      if (!numero) {
+        masquerDetails();
+        return;
+      }
+
+      verrouillerInterface('Chargement des informations du dossier...');
+      masquerDetails();
+
+      google.script.run
+        .withSuccessHandler(function(d) {
+          if (requeteActuelle !== requeteDetails) {
+            deverrouillerInterface();
+            return;
+          }
+
+          afficherDetails(d || {});
+          deverrouillerInterface();
+        })
+        .withFailureHandler(function(error) {
+          if (requeteActuelle !== requeteDetails) {
+            deverrouillerInterface();
+            return;
+          }
+
+          masquerDetails();
+          deverrouillerInterface();
+          afficherErreur(error);
+        })
+        .hydeObtenirDetailsConsultation(numero);
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      if (traitementEnCours || !chargementInitialTermine) return;
+
+      if (!form.reportValidity()) return;
+
+      if (!selectDossier.value) {
+        afficherMessage(
+          'Veuillez sélectionner un dossier.',
+          'warning'
+        );
+        return;
+      }
+
+      const infos = {
+        numeroDossier: selectDossier.value,
+        date: document.getElementById('date').value,
+        statut: document.getElementById('statut').value
+      };
+
+      button.disabled = true;
+      button.textContent = 'Création de la facture...';
+
+      masquerMessage();
+
+      verrouillerInterface('Création de la facture et du document...');
+
+      google.script.run
+        .withSuccessHandler(function(resultat) {
+          afficherResultat(resultat);
+          chargerDossiersApresCreation();
+        })
+        .withFailureHandler(function(error) {
+          deverrouillerInterface();
+
+          button.disabled = dossiers.length === 0;
+          button.innerHTML = '<span>💶</span><span>CRÉER LA FACTURE</span>';
+
+          afficherErreur(error);
+        })
+        .creerFactureDepuisFormulaire(infos);
+    });
+
+    function chargerDossiersApresCreation() {
+      google.script.run
+        .withSuccessHandler(function(data) {
+          dossiers = data || [];
+
+          remplirListeDossiers();
+
+          selectDossier.disabled = dossiers.length === 0;
+          button.disabled = dossiers.length === 0;
+          button.innerHTML = '<span>💶</span><span>CRÉER LA FACTURE</span>';
+
+          masquerDetails();
+
+          deverrouillerInterface();
+        })
+        .withFailureHandler(function() {
+          button.disabled = dossiers.length === 0;
+          button.innerHTML = '<span>💶</span><span>CRÉER LA FACTURE</span>';
+
+          deverrouillerInterface();
+
+          afficherMessage(
+            'La facture a été créée, mais la liste des dossiers n’a pas pu être actualisée.',
+            'warning'
+          );
+        })
+        .obtenirDossiersFacturation();
+    }
+
+    function afficherResultat(resultat) {
+      message.replaceChildren();
+
+      const titre = document.createElement('strong');
+      titre.textContent = '✓ Facture créée : ' + resultat.numero;
+      message.appendChild(titre);
+
+      const ligne = document.createElement('div');
+      ligne.textContent = 'Dossier associé : ' + resultat.dossier;
+      message.appendChild(ligne);
+
+      if (resultat.document && resultat.document.url) {
+        const lien = document.createElement('a');
+
+        lien.href = resultat.document.url;
+        lien.target = '_blank';
+        lien.rel = 'noopener';
+        lien.textContent = '📄 Ouvrir le Google Docs de la facture';
+
+        const conteneurLien = document.createElement('div');
+        conteneurLien.style.marginTop = '10px';
+        conteneurLien.appendChild(lien);
+
+        message.appendChild(conteneurLien);
+      } else {
+        const avertissement = document.createElement('div');
+
+        avertissement.textContent =
+          'La facture est enregistrée, mais le Google Docs n’a pas été créé.';
+
+        message.appendChild(avertissement);
+      }
+
+      if (resultat.erreurDocument) {
+        const detail = document.createElement('div');
+        detail.textContent = 'Détail : ' + resultat.erreurDocument;
+        message.appendChild(detail);
+      }
+
+      message.className =
+        resultat.document && resultat.document.success
+          ? 'success'
+          : 'warning';
+
+      message.style.display = 'block';
+    }
+
+    function afficherErreur(error) {
+      afficherMessage(
+        'Erreur : ' + (error && error.message
+          ? error.message
+          : 'Une erreur inconnue est survenue.'),
+        'error'
+      );
+    }
+
+    function afficherMessage(texte, type) {
+      message.textContent = texte;
+      message.className = type;
+      message.style.display = 'block';
+    }
+
+    function masquerMessage() {
+      message.style.display = 'none';
+      message.textContent = '';
+    }
+  </script>
+
+</div></body>
+</html>

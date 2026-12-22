@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d3047">
+  <title>Gestion administrative · Cabinet Hyde</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js">
+  </script>
+  <script src="nav.js" defer>
+  </script>
+</head>
+<body data-admin="true">
+  <aside class="app-sidebar" data-sidebar aria-label="Navigation principale">
+  </aside>
+  <main class="app-main">
+    <div class="mobile-topbar">
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu">☰</button>
+  <span class="mobile-brand">CABINET HYDE</span>
+  </div>
+    <div class="page-wrap">
+      <p class="breadcrumb">Cabinet Hyde <span aria-hidden="true">/</span> Gestion administrative</p>
+      <header class="page-heading">
+  <div>
+  <p class="eyebrow">CABINET HYDE · ESPACE DE GESTION</p>
+  <h1>Gestion administrative</h1>
+  <p>Automatismes, prestations, tarifs et paramètres financiers.</p>
+  </div>
+  </header>
+      <div class="card-grid">
+  <a class="module-card" href="drive.html">
+  <span class="module-icon">▱</span>
+  <span>
+  <h3>Automatismes Google Drive</h3>
+  <p>Installer le déclencheur de déplacement automatique des dossiers.</p>
+  </span>
+  <span class="module-arrow">›</span>
+  </a>
+  <a class="module-card" href="administration.html">
+  <span class="module-icon">€</span>
+  <span>
+  <h3>Automatismes de facturation</h3>
+  <p>Installer le déclencheur automatique de gestion des factures.</p>
+  </span>
+  <span class="module-arrow">›</span>
+  </a>
+  <a class="module-card" href="administration.html">
+  <span class="module-icon">↻</span>
+  <span>
+  <h3>Remise à zéro des saisies</h3>
+  <p>Créer une sauvegarde et retirer les factures et dépenses payées.</p>
+  </span>
+  <span class="module-arrow">›</span>
+  </a>
+  <a class="module-card" href="administration.html">
+  <span class="module-icon">＄</span>
+  <span>
+  <h3>Tarifs des prestations</h3>
+  <p>Ajouter, modifier, activer ou désactiver les prestations et tarifs.</p>
+  </span>
+  <span class="module-arrow">›</span>
+  </a>
+  <a class="module-card" href="administration.html">
+  <span class="module-icon">◈</span>
+  <span>
+  <h3>Paramètres financiers</h3>
+  <p>Modifier la trésorerie initiale et le taux d’imposition.</p>
+  </span>
+  <span class="module-arrow">›</span>
+  </a>
+  <a class="module-card" href="compteurs.html">
+  <span class="module-icon">#</span>
+  <span>
+  <h3>Compteurs</h3>
+  <p>Réinitialiser les numéros séquentiels des dossiers et factures.</p>
+  </span>
+  <span class="module-arrow">›</span>
+  </a>
+  </div>
+  <section class="panel" style="margin-top:18px">
+  <h2>Tarifs des prestations</h2>
+  <p class="panel-intro">Nouvelle prestation · montant en dollars et description.</p>
+  <div class="grid grid-3">
+  <div class="field">
+  <label for="prestation">Nom de la prestation</label>
+  <input id="prestation" name="prestation" type="text" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="tarif">Tarif en dollars ($)</label>
+  <input id="tarif" name="tarif" type="number" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="description">Description de la prestation</label>
+  <input id="description" name="description" type="text" placeholder="" >
+  </div>
+  </div>
+  <label class="inline-check">
+  <input type="checkbox" checked> Prestation active</label>
+  <button class="button button-primary" data-demo-action>ENREGISTRER LA PRESTATION</button>
+  </section>
+  <section class="panel">
+  <h2>Paramètres financiers</h2>
+  <div class="grid grid-2">
+  <div class="field">
+  <label for="tresorerie">Trésorerie initiale ($)</label>
+  <input id="tresorerie" name="tresorerie" type="number" placeholder="" >
+  </div>
+  <div class="field">
+  <label for="imposition">Taux d'imposition (%)</label>
+  <input id="imposition" name="imposition" type="number" placeholder="" >
+  </div>
+  </div>
+  <div class="button-row">
+  <button class="button button-primary" data-demo-action>ENREGISTRER LES PARAMÈTRES</button>
+  <button class="button button-light" data-demo-action>♻ Remise à zéro des saisies</button>
+  </div>
+  </section>
+  <section class="panel">
+  <h2>Automatismes du cabinet</h2>
+  <p class="panel-intro">Opérations administratives et intégrations de gestion.</p>
+  <div class="button-row">
+  <button class="button button-light" data-demo-action>Automatismes Google Drive</button>
+  <button class="button button-light" data-demo-action>Automatismes de facturation</button>
+  </div>
+  </section>
+      <footer class="page-footer">CABINET HYDE · GESTION ADMINISTRATIVE</footer>
+    </div>
+  </main>
+</body>
+</html>
